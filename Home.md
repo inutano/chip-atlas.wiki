@@ -4,7 +4,7 @@ Documentation for computational processing in ChIP-Atlas.
 
 ## Table of Contents
 
-1. [Data source](#1-source)
+1. [Data source](#1-data-source)
 2. [Primary processing](#2-primary-processing)
 3. [Data Annotation](#3-data-annotation)
 4. [Peak browser](#4-peak-browser)
