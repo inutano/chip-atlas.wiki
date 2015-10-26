@@ -1,13 +1,13 @@
 # ChIP-Atlas / Documents
 Documents for computational processing in ChIP-Atlas.
 ## Table of Contents
-1. [Data source](#data_source_doc)
-2. [Primary processing](#primary_processing_doc)
-3. [Data Annotation](#data_annotation_doc)
-4. [Peak browser](#peak_browser_doc)
-5. [Target genes](#target_genes_doc)
-6. [Colocalization](#colocalization_doc)
-7. [Virtual ChIP](#virtual_chip_doc)
+1. [Data source](#1-data-source)
+2. [Primary processing](#2-primary-processing)
+3. [Data Annotation](#3-data-annotation)
+4. [Peak browser](#4-peak-browser)
+5. [Target genes](#5-target-genes)
+6. [Colocalization](#6-colocalization)
+7. [Virtual ChIP](#7-virtual-chip)
 
 <a id="data_source_doc"></a>
 ## 1. Data source
