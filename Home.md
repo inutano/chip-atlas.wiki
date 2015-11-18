@@ -7,7 +7,7 @@ Documents for computational processing in ChIP-Atlas.
 4. [Peak browser](#4-peak-browser)
 5. [Target genes](#5-target-genes)
 6. [Colocalization](#6-colocalization)
-7. [Virtual ChIP](#7-virtual-chip)
+7. [*in silico* ChIP](#7-in-silico-chip)
 
 <a id="data_source_doc"></a>
 ## 1. Data source
@@ -206,8 +206,8 @@ Eventually, a set of nine Boolean results (similar or not) is returned to indica
   - 3rd column (mode) == "binding"
 
 
-<a id="virtual_chip_doc"></a>
-## 7. Virtual ChIP
+<a id="in-silico-chip"></a>
+## 7. *in silico* ChIP
 ###Introduction
 This section accepts users' data in following three formats:
 
