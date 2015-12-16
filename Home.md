@@ -16,9 +16,10 @@ Currently, almost all of the academic journals require that authors studying wit
 
 - LIBRARY STRATEGY == "ChIP-seq" or "DNase-Hypersensitivity"
 - LIBRARY_SOURCE == "GENOMIC"
-- INSTRUMENT_MODEL ~ "Illumina"
+- INSTRUMENT_MODEL ~ "Illumina"  
 
 ![][dataNumber]
+
 
 
 <a name="primary_processing_doc"></a>
@@ -436,7 +437,10 @@ Describing all celltypes recorded in ChIP-Atlas.
 ![][cellTypeNumber]
 
 <!-- Links to files -->
-[dataNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber.png "Data numbers"
+[dataNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber_20151216.png "Data numbers"
+[antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20151216.png "Antigen calsses"
+[cellTypeNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber_20151216.png "Cell type calsses"
+
 [flowchart]: http://devbio.med.kyushu-u.ac.jp/chipatlas/img/flowchart.png "Flow chart"
 [ag_attributes]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ag_attributes.txt
 [ct_attributes]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ct_attributes.txt
@@ -445,8 +449,6 @@ Describing all celltypes recorded in ChIP-Atlas.
 [experimentList]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/experimentList.tab
 [fileList]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/fileList.tab
 [analysisList]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/analysisList.tab
-[antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber.png "Antigen calsses"
-[cellTypeNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber.png "Cell type calsses"
 
 <!-- Links to external web sites -->
 [NCBI]: http://www.ncbi.nlm.nih.gov/
