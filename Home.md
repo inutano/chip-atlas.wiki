@@ -448,7 +448,6 @@ Describing all celltypes recorded in ChIP-Atlas.
 [antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber.png "Antigen calsses"
 [cellTypeNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber.png "Cell type calsses"
 
-
 <!-- Links to external web sites -->
 [NCBI]: http://www.ncbi.nlm.nih.gov/
 [DDBJ]: http://www.ddbj.nig.ac.jp/index-e.html
