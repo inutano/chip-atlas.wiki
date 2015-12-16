@@ -417,6 +417,8 @@ Describing all antigens recorded in ChIP-Atlas.
 | 4   | Number of experiments                                   | 24      |
 | 5   | Experimental IDs included | SRX011571,SRX011572,SRX017276,SRX021069,SRX021070,...|
 
+![][antigenNumber]
+
 <br />
 <a name="celltypeList_schema"></a>
 
@@ -431,9 +433,10 @@ Describing all celltypes recorded in ChIP-Atlas.
 | 4   | Number of experiments                                   | 185      |
 | 5   | Experimental IDs included | SRX020917,SRX020918,SRX020919,SRX020920,SRX020921,...|
 
+![][cellTypeNumber]
 
 <!-- Links to files -->
-[dataNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/dataNumber.png "Data number"
+[dataNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/dataNumber.png "Data numbers"
 [flowchart]: http://devbio.med.kyushu-u.ac.jp/chipatlas/img/flowchart.png "Flow chart"
 [ag_attributes]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ag_attributes.txt
 [ct_attributes]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ct_attributes.txt
@@ -442,6 +445,8 @@ Describing all celltypes recorded in ChIP-Atlas.
 [experimentList]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/experimentList.tab
 [fileList]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/fileList.tab
 [analysisList]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/analysisList.tab
+[antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber.png "Antigen calsses"
+[cellTypeNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber.png "Cell type calsses"
 
 
 <!-- Links to external web sites -->
