@@ -18,7 +18,6 @@ Currently, almost all of the academic journals require that authors studying wit
 - LIBRARY_SOURCE == "GENOMIC"
 - INSTRUMENT_MODEL ~ "Illumina"
 
-![][dataNumber]
 
 
 <a name="primary_processing_doc"></a>
