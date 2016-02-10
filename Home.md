@@ -12,11 +12,11 @@ Documents for computational processing in ChIP-Atlas.
 
 <a name="data_source_doc"></a>
 ## 1. Data source
-Currently, almost all of the academic journals require that authors studying with high throughput sequencer must submit their raw sequence data as SRAs (Sequence Read Archives) to public repositories ([NCBI][NCBI], [DDBJ][DDBJ] or [ENA][ENA]). Each experiment is assigned to an ID, called experimental accessions that begin with SRX, DRX or ERX (thereafter '[SRXs][SRX]' on behalf of them). Referring to corresponded 'experiment' and 'biosample' metadata in XML format (available from [NCBI FTP site][NCBImeta]), ChIP-Atlas used SRXs matching all of the following criteria:
+Currently, most academic journals require that authors of studies including high-throughput sequencing must submit their raw sequence data as SRAs (Sequence Read Archives) to public repositories ([NCBI][NCBI], [DDBJ][DDBJ] or [ENA][ENA]). Each experiment is assigned an ID, called an experimental accession, beginning with SRX, DRX, or ERX (hereafter '[SRXs][SRX]'). To refer to corresponding ‘experiment’ and ‘biosample’ metadata in the XML format (available from [NCBI FTP site][NCBImeta]), ChIP-Atlas uses SRXs with the following criteria:
 
-- LIBRARY STRATEGY == "ChIP-seq" or "DNase-Hypersensitivity"
-- LIBRARY_SOURCE == "GENOMIC"
-- INSTRUMENT_MODEL ~ "Illumina"  
+- LIBRARY STRATEGY == “ChIP-seq” or “DNase-Hypersensitivity”
+- LIBRARY_SOURCE == “GENOMIC”
+- INSTRUMENT_MODEL ~ “Illumina”  
 
 ![][dataNumber]
 
@@ -25,13 +25,13 @@ Currently, almost all of the academic journals require that authors studying wit
 <a name="primary_processing_doc"></a>
 ## 2. Primary processing
 ###Introduction
-Sequence raw data from SRXs shown above were aligned to reference genome with Bowtie2, before producing coverage data in BigWig format and peak-calls in BED format.  
+Raw sequence data from SRXs as shown above were aligned to reference genomes with Bowtie2 before being analyzed for coverage in BigWig format and peak-calls in BED format.  
 ![][flowchart]
 
 ###Methods
 
-1. Binarized sequence raw data (.sra) for each SRX were downloaded and decoded into Fastq format with `fastq-dump` command of [SRA Toolkit][SraToolKit] (ver 2.3.2-4) with default mode unless paired-end reads, which were decoded with `--split-files` option. If the SRX includes multiple runs, decoded Fastq files were concatenated into single one.
-2. Fastq files were then aligned with [Bowtie 2][bowtie2] (ver 2.2.2) with default mode unless paired-end reads, for which two Fastq files were specified with `-1` and `-2` options. Following genome assemblies were used for the alignment and processing thereafter:
+1. Binarized sequence raw data (.sra) for each SRX were downloaded and decoded into Fastq format with the `fastq-dump` command of [SRA Toolkit][SraToolKit] (ver 2.3.2-4) with a default mode, except paired-end reads, which were decoded with the `--split-files` option. In an SRX including multiple runs, decoded Fastq files were concatenated into a single one.
+2. Fastq files were then aligned with [Bowtie 2][bowtie2] (ver 2.2.2) with a default mode, except paired-end reads, for which two Fastq files were specified with `-1` and `-2` options. The following genome assemblies were used for the alignment and subsequent processing:
 
     - **hg19** (_H. sapiens_)
     - **mm9** (_M. musculus_)
@@ -40,9 +40,9 @@ Sequence raw data from SRXs shown above were aligned to reference genome with Bo
     - **sacCer3** (_S. cerevisiae_)
 
 3. Resultant SAM-formatted files were then binarized into BAM format with [SAMtools][samtools] (ver 0.1.19; `samtools view`) and sorted (`samtools sort`) before removing PCR duplicates (`samtools rmdup`).
-4. BedGraph-formatted coverage scores were calculated with [bedtools][bedtools] (ver 2.17.0; `genomeCoverageBed`) in RPM (Reads Per Million mapped reads) units with `-scale 1000000/N` option, where N is the mapped read counts after removing PCR duplicates shown in former section (3).
+4. BedGraph-formatted coverage scores were calculated with [bedtools][bedtools] (ver 2.17.0; `genomeCoverageBed`) in RPM (Reads Per Million mapped reads) units with `-scale 1000000/N` option, where N is mapped read counts after removing PCR duplicates as shown in section 3.
 5. BedGraph files were binarized into BigWig format with [UCSC][UCSCtools]  `bedGraphToBigWig` tool (ver 4).
-BAM files made in (3) were used to peak-call with [MACS2][MACS2] (ver 2.1.0; `macs2 callpeak`) in BED4 format. Options for _q_-value threshold were set (`-q 1e-05`, `1e-10` or `1e-20`), with the options for genome sizes being as follows:
+BAM files made in (3) were used to peak-call with [MACS2][MACS2] (ver 2.1.0; `macs2 callpeak`) in BED4 format. Options for _q_-value threshold were set (`-q 1e-05`, `1e-10`, or `1e-20`), with the options for genome sizes as follows:
 
     - hg19: `-g hs`
     - mm9: `-g mm`
@@ -50,7 +50,7 @@ BAM files made in (3) were used to peak-call with [MACS2][MACS2] (ver 2.1.0; `ma
     - ce10: `-g ce`
     - sacCer3: `-g 12100000`
 
-    Each row in the BED4 files includes genomic location at the 1st to 3rd columns and MACS2 score (-10*log*<sub>10</sub>[MACS2 *q*-value]) at the 4th column.
+    Each row in the BED4 files includes the genomic location in the 1st to 3rd columns and MACS2 score (-10\*Log<sub>10</sub>[MACS2 *q*-value]) in the 4th column.
 6. BED4 files were binarized into BigBed format with [UCSC][UCSCtools] `bedToBigBed` tool (ver 2.5).
 
 
@@ -59,12 +59,12 @@ BAM files made in (3) were used to peak-call with [MACS2][MACS2] (ver 2.1.0; `ma
 <a name="data_annotation_doc"></a>
 ## 3. Data Annotation
 ###Introduction
-Experimental materials used for each SRX were manually annotated, by which it is capable of extracting data matching with given keywords for antigens and cell types.
+Experimental materials used for each SRX were manually annotated to allow for extracting data via keywords for antigens and cell types.
 
 ###Methods
 
-1. Sample metadata for all SRXs (biosample_set.xml) were downloaded from [NCBI FTP site][NCBImeta] to extract attributes described for antigens and antibodies (see [here][ag_attributes]) and those for cell types and tissues (see [here][ct_attributes]).
-2. According to the attribute values described to each SRX, antigens and cell types used were manually annotated by curators who have been fully trained on molecular and developmental biology. Each annotation has 'Class' and 'Subclass' as shown in **antigenList.tab** ([Download][antigenList], [Table schema](#antigenList_schema)) and **celltypeList.tab** ([Download][celltypeList], [Table schema](#celltypeList_schema)).
+1. Sample metadata for all SRXs (biosample_set.xml) were downloaded from the [NCBI FTP site][NCBImeta] to extract the attributes for antigens and antibodies (see [here][ag_attributes]) as well as cell types and tissues (see [here][ct_attributes]).
+2. According to the attribute values ascribed to each SRX, antigens and cell types used were manually annotated by curators who have been fully trained on molecular and developmental biology. Each annotation has a 'Class' and 'Subclass' as shown in **antigenList.tab** ([Download][antigenList], [Table schema](#antigenList_schema)) and **celltypeList.tab** ([Download][celltypeList], [Table schema](#celltypeList_schema)).
 3. Criteria for antigens annotation:
     - **Histones**  
     Based on Brno nomenclature ([PMID: 15702071][PMID_15702071]).  
