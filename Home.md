@@ -12,7 +12,7 @@ Documents for computational processing in ChIP-Atlas.
 
 <a name="data_source_doc"></a>
 ## 1. Data source
-Currently, most academic journals require that authors of studies including high-throughput sequencing must submit their raw sequence data as SRAs (Sequence Read Archives) to public repositories ([NCBI][NCBI], [DDBJ][DDBJ] or [ENA][ENA]). Each experiment is assigned an ID, called an experimental accession, beginning with SRX, DRX, or ERX (hereafter '[SRXs][SRX]'). To refer to corresponding ‘experiment’ and ‘biosample’ metadata in the XML format (available from [NCBI FTP site][NCBImeta]), ChIP-Atlas uses SRXs with the following criteria:
+Currently, most academic journals require that authors of studies including high-throughput sequencing must submit their raw sequence data as SRAs (Sequence Read Archives) to public repositories ([NCBI][NCBI], [DDBJ][DDBJ] or [ENA][ENA]). Each experiment is assigned an ID, called an experimental accession, beginning with SRX, DRX, or ERX (hereafter ‘[SRXs][SRX]’). To refer to corresponding ‘experiment’ and ‘biosample’ metadata in the XML format (available from [NCBI FTP site][NCBImeta]), ChIP-Atlas uses SRXs with the following criteria:
 
 - LIBRARY STRATEGY == “ChIP-seq” or “DNase-Hypersensitivity”
 - LIBRARY_SOURCE == “GENOMIC”
@@ -64,11 +64,11 @@ Experimental materials used for each SRX were manually annotated to allow for ex
 ###Methods
 
 1. Sample metadata for all SRXs (biosample_set.xml) were downloaded from the [NCBI FTP site][NCBImeta] to extract the attributes for antigens and antibodies (see [here][ag_attributes]) as well as cell types and tissues (see [here][ct_attributes]).
-2. According to the attribute values ascribed to each SRX, antigens and cell types used were manually annotated by curators who have been fully trained on molecular and developmental biology. Each annotation has a 'Class' and 'Subclass' as shown in **antigenList.tab** ([Download][antigenList], [Table schema](#antigenList_schema)) and **celltypeList.tab** ([Download][celltypeList], [Table schema](#celltypeList_schema)).
-3. Criteria for antigens annotation:
+2. According to the attribute values ascribed to each SRX, antigens and cell types used were manually annotated by curators who have been fully trained on molecular and developmental biology. Each annotation has a ‘Class’ and ‘Subclass’ as shown in **antigenList.tab** ([Download][antigenList], [Table schema](#antigenList_schema)) and **celltypeList.tab** ([Download][celltypeList], [Table schema](#celltypeList_schema)).
+3.	Guidelines for antigens annotation:
     - **Histones**  
     Based on Brno nomenclature ([PMID: 15702071][PMID_15702071]).  
-    (eg. H3K4me3, H3K27ac)
+    (e.g., H3K4me3, H3K27ac)
     - **Gene-encoded proteins**
         + Gene symbols were recorded according to the following gene nomenclature databases:
 
@@ -77,17 +77,17 @@ Experimental materials used for each SRX were manually annotated to allow for ex
             * [FlyBase][FlyBase] (*D. melanogaster*)
             * [WormBase][WormBase] (*C. elegans*)
             * [SGD][SGD] (*S. cerevisiae*)  
-            (eg. OCT3/4 => POU5F1; p53 => TP53)
+            (e.g., OCT3/4 → POU5F1; p53 → TP53)
         + Modifications such as phosphorylation were ignored.  
-        (eg. phospho-SMAD3 => SMAD3)
-        + If an antibody recognizes multiple family molecules, the top in ascending order was chosen.  
-        (eg. Anti-SMAD2/3 antibody => SMAD2)
+        (e.g., phospho-SMAD3 → SMAD3)
+        + If an antibody recognizes multiple molecules in a family, the first in an ascending order was chosen.  
+        (e.g., Anti-SMAD2/3 antibody → SMAD2)
 4. Criteria for cell types annotation:
     - **_H. sapiens_ and _M. musculus_**  
-      Cell types were mainly classified with derived tissues. ES and iPS cells were exceptionally classified in 'Pluripotent stem cell' class.
+      Cell types were mainly classified by the tissues derived from. ES and iPS cells were exceptionally classified in ‘Pluripotent stem cell’ class.
 
 
-    | Cell-type class       | Cell-type                        |
+    | Cell-type class       | Cell type                        |
     |-----------------------|----------------------------------|
     | Blood                 | K-562; CD4-Positive T-Lymphocytes|
     | Breast                | MCF-7; T-47D                     |
@@ -95,25 +95,25 @@ Experimental materials used for each SRX were manually annotated to allow for ex
 
 
     - **_D. melanogaster_**  
-      Cell types were mainly classified with cell lines and developmental stages.
+      Cell types were mainly classified by cell lines and developmental stages.
     - **_C. elegans_**  
-      Mainly classified with developmental stages.
+      Mainly classified by developmental stages.
     - **_S. cerevisiae_**  
-      Classified with yeast strains.
+      Classified by yeast strains.
     - **Standardized Nomenclatures**  
-      Nomenclatures of cell lines and tissue names were standardized according to those recorded in following frameworks and resources.
+      Nomenclatures of cell lines and tissue names were standardized according to the following frameworks and resources:
         - Supplementary Table S2 in Yu et. al 2015 ([PMID: 25877200][PMID_25877200]), proposing unified cell-line names
         - [ATCC], a nonprofit repository of cell lines
         - [MeSH] \(Medical Subject Headings\) for tissue names
         - [FlyBase] for cell lines of *D. melanogaster*  
-        (eg. MDA-231, MDA231, MDAMB231 => MDA-MB-231)
-5. Antigens or cell types were classified in 'Uncategorized' class if the curators could not understand the meanings of attribute values.
-6. Antigens or cell types were classified in 'No description' class if there was no attribute value.
+        (e.g., MDA-231, MDA231, MDAMB231 → MDA-MB-231)
+5. Antigens or cell types were classified in ‘Uncategorized’ class if the curators could not understand attribute values.
+6. Antigens or cell types were classified in ‘No description’ class if there was no attribute value.
 
 
 <a name="peak_browser_doc"></a>
 ## 4. Peak Browser
-ChIP-Atlas **Peak Browser** allows users to search the proteins that are bound to given genomic loci on genome browser IGV. This is useful to predict the cis-regulatory element as well as to know the regulatory proteins and epigenetic status on given regions. BED4-formatted peak-call data made in **2.5** were concatenated and converted to BED9 + GFF3 format to be browsed on genome browser IGV.
+ChIP-Atlas **Peak Browser** allows users to search for proteins bound to given genomic loci on the genome browser IGV. This is useful for predicting cis-regulatory elements, as well as to find regulatory proteins and the epigenetic status of given regions. BED4-formatted peak-call data from **2.5** were concatenated and converted to BED9 + GFF3 format to browse on genome browser IGV.
 
 | Column     | Description                             | Example   |
 |------------|-----------------------------------------|-----------|
@@ -132,24 +132,24 @@ ChIP-Atlas **Peak Browser** allows users to search the proteins that are bound t
 
 
 - *Column 4  
-  Sample metadata described in GFF3 format to show annotated antigens and cell types on IGV. Furthermore, mouse-overing a peak displays accession number, title and all attribute values described in Biosample metadata for the SRX.
+  Sample metadata described in GFF3 format to show annotated antigens and cell types on IGV. Furthermore, mousing over a peak displays accession number, title, and all attribute values described in Biosample metadata for the SRX.
 - **Column 9  
   Heatmap color codes for Column 5.  
-  (If Column 5 is 0, 500 or 1000, then the color is blue, green or red, respectively)
+  (If Column 5 is 0, 500, or 1000, then colors are blue, green, or red, respectively.)
 
 <a name="target_genes_doc"></a>
 ## 5. Target Genes
 ###Introduction
-ChIP-Atlas **Target Genes** predicts the genes directly regulated by given proteins, according to binding profiles of all the public ChIP-seq data to gene loci. Target genes were adopted if the peak-call intervals of a given protein overlapped with transcription start site (TSS) ± N kb (N = 1, 5 or 10).
+The ChIP-Atlas **Target Genes** feature predicts genes directly regulated by given proteins, based on binding profiles of all public ChIP-seq data for particular gene loci. Target genes were accepted if the peak-call intervals of a given protein overlapped with a transcription start site (TSS) ± N kb (N = 1, 5, or 10).
 
 ###Methods
 
 1. Peak-call data:  
-  BED4-formatted peak-call data of each SRX made in section **2.5** were used (MACS2 *q*-value < 1E-05; antigen class = 'TFs and others').
+  BED4-formatted peak-call data of each SRX made in section **2.5** were used (MACS2 *q*-value < 1E-05; antigen class = ‘TFs and others’).
 2. Preparation of TSS library:  
-  Location of TSSs and gene symbols were according to refFlat files (at [UCSC FTP site][UCSC_FTP]), from which only protein-coding genes were used for this analysis.
+  Location of TSSs and gene symbols were according to refFlat files (at [UCSC FTP site][UCSC_FTP]); only protein-coding genes were used for this analysis.
 3. Preparation of STRING library:  
-  [STRING][STRING] is a comprehensive database recording protein-protein and protein-gene interactions from the experimental evidence. From this website, [protein.actions.v10.txt.gz][STRING_DL] file describing all interactions were downloaded, and the protein IDs were converted to gene symbols with [protein.aliases.v10.txt.gz][STRING_DL] file.
+  [STRING][STRING] is a comprehensive database recording protein?protein and protein?gene interactions based on experimental evidence. A file describing all interactions was downloaded from [protein.actions.v10.txt.gz][STRING_DL], and the protein IDs were converted to gene symbols with  [protein.aliases.v10.txt.gz][STRING_DL].
 4. Processing:  
   `bedtools window` command ([bedtools][bedtools] ver 2.17.0) was used to search target genes of a peak-call data (**5.1**) from the TSS library (**5.2**) with a window size option (`-w 1000`, `5000` or `10000`). Peak-call data of the same antigens were piled up, and MACS2 scores (-10Log<sub>10</sub>[MACS2 *q*-value]) were indicated as heatmap colors on the web browser (MACS2 score = 0, 500, 1000 => color = blue, green, red) (see [example][tgSample]). If a gene intersected with multiple peaks of single SRX, the highest MACS2 score was chosen for the color indication. The 'Average' column on the leftmost of the table is the means of the MACS2 scores in the same row. The 'STRING' column on the rightmost indicates the STRING scores for the protein-gene interaction according to STRING library (**5.3**). For the detail, protein-gene pairs in [protein.actions.v10.txt.gz][STRING_DL] file were extracted if matching to following all conditions:
     - 1st column (item\_id\_a) == Query antigen
