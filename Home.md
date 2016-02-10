@@ -14,9 +14,9 @@ Documents for computational processing in ChIP-Atlas.
 ## 1. Data source
 Currently, most academic journals require that authors of studies including high-throughput sequencing must submit their raw sequence data as SRAs (Sequence Read Archives) to public repositories ([NCBI][NCBI], [DDBJ][DDBJ] or [ENA][ENA]). Each experiment is assigned an ID, called an experimental accession, beginning with SRX, DRX, or ERX (hereafter ‘[SRXs][SRX]’). To refer to corresponding ‘experiment’ and ‘biosample’ metadata in the XML format (available from [NCBI FTP site][NCBImeta]), ChIP-Atlas uses SRXs with the following criteria:
 
-- LIBRARY STRATEGY == “ChIP-seq” or “DNase-Hypersensitivity”
-- LIBRARY_SOURCE == “GENOMIC”
-- INSTRUMENT_MODEL ~ “Illumina”  
+- LIBRARY STRATEGY == "ChIP-seq" or "DNase-Hypersensitivity"
+- LIBRARY_SOURCE == "GENOMIC"
+- INSTRUMENT_MODEL ~ "Illumina"  
 
 ![][dataNumber]
 
@@ -286,7 +286,7 @@ If the gene lists are described using any other format (e.g., Gene IDs in Refseq
       The locations of TSSs are converted to BED format with the addition of widths specified in ‘Distance range from TSS’ on the [submission form][insilicoChIP]. If ‘RefSeq coding gene’ is set for the comparison, RefSeq coding genes excluding those in submitted list are processed to BED format as mentioned above.
 
 2. The overlaps between the BED (originated from panels **4** and **5** of the [submission form][insilicoChIP]) and reference peak-call data (specified on upper panels **1** to **3** of the [submission form][insilicoChIP]) are counted with `bedtools intersect` command ([BedTools2][bedtools]; ver 2.23.0).
-3. *P*-values are calculated with two-tailed Fisher's exact probability test (see [example][insilicoChIPsample]). The null hypothesis is that the intersection of reference peaks with submitted data in panel **4** occurs in the same proportion to those with data in pannel **5** of the [submission form][insilicoChIP]. *Q*-values are calculated with the Benjamini & Hochberg method.
+3. *P*-values are calculated with two-tailed Fisher’s exact probability test (see [example][insilicoChIPsample]). The null hypothesis is that the intersection of reference peaks with submitted data in panel **4** occurs in the same proportion to those with data in pannel **5** of the [submission form][insilicoChIP]. *Q*-values are calculated with the Benjamini & Hochberg method.
 4. Fold enrichment is calculated by (column 6) / (column 7) of of the same row. If the ratio > 1, the rightmost column is ‘TRUE’, meaning that the proteins from column 3 binds to the data of panel **4** in a greater proportion than to those of panel **5** specified in the [submission form][insilicoChIP].
 
 
