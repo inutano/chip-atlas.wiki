@@ -493,4 +493,4 @@ BigBed and BigWig format files in ChIP-Atlas database are now able to be browsed
 - [genome.ucsc.edu](https://genome.ucsc.edu/cgi-bin/hgHubConnect?hubUrl=http://data.dbcls.jp/~inutano/trackhub/chip-atlas/hub.txt)
 - [genome-asia.ucsc.edu (asian mirror)](https://genome-asia.ucsc.edu/cgi-bin/hgHubConnect?hubUrl=http://data.dbcls.jp/~inutano/trackhub/chip-atlas/hub.txt)
 
-Currently track hub feature is only provided based on files for each individual experiment, but we are working on to browse files assembled by antigen and cell types.
+Currently track hub feature is only provided based on files for each individual experiment, but we are working on to browse files assembled by antigen and cell types. See [Using UCSC Genome Browser Track Hubs](https://genome.ucsc.edu/goldenpath/help/hgTrackHubHelp.html) for more details.
