@@ -9,6 +9,7 @@ Documents for computational processing in ChIP-Atlas.
 6. [Colocalization](#colocalization_doc)
 7. [in silico ChIP](#virtual_chip_doc)
 8. [Downloads](#downloads_doc)
+9. [External Genome Browser](#external_genome_browser)
 
 <a name="data_source_doc"></a>
 ## 1. Data source
@@ -483,3 +484,13 @@ All cell types recorded in ChIP-Atlas.
 [coloSample]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/colo/NANOG.Pluripotent_stem_cell.html
 [insilicoChIP]: http://chip-atlas.org/in_silico_chip
 [insilicoChIPsample]: http://dbarchive.biosciencedbc.jp/kyushu-u/sample/insilicoChIP_result_example.html
+
+<a name="external_genome_browser"></a>
+## 9. External Genome Browser
+
+BigBed and BigWig format files in ChIP-Atlas database are now able to be browsed on UCSC Genome Browser. Use links below to jump to UCSC Genome Browser.
+
+- [genome.ucsc.edu](https://genome.ucsc.edu/cgi-bin/hgHubConnect?hubUrl=http://data.dbcls.jp/~inutano/trackhub/chip-atlas/hub.txt)
+- [genome-asia.ucsc.edu (asian mirror)](https://genome-asia.ucsc.edu/cgi-bin/hgHubConnect?hubUrl=http://data.dbcls.jp/~inutano/trackhub/chip-atlas/hub.txt)
+
+Currently track hub feature is only provided based on files for each individual experiment, but we are working on to browse files assembled by antigen and cell types.
