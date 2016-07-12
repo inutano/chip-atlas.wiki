@@ -298,54 +298,54 @@ All ChIP-seq experiments recorded in ChIP-Atlas are described in **experimentLis
 
 - **BigWig**  
   _Download URL_:  
-  <a>http://dbarchive.biosciencedbc.jp</a>/kyushu-u/**Genome**/eachData/bw/**Experimental_ID**.bw  
+  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/eachData/bw/**Experimental_ID**.bw  
 
   _Example_:  
-  <a>http://dbarchive.biosciencedbc.jp</a>/kyushu-u/**hg19**/eachData/bw/**SRX097088**.bw
+  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/eachData/bw/**SRX097088**.bw
   
 - **Peak-call (BED)**  
   _Download URL_:  
-  <a>http://dbarchive.biosciencedbc.jp</a>/kyushu-u/**Genome**/eachData/bed**Threshold**/**Experimental_ID**.**Threshold**.bed  
+  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/eachData/bed**Threshold**/**Experimental_ID**.**Threshold**.bed  
   (**Threshold** = 05, 10, or 20)  
   
   _Example_:  
-  <a>http://dbarchive.biosciencedbc.jp</a>/kyushu-u/**hg19**/eachData/bed**05**/**SRX097088**.**05**.bed  
+  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/eachData/bed**05**/**SRX097088**.**05**.bed  
   (Peak-call data of SRX097088 with _q_-value < 1E-05.)
   
 - **Peak-call (BigBed)**  
   _Download URL_:  
-  <a>http://dbarchive.biosciencedbc.jp</a>/kyushu-u/**Genome**/eachData/bb**Threshold**/**Experimental_ID**.**Threshold**.bb  
+  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/eachData/bb**Threshold**/**Experimental_ID**.**Threshold**.bb  
   (**Threshold** = 05, 10, or 20)  
   
   _Example_:  
-  <a>http://dbarchive.biosciencedbc.jp</a>/kyushu-u/**hg19**/eachData/bb**05**/**SRX097088**.**05**.bb  
+  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/eachData/bb**05**/**SRX097088**.**05**.bb  
   (Peak-call data of SRX097088 with _q_-value < 1E-05.)
 
 <br />
 ###Assembled Peak-call data used in “Peak Browser”
 _Download URL_:  
-  <a>http://dbarchive.biosciencedbc.jp</a>/kyushu-u/**Genome**/assembled/**File_name**.bed  
+  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/assembled/**File_name**.bed  
   (**Genome** and **File_name** are listed in **fileList.tab** \[[Download] [fileList], [Table schema](#fileList_schema)\])  
   
 _Example_:  
-  <a>http://dbarchive.biosciencedbc.jp</a>/kyushu-u/**hg19**/assembled/**Oth.ALL.05.GATA2.AllCell**.bed  
+  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/assembled/**Oth.ALL.05.GATA2.AllCell**.bed  
   (All peak-call data of GATA2 in all cell types with _q_-value < 1E-05.)
 
 <br />
 ###Analyzed data used in “Target Genes”
 _Download URL_:  
-  <a>http://dbarchive.biosciencedbc.jp</a>/kyushu-u/**Genome**/target/**Protein**.**Distance**.tsv  
+  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/target/**Protein**.**Distance**.tsv  
   (**Protein**s are listed in **analysisList.tab** \[[Download] [analysisList], [Table schema](#analysisList_schema)\])  
   (**Distance** = 1, 5, or 10, indicating the distance [kb] from TSS.)  
   
 _Example_:  
-  <a>http://dbarchive.biosciencedbc.jp</a>/kyushu-u/**hg19**/target/**POU5F1**.**5**.tsv  
+  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/target/**POU5F1**.**5**.tsv  
   (TSV file describing the genes bound by POU5F1 at TSS ± 5 kb.)
 
 <br />
 ###Analyzed data used in “Colocalization”
 _Download URL_:  
-  <a>http://dbarchive.biosciencedbc.jp</a>/kyushu-u/**Genome**/colo/**Protein**.**Cell\_type\_class**.tsv  
+  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/colo/**Protein**.**Cell\_type\_class**.tsv  
   (**Protein** and **Cell\_type\_class** are listed in **analysisList.tab** \[[Download] [analysisList], [Table schema](#analysisList_schema)\])  
   
 _Example_:  
