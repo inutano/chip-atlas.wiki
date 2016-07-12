@@ -349,7 +349,7 @@ _Download URL_:
   (**Protein** and **Cell\_type\_class** are listed in **analysisList.tab** \[[Download] [analysisList], [Table schema](#analysisList_schema)\])  
   
 _Example_:  
-  <a>http://dbarchive.biosciencedbc.jp</a>/kyushu-u/**hg19**/colo/**POU5F1**.**Pluripotent\_stem\_cell**.tsv  
+  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/colo/**POU5F1**.**Pluripotent\_stem\_cell**.tsv  
   (TSV file describing the proteins colocalizing with POU5F1 in Pluripotent` `stem` `cell.)  
   (Spaces ` ` in the name of cell type class must be replaced with underscores `_`.)
 
