@@ -447,10 +447,10 @@ Currently track hub feature is only provided based on files for each individual 
 
 <a name="Enrichment_analyses"></a>
 ## 10. Enrichment analyses with in silico ChIP
-1. in silico ChIP for FANTOM5 enhancers (human hg19; [Link][FFenhancer_human])
-2. in silico ChIP for FANTOM5 tissue-specific genes (human hg19; [Link][FFpromoter_human])
-3. in silico ChIP for FANTOM5 tissue-specific genes (mouse mm9; [Link][FFpromoter_mouse])
-4. in silico ChIP for GWAS (human hg19; [Link][GWAS_human])
+- in silico ChIP for FANTOM5 enhancers (human hg19; [Link][FFenhancer_human])
+- in silico ChIP for FANTOM5 tissue-specific genes (human hg19; [Link][FFpromoter_human])
+- in silico ChIP for FANTOM5 tissue-specific genes (mouse mm9; [Link][FFpromoter_mouse])
+- in silico ChIP for GWAS (human hg19; [Link][GWAS_human])
 
 
 <!-- Links to files -->
