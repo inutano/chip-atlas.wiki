@@ -10,6 +10,7 @@ Documents for computational processing in ChIP-Atlas.
 7. [in silico ChIP](#virtual_chip_doc)
 8. [Downloads](#downloads_doc)
 9. [External Genome Browser](#external_genome_browser)
+10. [Enrichment analyses with in silico ChIP](#Enrichment_analyses)
 
 <a name="data_source_doc"></a>
 ## 1. Data source
@@ -437,6 +438,21 @@ All cell types recorded in ChIP-Atlas.
 
 ![][cellTypeNumber]
 
+<a name="external_genome_browser"></a>
+## 9. External Genome Browser
+BigBed and BigWig format files in ChIP-Atlas database are now able to be browsed on UCSC Genome Browser. Use links below to jump to UCSC Genome Browser.
+- [genome.ucsc.edu](http://genome.ucsc.edu/cgi-bin/hgHubConnect?hubUrl=http://data.dbcls.jp/~inutano/trackhub/chip-atlas/hub.txt)
+- [genome-asia.ucsc.edu (asian mirror)](http://genome-asia.ucsc.edu/cgi-bin/hgHubConnect?hubUrl=http://data.dbcls.jp/~inutano/trackhub/chip-atlas/hub.txt)
+Currently track hub feature is only provided based on files for each individual experiment, but we are working on to browse files assembled by antigen and cell types. See [Using UCSC Genome Browser Track Hubs](https://genome.ucsc.edu/goldenpath/help/hgTrackHubHelp.html) for more details.
+
+<a name="Enrichment_analyses"></a>
+## 10. Enrichment analyses with in silico ChIP
+1. in silico ChIP for FANTOM5 enhancers (human hg19; [Link][FFenhancer_human])
+2. in silico ChIP for FANTOM5 tissue-specific genes (human hg19; [Link][FFpromoter_human])
+3. in silico ChIP for FANTOM5 tissue-specific genes (mouse mm9; [Link][FFpromoter_mouse])
+4. in silico ChIP for GWAS (human hg19; [Link][GWAS_human])
+
+
 <!-- Links to files -->
 [dataNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber_20160617.png "Data numbers"
 [antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20160617.png "Antigen classes"
@@ -484,9 +500,7 @@ All cell types recorded in ChIP-Atlas.
 [coloSample]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/colo/NANOG.Pluripotent_stem_cell.html
 [insilicoChIP]: http://chip-atlas.org/in_silico_chip
 [insilicoChIPsample]: http://dbarchive.biosciencedbc.jp/kyushu-u/sample/insilicoChIP_result_example.html
-<a name="external_genome_browser"></a>
-## 9. External Genome Browser
-BigBed and BigWig format files in ChIP-Atlas database are now able to be browsed on UCSC Genome Browser. Use links below to jump to UCSC Genome Browser.
-- [genome.ucsc.edu](http://genome.ucsc.edu/cgi-bin/hgHubConnect?hubUrl=http://data.dbcls.jp/~inutano/trackhub/chip-atlas/hub.txt)
-- [genome-asia.ucsc.edu (asian mirror)](http://genome-asia.ucsc.edu/cgi-bin/hgHubConnect?hubUrl=http://data.dbcls.jp/~inutano/trackhub/chip-atlas/hub.txt)
-Currently track hub feature is only provided based on files for each individual experiment, but we are working on to browse files assembled by antigen and cell types. See [Using UCSC Genome Browser Track Hubs](https://genome.ucsc.edu/goldenpath/help/hgTrackHubHelp.html) for more details.
+[FFenhancer_human]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/insilicoChIP_preProcessed/fantomEnhancer/fantomEnhancerList.html
+[FFpromoter_human]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/insilicoChIP_preProcessed/fantomPromoter/fantomPromoterList.html
+[FFpromoter_mouse]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm9/insilicoChIP_preProcessed/fantomPromoter/fantomPromoterList.html
+[GWAS_human]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/insilicoChIP_preProcessed/gwas/gwasList.html
