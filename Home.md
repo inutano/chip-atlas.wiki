@@ -339,13 +339,11 @@ As the file size of the assembled peak-call data used in “Peak Browser” is v
 
 - URLs to download the lighter version of all peak-call data and MACS2 _Q_-value thresholds:
 
-  | Genome     | _Q_ < 1E-05  | _Q_ < 1E-10  | _Q_ < 1E-20  | _Q_ < 1E-50  
-  |------------|--------------|--------------|--------------|--------------
-  | hg19       | [DL] [hg05]  | [DL] [hg10]  | [DL] [hg20]  | [DL] [hg50]  
-  | mm9        | [DL] [mm05]  | [DL] [mm10]  | [DL] [mm20]  | [DL] [mm50]  
-  | dm3        | [DL] [dm05]  | [DL] [dm10]  | [DL] [dm20]  | [DL] [dm50]  
-  | ce10       | [DL] [ce05]  | [DL] [ce10]  | [DL] [ce20]  | [DL] [ce50]  
-  | sacCer3    | [DL] [sc05]  | [DL] [sc10]  | [DL] [sc20]  | [DL] [sc50]  
+  | hg19       | [⬇︎] [hg05]  | [⬇︎] [hg10]  | [⬇︎] [hg20]  | [⬇︎] [hg50]  
+  | mm9        | [⬇︎] [mm05]  | [⬇︎] [mm10]  | [⬇︎] [mm20]  | [⬇︎] [mm50]  
+  | dm3        | [⬇︎] [dm05]  | [⬇︎] [dm10]  | [⬇︎] [dm20]  | [⬇︎] [dm50]  
+  | ce10       | [⬇︎] [ce05]  | [⬇︎] [ce10]  | [⬇︎] [ce20]  | [⬇︎] [ce50]  
+  | sacCer3    | [⬇︎] [sc05]  | [⬇︎] [sc10]  | [⬇︎] [sc20]  | [⬇︎] [sc50]  
 
 <br />
 
