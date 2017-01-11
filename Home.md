@@ -43,7 +43,7 @@ Raw sequence data from SRXs as shown above were aligned to reference genomes wit
 3. Resultant SAM-formatted files were then binarized into BAM format with [SAMtools][samtools] (ver 0.1.19; `samtools view`) and sorted (`samtools sort`) before removing PCR duplicates (`samtools rmdup`).
 4. BedGraph-formatted coverage scores were calculated with [bedtools][bedtools] (ver 2.17.0; `genomeCoverageBed`) in RPM (Reads Per Million mapped reads) units with `-scale 1000000/N` option, where N is mapped read counts after removing PCR duplicates as shown in section 3.
 5. BedGraph files were binarized into BigWig format with [UCSC][UCSCtools]  `bedGraphToBigWig` tool (ver 4).
-BAM files made in (3) were used to peak-call with [MACS2][MACS2] (ver 2.1.0; `macs2 callpeak`) in BED4 format. Options for _q_-value threshold were set (`-q 1e-05`, `1e-10`, or `1e-20`), with the options for genome sizes as follows:
+BAM files made in (3) were used to peak-call with [MACS2][MACS2] (ver 2.1.0; `macs2 callpeak`) in BED4 format. Options for _Q_-value threshold were set (`-q 1e-05`, `1e-10`, or `1e-20`), with the options for genome sizes as follows:
 
     - hg19: `-g hs`
     - mm9: `-g mm`
@@ -51,7 +51,7 @@ BAM files made in (3) were used to peak-call with [MACS2][MACS2] (ver 2.1.0; `ma
     - ce10: `-g ce`
     - sacCer3: `-g 12100000`
 
-    Each row in the BED4 files includes the genomic location in the 1st to 3rd columns and MACS2 score (-10\*Log<sub>10</sub>[MACS2 *q*-value]) in the 4th column.
+    Each row in the BED4 files includes the genomic location in the 1st to 3rd columns and MACS2 score (-10\*Log<sub>10</sub>[MACS2 *Q*-value]) in the 4th column.
 6. BED4 files were binarized into BigBed format with [UCSC][UCSCtools] `bedToBigBed` tool (ver 2.5).
 
 
@@ -148,13 +148,13 @@ The ChIP-Atlas **Target Genes** feature predicts genes directly regulated by giv
 ###Methods
 
 1. Peak-call data:  
-  BED4-formatted peak-call data of each SRX made in section **2.5** were used (MACS2 *q*-value < 1E-05; antigen class = ‘TFs and others’).
+  BED4-formatted peak-call data of each SRX made in section **2.5** were used (MACS2 *Q*-value < 1E-05; antigen class = ‘TFs and others’).
 2. Preparation of TSS library:  
   Location of TSSs and gene symbols were according to refFlat files (at [UCSC FTP site][UCSC_FTP]); only protein-coding genes were used for this analysis.
 3. Preparation of STRING library:  
   [STRING][STRING] is a comprehensive database recording protein-protein and protein-gene interactions based on experimental evidence. A file describing all interactions was downloaded from [protein.actions.v10.txt.gz][STRING_DL], and the protein IDs were converted to gene symbols with  [protein.aliases.v10.txt.gz][STRING_DL].
 4. Processing:  
-  `bedtools window` command ([bedtools][bedtools] ver 2.17.0) was used to search target genes from peak-call data (**5.1**) from the TSS library (**5.2**) with a window size option (`-w 1000`, `5000`, or `10000`). Peak-call data of the same antigens were collected, and MACS2 scores (-10\*Log<sub>10</sub>[MACS2 *q*-value]) were indicated as heatmap colors on the web browser (MACS2 score = 0, 500, 1000 → color = blue, green, red) (see [example][tgSample]). If a gene intersected with multiple peaks of a single SRX, the highest MACS2 score was chosen for the color indication. The ‘Average’ column at the far left of the table shows the means of the MACS2 scores in the same row. The ‘STRING’ column on the far right indicates the STRING scores for the protein-gene interaction according to STRING library (**5.3**). For more details, protein-gene pairs in [protein.actions.v10.txt.gz][STRING_DL] file were extracted when meeting the following conditions:
+  `bedtools window` command ([bedtools][bedtools] ver 2.17.0) was used to search target genes from peak-call data (**5.1**) from the TSS library (**5.2**) with a window size option (`-w 1000`, `5000`, or `10000`). Peak-call data of the same antigens were collected, and MACS2 scores (-10\*Log<sub>10</sub>[MACS2 *Q*-value]) were indicated as heatmap colors on the web browser (MACS2 score = 0, 500, 1000 → color = blue, green, red) (see [example][tgSample]). If a gene intersected with multiple peaks of a single SRX, the highest MACS2 score was chosen for the color indication. The ‘Average’ column at the far left of the table shows the means of the MACS2 scores in the same row. The ‘STRING’ column on the far right indicates the STRING scores for the protein-gene interaction according to STRING library (**5.3**). For more details, protein-gene pairs in [protein.actions.v10.txt.gz][STRING_DL] file were extracted when meeting the following conditions:
     - 1st column (item\_id\_a) == Query antigen
     - 2nd column (item\_id\_b) == Target gene
     - 3rd column (mode) == "expression"
@@ -312,7 +312,7 @@ All ChIP-seq experiments recorded in ChIP-Atlas are described in **experimentLis
   
   _Example_:  
   http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/eachData/bed**05**/**SRX097088**.**05**.bed  
-  (Peak-call data of SRX097088 with _q_-value < 1E-05.)
+  (Peak-call data of SRX097088 with _Q_-value < 1E-05.)
   
 - **Peak-call (BigBed)**  
   _Download URL_:  
@@ -321,7 +321,7 @@ All ChIP-seq experiments recorded in ChIP-Atlas are described in **experimentLis
   
   _Example_:  
   http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/eachData/bb**05**/**SRX097088**.**05**.bb  
-  (Peak-call data of SRX097088 with _q_-value < 1E-05.)
+  (Peak-call data of SRX097088 with _Q_-value < 1E-05.)
 
 <br />
 <a name="peak_browser_url"></a>
@@ -398,7 +398,7 @@ All ChIP-seq experiments recorded in ChIP-Atlas.
 | 5   | Cell type class  | Blood       |
 | 6   | Cell type                                       | K-562 |
 | 7   | Cell type description                      | Primary Tissue=Blood\|Tissue Diagnosis=Leukemia Chronic Myelogenous      |
-| 8   | Processing logs (# of reads, % mapped, % duplicates, # of peaks [_q_ < 1E-05])                       | 30180878,82.3,42.1,6691      |
+| 8   | Processing logs (# of reads, % mapped, % duplicates, # of peaks [_Q_ < 1E-05])                       | 30180878,82.3,42.1,6691      |
 | 9 | Title                              | GSM722415: GATA2 K562bmp r1 110325 3  |
 | 10- | Meta data submitted by authors                              | source_name=GATA2 ChIP-seq K562 BMP  |
 |  |                               | cell line=K562  |
@@ -418,7 +418,7 @@ All assembled peak-call data used in Peak Browser.
 | 4   | Antigen                         | GATA2 |
 | 5   | Cell type class  | All cell types       |
 | 6   | Cell type                                       | - |
-| 7   | Threshold                      | 05 (indicating _q_-value < 1E-05)     |
+| 7   | Threshold                      | 05 (indicating _Q_-value < 1E-05)     |
 | 8   | Experimental IDs included | SRX070877,SRX150427,SRX092303,SRX070876,SRX150668,...|
   
 <br />
@@ -476,9 +476,9 @@ Currently track hub feature is only provided based on files for each individual 
 
 
 <!-- Links to files -->
-[dataNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber_20161106.png "Data numbers"
-[antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20161106.png "Antigen classes"
-[cellTypeNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber_20161106.png "Cell type classes"
+[dataNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber_20170111.png "Data numbers"
+[antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20170111.png "Antigen classes"
+[cellTypeNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber_20170111.png "Cell type classes"
 
 [flowchart]: http://devbio.med.kyushu-u.ac.jp/chipatlas/img/flowchart.png "Flow chart"
 [ag_attributes]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ag_attributes.txt
@@ -488,7 +488,6 @@ Currently track hub feature is only provided based on files for each individual 
 [experimentList]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/experimentList.tab
 [fileList]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/fileList.tab
 [analysisList]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/analysisList.tab
-
 
 [hg05]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.05.bed.gz
 [hg10]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.10.bed.gz
