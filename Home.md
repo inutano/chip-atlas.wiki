@@ -337,7 +337,7 @@ _Example_:
 _Note_:  
 As the file size of the assembled peak-call data used in “Peak Browser” is very huge, we recommend you to download the lighter version of all peak-call data (see below URLs and table schema), and to join the SRXs with the sample metadata described in **experimentList.tab** ([Download] [experimentList], [Table schema](#experimentList_schema)) on a command-line interface.
 
-- URLs to download the lighter version of all peak-call data and MACS2 _Q_-value thresholds:
+- Download the lighter version of all peak-call data (_Q_: MACS2 _Q_-value thresholds).
 
   | Genome     | _Q_ < 1E-05        | _Q_ < 1E-10        | _Q_ < 1E-20        | _Q_ < 1E-50  
   |------------|--------------------|--------------------|--------------------|--------------
