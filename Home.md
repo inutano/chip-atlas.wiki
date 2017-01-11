@@ -114,7 +114,7 @@ Experimental materials used for each SRX were manually annotated to allow for ex
 
 <a name="peak_browser_doc"></a>
 ## 4. Peak Browser
-ChIP-Atlas **Peak Browser** allows users to search for proteins bound to given genomic loci on the genome browser IGV. This is useful for predicting cis-regulatory elements, as well as to find regulatory proteins and the epigenetic status of given regions. BED4-formatted peak-call data from **2.5** were concatenated and converted to BED9 + GFF3 format to browse on genome browser IGV.
+ChIP-Atlas **Peak Browser** allows users to search for proteins bound to given genomic loci on the genome browser IGV. This is useful for predicting cis-regulatory elements, as well as to find regulatory proteins and the epigenetic status of given regions. BED4-formatted peak-call data from **2.5** were concatenated and converted to BED9 + GFF3 format to browse on genome browser IGV. The BED9 files can be downloaded from Peak Browser web site, and the table schema is as follows:
 
 | Column     | Description                             | Example   |
 |------------|-----------------------------------------|-----------|
@@ -123,7 +123,7 @@ ChIP-Atlas **Peak Browser** allows users to search for proteins bound to given g
 | Column 2   | Begin                                   | 1234      |
 | Column 3   | End                                     | 5678      |
 | Column 4*  | Sample metadata                         | (Strings) |
-| Column 5   | -10Log<sub>10</sub>(MACS2 *q*-value)    | 345       |
+| Column 5   | -10Log<sub>10</sub>(MACS2 *Q*-value)    | 345       |
 | Column 6   | .                                       | .         |
 | Column 7   | Begin (= Column 2)                      | 1234      |
 | Column 8   | End (= Column 3)                        | 5678      |
@@ -137,6 +137,8 @@ ChIP-Atlas **Peak Browser** allows users to search for proteins bound to given g
 - **Column 9  
   Heatmap color codes for Column 5.  
   (If Column 5 is 0, 500, or 1000, then colors are blue, green, or red, respectively.)
+  
+To find the URLs of the BED9 files, [see](#peak_browser_url) **Assembled Peak-call data used in “Peak Browser”** section of **8. Downloads** chapter.
 
 <a name="target_genes_doc"></a>
 ## 5. Target Genes
