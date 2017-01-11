@@ -341,7 +341,7 @@ As the file size of the assembled peak-call data used in “Peak Browser” is v
 
   | Genome     | _Q_ < 1E-05  | _Q_ < 1E-10  | _Q_ < 1E-20  | _Q_ < 1E-50  
   |------------|--------------|--------------|--------------|--------------
-  | hg19       | [DL] [hg05]  | [DL] [hg10]  | [DL] [hg20]  | [DL] [hg50]  
+  | hg19       | [DL] [hg05]  | [http://yajidesign.com/i/0104/0104.png] [hg10]  | [DL] [hg20]  | [DL] [hg50]  
   | mm9        | [DL] [mm05]  | [DL] [mm10]  | [DL] [mm20]  | [DL] [mm50]  
   | dm3        | [DL] [dm05]  | [DL] [dm10]  | [DL] [dm20]  | [DL] [dm50]  
   | ce10       | [DL] [ce05]  | [DL] [ce10]  | [DL] [ce20]  | [DL] [ce50]  
