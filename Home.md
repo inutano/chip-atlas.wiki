@@ -324,34 +324,43 @@ All ChIP-seq experiments recorded in ChIP-Atlas are described in **experimentLis
   (Peak-call data of SRX097088 with _q_-value < 1E-05.)
 
 <br />
-## 4. Peak Browser
-ChIP-Atlas **Peak Browser** allows users to search for proteins bound to given genomic loci on the genome browser IGV. This is useful for predicting cis-regulatory elements, as well as to find regulatory proteins and the epigenetic status of given regions. BED4-formatted peak-call data from **2.5** were concatenated and converted to BED9 + GFF3 format to browse on genome browser IGV. The BED9 files can be downloaded from Peak Browser web site, and the table schema is as follows:
-
-| Column     | Description                             | Example   |
-|------------|-----------------------------------------|-----------|
-| Header     | Track name and link URL                 | (Strings) |
-| Column 1   | Chromosome                              | chr12     |
-| Column 2   | Begin                                   | 1234      |
-| Column 3   | End                                     | 5678      |
-| Column 4*  | Sample metadata                         | (Strings) |
-| Column 5   | -10Log<sub>10</sub>(MACS2 *Q*-value)    | 345       |
-| Column 6   | .                                       | .         |
-| Column 7   | Begin (= Column 2)                      | 1234      |
-| Column 8   | End (= Column 3)                        | 5678      |
-| Column 9** | Color code                              | 255,61,0  |
-
-
-
-
-- *Column 4  
-  Sample metadata described in GFF3 format to show annotated antigens and cell types on IGV. Furthermore, mousing over a peak displays accession number, title, and all attribute values described in Biosample metadata for the SRX.
-- **Column 9  
-  Heatmap color codes for Column 5.  
-  (If Column 5 is 0, 500, or 1000, then colors are blue, green, or red, respectively.)
+<a name="peak_browser_url"></a>
+###Assembled Peak-call data used in “Peak Browser”
+_Download URL_:  
+  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/assembled/**File_name**.bed  
+  (**Genome** and **File_name** are listed in **fileList.tab** \[[Download] [fileList], [Table schema](#fileList_schema)\])  
   
-To find the URLs of the BED9 files, [see](#peak_browser_url) **Assembled Peak-call data used in “Peak Browser”** section of **8. Downloads** chapter.
+_Example_:  
+  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/assembled/**Oth.ALL.05.GATA2.AllCell**.bed  
+  (All peak-call data of GATA2 in all cell types with _Q_-value < 1E-05.)
+  
+_Note_:  
+As the file size of the assembled Peak-call data used in “Peak Browser” is very huge, we recommend you to download the lighter version of all peak-call data (see below URLs and table schema), and to join the SRXs with the sample metadata described in **experimentList.tab** ([Download] [experimentList], [Table schema](#experimentList_schema)) on a command-line interface.
 
-<a name="target_genes_doc"></a>
+- URLs to download the lighter version of all peak-call data and _Q_-value thresholds:
+
+  | Genome     | _Q_ < 1E-05  | _Q_ < 1E-10  | _Q_ < 1E-20  | _Q_ < 1E-50  
+  |------------|--------------|--------------|--------------|--------------
+  | hg19       | [DL] [hg05]  | [DL] [hg10]  | [DL] [hg20]  | [DL] [hg50]  
+  | mm9        | [DL] [mm05]  | [DL] [mm10]  | [DL] [mm20]  | [DL] [mm50]  
+  | dm3        | [DL] [dm05]  | [DL] [dm10]  | [DL] [dm20]  | [DL] [dm50]  
+  | ce10       | [DL] [ce05]  | [DL] [ce10]  | [DL] [ce20]  | [DL] [ce50]  
+  | sacCer3    | [DL] [sc05]  | [DL] [sc10]  | [DL] [sc20]  | [DL] [sc50]  
+
+<br />
+
+- Table schema of the lighter version of all peak-call data:
+
+  | Column     | Description                             | Example   |
+  |------------|-----------------------------------------|-----------|
+  | Column 1   | Chromosome                              | chr12     |
+  | Column 2   | Begin                                   | 1234      |
+  | Column 3   | End                                     | 5678      |
+  | Column 4   | SRX                                     | SRX344646 |
+  | Column 5   | -10Log<sub>10</sub>(MACS2 *Q*-value)    | 345       |
+
+
+<br />
 ###Analyzed data used in “Target Genes”
 _Download URL_:  
   http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/target/**Protein**.**Distance**.tsv  
