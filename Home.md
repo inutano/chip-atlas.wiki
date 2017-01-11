@@ -339,6 +339,8 @@ As the file size of the assembled peak-call data used in “Peak Browser” is v
 
 - URLs to download the lighter version of all peak-call data and MACS2 _Q_-value thresholds:
 
+  | Genome     | _Q_ < 1E-05  | _Q_ < 1E-10  | _Q_ < 1E-20  | _Q_ < 1E-50  
+  |------------|--------------|--------------|--------------|--------------
   | hg19       | [⬇︎] [hg05]  | [⬇︎] [hg10]  | [⬇︎] [hg20]  | [⬇︎] [hg50]  
   | mm9        | [⬇︎] [mm05]  | [⬇︎] [mm10]  | [⬇︎] [mm20]  | [⬇︎] [mm50]  
   | dm3        | [⬇︎] [dm05]  | [⬇︎] [dm10]  | [⬇︎] [dm20]  | [⬇︎] [dm50]  
