@@ -212,7 +212,7 @@ Eventually, a set of nine Boolean results (similar or not) is returned to indica
 
 <a name="virtual_chip_doc"></a>
 ## 7. in silico ChIP
-###Introduction
+### Introduction
 ChIP-Atlas **in silico ChIP** accepts users’ data in the following three formats:
 
 - Genomic regions in BED format (to search proteins bound to the regions)
@@ -383,7 +383,7 @@ _Example_:
   (Spaces ` ` in the name of cell type class must be replaced with underscores `_`.)
 
 <br />
-###Tables summarizing metadata and files  
+### Tables summarizing metadata and files  
 <a name="experimentList_schema"></a>
 
 - **experimentList.tab** ([Download] [experimentList])  
