@@ -325,6 +325,8 @@ All ChIP-seq experiments recorded in ChIP-Atlas are described in **experimentLis
 
 <br />
 <a name="peak_browser_url"></a>
+
+
 ### Assembled Peak-call data used in “Peak Browser”
 _Download URL_:  
   http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/assembled/**File_name**.bed  
@@ -339,13 +341,17 @@ As the file size of the assembled peak-call data used in “Peak Browser” is v
 
 - Download the lighter version of all peak-call data (_Q_: MACS2 _Q_-value thresholds).
 
+
+
   | Genome     | _Q_ < 1E-05        | _Q_ < 1E-10        | _Q_ < 1E-20        | _Q_ < 1E-50  
   |------------|--------------------|--------------------|--------------------|--------------
-  | hg19       | [<u>⬇︎</u>] [hg05]  | [<u>⬇︎</u>] [hg10]  | [<u>⬇︎</u>] [hg20]  | [<u>⬇︎</u>] [hg50]  
-  | mm9        | [<u>⬇︎</u>] [mm05]  | [<u>⬇︎</u>] [mm10]  | [<u>⬇︎</u>] [mm20]  | [<u>⬇︎</u>] [mm50]  
-  | dm3        | [<u>⬇︎</u>] [dm05]  | [<u>⬇︎</u>] [dm10]  | [<u>⬇︎</u>] [dm20]  | [<u>⬇︎</u>] [dm50]  
-  | ce10       | [<u>⬇︎</u>] [ce05]  | [<u>⬇︎</u>] [ce10]  | [<u>⬇︎</u>] [ce20]  | [<u>⬇︎</u>] [ce50]  
-  | sacCer3    | [<u>⬇︎</u>] [sc05]  | [<u>⬇︎</u>] [sc10]  | [<u>⬇︎</u>] [sc20]  | [<u>⬇︎</u>] [sc50]  
+  | hg19       | [<u>⬇︎</u>][hg05]  | [<u>⬇︎</u>][hg10]  | [<u>⬇︎</u>][hg20]  | [<u>⬇︎</u>][hg50]  
+  | mm9        | [<u>⬇︎</u>][mm05]  | [<u>⬇︎</u>][mm10]  | [<u>⬇︎</u>][mm20]  | [<u>⬇︎</u>][mm50]  
+  | dm3        | [<u>⬇︎</u>][dm05]  | [<u>⬇︎</u>][dm10]  | [<u>⬇︎</u>][dm20]  | [<u>⬇︎</u>][dm50]  
+  | ce10       | [<u>⬇︎</u>][ce05]  | [<u>⬇︎</u>][ce10]  | [<u>⬇︎</u>][ce20]  | [<u>⬇︎</u>][ce50]  
+  | sacCer3    | [<u>⬇︎</u>][sc05]  | [<u>⬇︎</u>][sc10]  | [<u>⬇︎</u>][sc20]  | [<u>⬇︎</u>][sc50]  
+
+
 
 <br />
 
@@ -361,6 +367,8 @@ As the file size of the assembled peak-call data used in “Peak Browser” is v
 
 
 <br />
+
+
 ### Analyzed data used in “Target Genes”
 _Download URL_:  
   http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/target/**Protein**.**Distance**.tsv  
@@ -372,6 +380,8 @@ _Example_:
   (TSV file describing the genes bound by POU5F1 at TSS ± 5 kb.)
 
 <br />
+
+
 ### Analyzed data used in “Colocalization”
 _Download URL_:  
   http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/colo/**Protein**.**Cell\_type\_class**.tsv  
@@ -383,6 +393,8 @@ _Example_:
   (Spaces ` ` in the name of cell type class must be replaced with underscores `_`.)
 
 <br />
+
+
 ### Tables summarizing metadata and files  
 <a name="experimentList_schema"></a>
 
