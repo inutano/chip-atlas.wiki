@@ -25,11 +25,11 @@ Currently, most academic journals require that authors of studies including high
 
 <a name="primary_processing_doc"></a>
 ## 2. Primary processing
-###Introduction
+### Introduction
 Raw sequence data from SRXs as shown above were aligned to reference genomes with Bowtie2 before being analyzed for coverage in BigWig format and peak-calls in BED format.  
 ![][flowchart]
 
-###Methods
+### Methods
 
 1. Binarized sequence raw data (.sra) for each SRX were downloaded and decoded into Fastq format with the `fastq-dump` command of [SRA Toolkit][SraToolKit] (ver 2.3.2-4) with a default mode, except paired-end reads, which were decoded with the `--split-files` option. In an SRX including multiple runs, decoded Fastq files were concatenated into a single one.
 2. Fastq files were then aligned with [Bowtie 2][bowtie2] (ver 2.2.2) with a default mode, except paired-end reads, for which two Fastq files were specified with `-1` and `-2` options. The following genome assemblies were used for the alignment and subsequent processing:
@@ -59,10 +59,10 @@ BAM files made in (3) were used to peak-call with [MACS2][MACS2] (ver 2.1.0; `ma
 
 <a name="data_annotation_doc"></a>
 ## 3. Data Annotation
-###Introduction
+### Introduction
 Experimental materials used for each SRX were manually annotated to allow for extracting data via keywords for antigens and cell types.
 
-###Methods
+### Methods
 
 1. Sample metadata for all SRXs (biosample_set.xml) were downloaded from the [NCBI FTP site][NCBImeta] to extract the attributes for antigens and antibodies (see [here][ag_attributes]) as well as cell types and tissues (see [here][ct_attributes]).
 2. According to the attribute values ascribed to each SRX, antigens and cell types used were manually annotated by curators who have been fully trained on molecular and developmental biology. Each annotation has a ‘Class’ and ‘Subclass’ as shown in **antigenList.tab** ([Download][antigenList], [Table schema](#antigenList_schema)) and **celltypeList.tab** ([Download][celltypeList], [Table schema](#celltypeList_schema)).
@@ -142,10 +142,10 @@ To find the URLs of the BED9 files, [see](#peak_browser_url) **Assembled Peak-ca
 
 <a name="target_genes_doc"></a>
 ## 5. Target Genes
-###Introduction
+### Introduction
 The ChIP-Atlas **Target Genes** feature predicts genes directly regulated by given proteins, based on binding profiles of all public ChIP-seq data for particular gene loci. Target genes were accepted if the peak-call intervals of a given protein overlapped with a transcription start site (TSS) ± N kb (N = 1, 5, or 10).
 
-###Methods
+### Methods
 
 1. Peak-call data:  
   BED4-formatted peak-call data of each SRX made in section **2.5** were used (MACS2 *Q*-value < 1E-05; antigen class = ‘TFs and others’).
@@ -162,10 +162,10 @@ The ChIP-Atlas **Target Genes** feature predicts genes directly regulated by giv
 
 <a name="colocalization_doc"></a>
 ## 6. Colocalization
-###Introduction
+### Introduction
 Many transcription factors (TFs) form complexes to promote or enhance transcriptional activity (e.g., Pou5f1, Nanog, and Sox2 in mouse ES cells). ChIP-seq profiles of such TFs are often similar, showing colocalization on multiple genomic regions. The ChIP-Atlas **Colocalization** predicts colocalization partners of given TFs, evaluated through comprehensive and combinatorial similarity analyses of all public ChIP-seq data.
 
-###Algorithms
+### Algorithms
 BED4-formatted peak-call data made in section **2.5** were analyzed to evaluate the similarities to other peak-call data in identical cell-type classes. Their similarities were analyzed with CoLo, a tool to evaluate the colocalization of transcription factors (TFs) with multiple ChIP-seq peak-call data. Advantages of CoLo are:
 
 (**a**) it compensates for biases derived from different experimental conditions.  
@@ -183,7 +183,7 @@ These three groups are used as independent data to evaluate similarity through t
 ```
 Eventually, a set of nine Boolean results (similar or not) is returned to indicate the similarity of SRX\_1 and SRX\_2.
 
-###Methods
+### Methods
 
 1. Peak-call data: Same as (**5.1**).
 2. STRING library: Same as (**5.2**).
@@ -230,7 +230,7 @@ In addition, the following analyses are possible by specifying the data for comp
 |Genes  |RefSeq coding genes|Proteins bound to genes more often than other RefSeq genes.         |
 |Genes  |Genes              |Proteins differentially bound between the two sets of gene lists.    |
 
-###Requirements and acceptable data
+### Requirements and acceptable data
 
 - Reference peak-call data (upper panels (**1** to **3**) of the [submission form][insilicoChIP]):  
 Comprehensive peak-call data as described above (**4. Peak browser**). The result will be returned more quickly if the classes of antigens and cell-types are specified.
@@ -267,7 +267,7 @@ Gene symbols must be entered according to following nomenclatures:
   <br>
 If the gene lists are described using any other format (e.g., Gene IDs in Refseq or Emsemble format), use a batch conversion tool such as [DAVID][DAVID] (Convert into OFFICIAL\_GENE\_SYMBOL with Gene ID Conversion Tool).
 
-###Methods
+### Methods
 
 1. Submitted data are converted to BED files depending on the data types.
 
@@ -295,7 +295,7 @@ If the gene lists are described using any other format (e.g., Gene IDs in Refseq
 
 <a name="downloads_doc"></a>
 ## 8. Downloads
-###Data for each SRX
+### Data for each SRX
 All ChIP-seq experiments recorded in ChIP-Atlas are described in **experimentList.tab** ([Download] [experimentList], [Table schema](#experimentList_schema))  
 
 - **BigWig**  
@@ -325,7 +325,7 @@ All ChIP-seq experiments recorded in ChIP-Atlas are described in **experimentLis
 
 <br />
 <a name="peak_browser_url"></a>
-###Assembled Peak-call data used in “Peak Browser”
+### Assembled Peak-call data used in “Peak Browser”
 _Download URL_:  
   http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/assembled/**File_name**.bed  
   (**Genome** and **File_name** are listed in **fileList.tab** \[[Download] [fileList], [Table schema](#fileList_schema)\])  
@@ -361,7 +361,7 @@ As the file size of the assembled peak-call data used in “Peak Browser” is v
 
 
 <br />
-###Analyzed data used in “Target Genes”
+### Analyzed data used in “Target Genes”
 _Download URL_:  
   http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/target/**Protein**.**Distance**.tsv  
   (**Protein**s are listed in **analysisList.tab** \[[Download] [analysisList], [Table schema](#analysisList_schema)\])  
@@ -372,7 +372,7 @@ _Example_:
   (TSV file describing the genes bound by POU5F1 at TSS ± 5 kb.)
 
 <br />
-###Analyzed data used in “Colocalization”
+### Analyzed data used in “Colocalization”
 _Download URL_:  
   http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/colo/**Protein**.**Cell\_type\_class**.tsv  
   (**Protein** and **Cell\_type\_class** are listed in **analysisList.tab** \[[Download] [analysisList], [Table schema](#analysisList_schema)\])  
@@ -476,9 +476,9 @@ Currently track hub feature is only provided based on files for each individual 
 
 
 <!-- Links to files -->
-[dataNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber_20170210.png "Data numbers"
-[antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20170210.png "Antigen classes"
-[cellTypeNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber_20170210.png "Cell type classes"
+[dataNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber_20170325.png "Data numbers"
+[antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20170325.png "Antigen classes"
+[cellTypeNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber_20170325.png "Cell type classes"
 
 [flowchart]: http://devbio.med.kyushu-u.ac.jp/chipatlas/img/flowchart.png "Flow chart"
 [ag_attributes]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ag_attributes.txt
