@@ -296,7 +296,7 @@ If the gene lists are described using any other format (e.g., Gene IDs in Refseq
 <a name="downloads_doc"></a>
 ## 8. Downloads
 ### Data for each SRX
-All ChIP-seq experiments recorded in ChIP-Atlas are described in **experimentList.tab** ([Download] [experimentList], [Table schema](#experimentList_schema))  
+All ChIP-seq experiments recorded in ChIP-Atlas are described in **experimentList.tab** ([Download][experimentList], [Table schema](#experimentList_schema))  
 
 - **BigWig**  
   _Download URL_:  
@@ -330,14 +330,14 @@ All ChIP-seq experiments recorded in ChIP-Atlas are described in **experimentLis
 ### Assembled Peak-call data used in “Peak Browser”
 _Download URL_:  
   http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/assembled/**File_name**.bed  
-  (**Genome** and **File_name** are listed in **fileList.tab** \[[Download] [fileList], [Table schema](#fileList_schema)\])  
+  (**Genome** and **File_name** are listed in **fileList.tab** \[[Download][fileList], [Table schema](#fileList_schema)\])  
   
 _Example_:  
   http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/assembled/**Oth.ALL.05.GATA2.AllCell**.bed  
   (All peak-call data of GATA2 in all cell types with _Q_-value < 1E-05.)
   
 _Note_:  
-As the file size of the assembled peak-call data used in “Peak Browser” is very huge, we recommend you to download the lighter version of all peak-call data (see below URLs and table schema), and to join the SRXs with the sample metadata described in **experimentList.tab** ([Download] [experimentList], [Table schema](#experimentList_schema)) on a command-line interface.
+As the file size of the assembled peak-call data used in “Peak Browser” is very huge, we recommend you to download the lighter version of all peak-call data (see below URLs and table schema), and to join the SRXs with the sample metadata described in **experimentList.tab** ([Download][experimentList], [Table schema](#experimentList_schema)) on a command-line interface.
 
 - Download the lighter version of all peak-call data (_Q_: MACS2 _Q_-value thresholds).
 
@@ -372,7 +372,7 @@ As the file size of the assembled peak-call data used in “Peak Browser” is v
 ### Analyzed data used in “Target Genes”
 _Download URL_:  
   http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/target/**Protein**.**Distance**.tsv  
-  (**Protein**s are listed in **analysisList.tab** \[[Download] [analysisList], [Table schema](#analysisList_schema)\])  
+  (**Protein**s are listed in **analysisList.tab** \[[Download][analysisList], [Table schema](#analysisList_schema)\])  
   (**Distance** = 1, 5, or 10, indicating the distance [kb] from TSS.)  
   
 _Example_:  
@@ -385,7 +385,7 @@ _Example_:
 ### Analyzed data used in “Colocalization”
 _Download URL_:  
   http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/colo/**Protein**.**Cell\_type\_class**.tsv  
-  (**Protein** and **Cell\_type\_class** are listed in **analysisList.tab** \[[Download] [analysisList], [Table schema](#analysisList_schema)\])  
+  (**Protein** and **Cell\_type\_class** are listed in **analysisList.tab** \[[Download][analysisList], [Table schema](#analysisList_schema)\])  
   
 _Example_:  
   http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/colo/**POU5F1**.**Pluripotent\_stem\_cell**.tsv  
@@ -398,7 +398,7 @@ _Example_:
 ### Tables summarizing metadata and files  
 <a name="experimentList_schema"></a>
 
-- **experimentList.tab** ([Download] [experimentList])  
+- **experimentList.tab** ([Download][experimentList])  
 All ChIP-seq experiments recorded in ChIP-Atlas.
 
 | Column     | Description                             | Example   |
@@ -419,7 +419,7 @@ All ChIP-seq experiments recorded in ChIP-Atlas.
 <br />
 <a name="fileList_schema"></a>
 
-- **fileList.tab** ([Download] [fileList])  
+- **fileList.tab** ([Download][fileList])  
 All assembled peak-call data used in Peak Browser.
 
 | Column     | Description                             | Example   |
@@ -436,7 +436,7 @@ All assembled peak-call data used in Peak Browser.
 <br />
 <a name="analysisList_schema"></a>
 
-- **analysisList.tab** ([Download] [analysisList])  
+- **analysisList.tab** ([Download][analysisList])  
 All proteins shown in “Target Genes” and “Colocalization”.
 
 | Column     | Description                             | Example   |
@@ -449,7 +449,7 @@ All proteins shown in “Target Genes” and “Colocalization”.
 <br />
 <a name="antigenList_schema"></a>
 
-- **antigenList.tab** ([Download] [antigenList])  
+- **antigenList.tab** ([Download][antigenList])  
 All antigens recorded in ChIP-Atlas.
 
 | Column     | Description                             | Example   |
@@ -465,7 +465,7 @@ All antigens recorded in ChIP-Atlas.
 <br />
 <a name="celltypeList_schema"></a>
 
-- **celltypeList.tab** ([Download] [celltypeList])  
+- **celltypeList.tab** ([Download][celltypeList])  
 All cell types recorded in ChIP-Atlas.
 
 | Column     | Description                             | Example   |
@@ -488,9 +488,9 @@ Currently track hub feature is only provided based on files for each individual 
 
 
 <!-- Links to files -->
-[dataNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber_20170325.png "Data numbers"
-[antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20170325.png "Antigen classes"
-[cellTypeNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber_20170325.png "Cell type classes"
+[dataNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber_20170801.png "Data numbers"
+[antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20170801.png "Antigen classes"
+[cellTypeNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber_20170801.png "Cell type classes"
 
 [flowchart]: http://devbio.med.kyushu-u.ac.jp/chipatlas/img/flowchart.png "Flow chart"
 [ag_attributes]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ag_attributes.txt
