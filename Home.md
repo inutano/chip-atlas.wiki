@@ -36,6 +36,7 @@ Raw sequence data from SRXs as shown above were aligned to reference genomes wit
 
     - **hg19** (_H. sapiens_)
     - **mm9** (_M. musculus_)
+    - **rn6** (_R. norvegicus_)
     - **dm3** (_D. melanogaster_)
     - **ce10** (_C. elegans_)
     - **sacCer3** (_S. cerevisiae_)
@@ -47,6 +48,7 @@ BAM files made in (3) were used to peak-call with [MACS2][MACS2] (ver 2.1.0; `ma
 
     - hg19: `-g hs`
     - mm9: `-g mm`
+    - rn6: `-g 2.15e9`
     - dm3: `-g dm`
     - ce10: `-g ce`
     - sacCer3: `-g 12100000`
@@ -75,6 +77,7 @@ Experimental materials used for each SRX were manually annotated to allow for ex
 
             * [HGNC][HGNC] (*H. sapiens*)  
             * [MGI][MGI] (*M. musculus*)
+            * [RGD][MGI] (*R. norvegicus*)
             * [FlyBase][FlyBase] (*D. melanogaster*)
             * [WormBase][WormBase] (*C. elegans*)
             * [SGD][SGD] (*S. cerevisiae*)  
@@ -84,7 +87,7 @@ Experimental materials used for each SRX were manually annotated to allow for ex
         + If an antibody recognizes multiple molecules in a family, the first in an ascending order was chosen.  
         (e.g., Anti-SMAD2/3 antibody → SMAD2)
 4. Criteria for cell types annotation:
-    - **_H. sapiens_ and _M. musculus_**  
+    - **_H. sapiens_, _M. musculus_ and _R. norvegicus_**  
       Cell types were mainly classified by the tissues derived from. ES and iPS cells were exceptionally classified in ‘Pluripotent stem cell’ class.
 
 
@@ -246,6 +249,7 @@ Comprehensive peak-call data as described above (**4. Peak browser**). The resul
   
   - hg19 (*H. sapiens*)
   - mm9 (*M. musculus*)
+  - rn6 (*R. norvegicus*)
   - dm3 (*D. melanogaster*)
   - ce10 (*C. elegans*)
   - sacCer3 (*S. cerevisiae*)
@@ -259,6 +263,7 @@ Gene symbols must be entered according to following nomenclatures:
     
     * [HGNC][HGNC] (*H. sapiens*)  
     * [MGI][MGI] (*M. musculus*)
+    * [RGD][RGD] (*R. norvegicus*)
     * [FlyBase][FlyBase] (*D. melanogaster*)
     * [WormBase][WormBase] (*C. elegans*)
     * [SGD][SGD] (*S. cerevisiae*)
@@ -488,9 +493,9 @@ Currently track hub feature is only provided based on files for each individual 
 
 
 <!-- Links to files -->
-[dataNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber_20171004.png "Data numbers"
-[antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20171004.png "Antigen classes"
-[cellTypeNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber_20171004.png "Cell type classes"
+[dataNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber_20171213.png "Data numbers"
+[antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20171213.png "Antigen classes"
+[cellTypeNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber_20171213.png "Cell type classes"
 
 [flowchart]: http://devbio.med.kyushu-u.ac.jp/chipatlas/img/flowchart.png "Flow chart"
 [ag_attributes]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ag_attributes.txt
@@ -542,6 +547,7 @@ Currently track hub feature is only provided based on files for each individual 
 [PMID_15702071]: http://www.ncbi.nlm.nih.gov/pubmed/15702071
 [HGNC]: http://www.genenames.org
 [MGI]: http://www.informatics.jax.org
+[RGD]: http://rgd.mcw.edu
 [FlyBase]: http://flybase.org
 [WormBase]: https://www.wormbase.org
 [SGD]: http://www.yeastgenome.org
