@@ -289,8 +289,8 @@ If the gene lists are described using any other format (e.g., Gene IDs in Refseq
      - “sanger” (*C. elegans*)
      - “sgd” (*S. cerevisiae*)
 
-
-
+      Unique TSSs of *R. norvegicus* genes are defined with a [gene list][RGD_geneList] distributed from [RGD][RGD].
+      
       The locations of TSSs are converted to BED format with the addition of widths specified in ‘Distance range from TSS’ on the [submission form][insilicoChIP]. If ‘RefSeq coding gene’ is set for the comparison, RefSeq coding genes excluding those in submitted list are processed to BED format as mentioned above.
 
 2. The overlaps between the BED (originated from panels **4** and **5** of the [submission form][insilicoChIP]) and reference peak-call data (specified on upper panels **1** to **3** of the [submission form][insilicoChIP]) are counted with `bedtools intersect` command ([BedTools2][bedtools]; ver 2.23.0).
@@ -352,6 +352,7 @@ As the file size of the assembled peak-call data used in “Peak Browser” is v
   |------------|--------------------|--------------------|--------------------|--------------
   | hg19       | [<u>⬇︎</u>][hg05]  | [<u>⬇︎</u>][hg10]  | [<u>⬇︎</u>][hg20]  | [<u>⬇︎</u>][hg50]  
   | mm9        | [<u>⬇︎</u>][mm05]  | [<u>⬇︎</u>][mm10]  | [<u>⬇︎</u>][mm20]  | [<u>⬇︎</u>][mm50]  
+  | rn6        | [<u>⬇︎</u>][rn05]  | [<u>⬇︎</u>][rn10]  | [<u>⬇︎</u>][rn20]  | [<u>⬇︎</u>][rn50]  
   | dm3        | [<u>⬇︎</u>][dm05]  | [<u>⬇︎</u>][dm10]  | [<u>⬇︎</u>][dm20]  | [<u>⬇︎</u>][dm50]  
   | ce10       | [<u>⬇︎</u>][ce05]  | [<u>⬇︎</u>][ce10]  | [<u>⬇︎</u>][ce20]  | [<u>⬇︎</u>][ce50]  
   | sacCer3    | [<u>⬇︎</u>][sc05]  | [<u>⬇︎</u>][sc10]  | [<u>⬇︎</u>][sc20]  | [<u>⬇︎</u>][sc50]  
@@ -516,6 +517,11 @@ Currently track hub feature is only provided based on files for each individual 
 [mm20]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.20.bed.gz
 [mm50]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.50.bed.gz
 
+[rn05]: http://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.05.bed.gz
+[rn10]: http://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.10.bed.gz
+[rn20]: http://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.20.bed.gz
+[rn50]: http://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.50.bed.gz
+
 [dm05]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.05.bed.gz
 [dm10]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.10.bed.gz
 [dm20]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.20.bed.gz
@@ -548,6 +554,7 @@ Currently track hub feature is only provided based on files for each individual 
 [HGNC]: http://www.genenames.org
 [MGI]: http://www.informatics.jax.org
 [RGD]: http://rgd.mcw.edu
+[RGD_geneList]: ftp://ftp.rgd.mcw.edu/pub/data_release/GENES_RAT.txt
 [FlyBase]: http://flybase.org
 [WormBase]: https://www.wormbase.org
 [SGD]: http://www.yeastgenome.org
