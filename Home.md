@@ -7,7 +7,7 @@ Documents for computational processing in ChIP-Atlas.
 4. [Peak Browser](#peak_browser_doc)
 5. [Target Genes](#target_genes_doc)
 6. [Colocalization](#colocalization_doc)
-7. [in silico ChIP](#virtual_chip_doc)
+7. [Enrichment Analysis](#Enrichment_Analysis_doc)
 8. [Downloads](#downloads_doc)
 9. [External Genome Browser](#external_genome_browser)
 
@@ -213,16 +213,16 @@ Eventually, a set of nine Boolean results (similar or not) is returned to indica
   - 3rd column (mode) == "binding"
 
 
-<a name="virtual_chip_doc"></a>
-## 7. in silico ChIP
+<a name="Enrichment_Analysis_doc"></a>
+## 7. Enrichment Analysis
 ### Introduction
-ChIP-Atlas **in silico ChIP** accepts users’ data in the following three formats:
+ChIP-Atlas **Enrichment Analysis** accepts users’ data in the following three formats:
 
 - Genomic regions in BED format (to search proteins bound to the regions)
 - Sequence motif (to search proteins bound to the motif)
 - Gene list (to search proteins bound to the genes)
 
-In addition, the following analyses are possible by specifying the data for comparison on the [submission form][insilicoChIP] of **in silico ChIP**:
+In addition, the following analyses are possible by specifying the data for comparison on the [submission form][Enrichment_Analysis_submission] of **Enrichment Analysis**:
 
 |Data in panel 4.|Data in panel 5.       |Aims and analyses                                                   |
 |-------|-------------------|--------------------------------------------------------------------|
@@ -235,9 +235,9 @@ In addition, the following analyses are possible by specifying the data for comp
 
 ### Requirements and acceptable data
 
-- Reference peak-call data (upper panels (**1** to **3**) of the [submission form][insilicoChIP]):  
+- Reference peak-call data (upper panels (**1** to **3**) of the [submission form][Enrichment_Analysis_submission]):  
 Comprehensive peak-call data as described above (**4. Peak browser**). The result will be returned more quickly if the classes of antigens and cell-types are specified.
-- BED (lower panels  (**4** and **5**) of the [submission form][insilicoChIP]):  
+- BED (lower panels  (**4** and **5**) of the [submission form][Enrichment_Analysis_submission]):  
 [UCSC BED format][UCSC_BED], minimally requiring three tab-delimited columns describing chromosome, and starting and ending positions.
 
   ```html
@@ -256,9 +256,9 @@ Comprehensive peak-call data as described above (**4. Peak browser**). The resul
   
   If the BED file is in other genome assembly, convert it to a suitable one with [UCSC liftOver tool][liftOver].
   
-- Motif (lower panels  (**4** and **5**) of the [submission form][insilicoChIP]):   
+- Motif (lower panels  (**4** and **5**) of the [submission form][Enrichment_Analysis_submission]):   
 A sequence motif described in [IUPAC nucleic acid notation][IUPAC]. In addition to normal codes (ATGC), ambiguity codes are also acceptable (WSMKRYBDHVN).
-- Gene list (lower panels  (**4** and **5**) of the [submission form][insilicoChIP]):   
+- Gene list (lower panels  (**4** and **5**) of the [submission form][Enrichment_Analysis_submission]):   
 Gene symbols must be entered according to following nomenclatures:
     
     * [HGNC][HGNC] (*H. sapiens*)  
@@ -291,11 +291,11 @@ If the gene lists are described using any other format (e.g., Gene IDs in Refseq
 
       Unique TSSs of *R. norvegicus* genes are defined with a [gene list][RGD_geneList] distributed from [RGD][RGD].
       
-      The locations of TSSs are converted to BED format with the addition of widths specified in ‘Distance range from TSS’ on the [submission form][insilicoChIP]. If ‘RefSeq coding gene’ is set for the comparison, RefSeq coding genes excluding those in submitted list are processed to BED format as mentioned above.
+      The locations of TSSs are converted to BED format with the addition of widths specified in ‘Distance range from TSS’ on the [submission form][Enrichment_Analysis_submission]. If ‘RefSeq coding gene’ is set for the comparison, RefSeq coding genes excluding those in submitted list are processed to BED format as mentioned above.
 
-2. The overlaps between the BED (originated from panels **4** and **5** of the [submission form][insilicoChIP]) and reference peak-call data (specified on upper panels **1** to **3** of the [submission form][insilicoChIP]) are counted with `bedtools intersect` command ([BedTools2][bedtools]; ver 2.23.0).
-3. *P*-values are calculated with two-tailed Fisher’s exact probability test (see [example][insilicoChIPsample]). The null hypothesis is that the intersection of reference peaks with submitted data in panel **4** occurs in the same proportion to those with data in pannel **5** of the [submission form][insilicoChIP]. *Q*-values are calculated with the Benjamini & Hochberg method.
-4. Fold enrichment is calculated by (column 6) / (column 7) of of the same row. If the ratio > 1, the rightmost column is ‘TRUE’, meaning that the proteins from column 3 binds to the data of panel **4** in a greater proportion than to those of panel **5** specified in the [submission form][insilicoChIP].
+2. The overlaps between the BED (originated from panels **4** and **5** of the [submission form][Enrichment_Analysis_submission]) and reference peak-call data (specified on upper panels **1** to **3** of the [submission form][Enrichment_Analysis_submission]) are counted with `bedtools intersect` command ([BedTools2][bedtools]; ver 2.23.0).
+3. *P*-values are calculated with two-tailed Fisher’s exact probability test (see [example][insilicoChIPsample]). The null hypothesis is that the intersection of reference peaks with submitted data in panel **4** occurs in the same proportion to those with data in pannel **5** of the [submission form][Enrichment_Analysis_submission]. *Q*-values are calculated with the Benjamini & Hochberg method.
+4. Fold enrichment is calculated by (column 6) / (column 7) of of the same row. If the ratio > 1, the rightmost column is ‘TRUE’, meaning that the proteins from column 3 binds to the data of panel **4** in a greater proportion than to those of panel **5** specified in the [submission form][Enrichment_Analysis_submission].
 
 
 <a name="downloads_doc"></a>
@@ -570,5 +570,5 @@ Currently track hub feature is only provided based on files for each individual 
 [DAVID]: https://david.ncifcrf.gov
 [tgSample]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/target/POU5F1.5.html
 [coloSample]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/colo/NANOG.Pluripotent_stem_cell.html
-[insilicoChIP]: http://chip-atlas.org/in_silico_chip
+[Enrichment_Analysis_submission]: http://chip-atlas.org/enrichment_analysis
 [insilicoChIPsample]: http://dbarchive.biosciencedbc.jp/kyushu-u/sample/insilicoChIP_result_example.html
