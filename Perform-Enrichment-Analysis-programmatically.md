@@ -1,4 +1,4 @@
-Users can send an HTTP POST request to the backend server of ChIP-Atlas to run Enrichment Analysis programmatically. Once the server accepts the request, an enrichment analysis job is queued, and then generate the result file with the request ID.
+One can send an HTTP POST request to the backend server of ChIP-Atlas to run Enrichment Analysis programmatically. Once the server accepts the request, an enrichment analysis job is queued, and then generate the result file with the request ID.
 
 List of POST parameters (all values must be a string):
 
