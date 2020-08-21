@@ -68,6 +68,8 @@ List of POST parameters (all values must be a string):
 Example: post by `curl` command:
 
 ```
+$ ls
+dataA.bed
 $ curl -X POST \
   -d "format=text" \
   -d "result=www" \
@@ -76,7 +78,7 @@ $ curl -X POST \
   -d "cellClass=Pluripotent stem cell" \
   -d "threshold=05" \
   -d "typeA=bed" \
-  -d "bedAFile=chr8\t134339107\t134339325\nchr15\t41548749\t41548861\nchr15\t25207262\t25207383\nchr1\t190561786\t190561937\nchr3\t142208484\t142208615\n" \
+  --data-urlencode "bedAFile@dataA.bed" \
   -d "typeB=rnd" \
   -d "bedBFile=empty" \
   -d "permTime=10" \
