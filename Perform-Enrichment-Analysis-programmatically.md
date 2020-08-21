@@ -35,7 +35,9 @@ List of POST parameters (all values must be a string):
         -   random permutation
     -   `bed`
         -   user input bed file
-    -   `gene`
+    -   `refseq`
+        -   Refseq coding genes excluding user data
+    -   `userlist`
         -   user input gene list
 -   `bedBFile`
     -   content of compared data, bed file or gene list
