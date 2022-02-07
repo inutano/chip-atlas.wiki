@@ -34,11 +34,11 @@ Raw sequence data from SRXs as shown above were aligned to reference genomes wit
 1. Binarized sequence raw data (.sra) for each SRX were downloaded and decoded into Fastq format with the `fastq-dump` command of [SRA Toolkit][SraToolKit] (ver 2.3.2-4) with a default mode, except paired-end reads, which were decoded with the `--split-files` option. In an SRX including multiple runs, decoded Fastq files were concatenated into a single one.
 2. Fastq files were then aligned with [Bowtie 2][bowtie2] (ver 2.2.2) with a default mode, except paired-end reads, for which two Fastq files were specified with `-1` and `-2` options. The following genome assemblies were used for the alignment and subsequent processing:
 
-    - **hg19** (_H. sapiens_)
-    - **mm9** (_M. musculus_)
+    - **hg38**, **hg19** (_H. sapiens_)
+    - **mm10**, **mm9** (_M. musculus_)
     - **rn6** (_R. norvegicus_)
-    - **dm3** (_D. melanogaster_)
-    - **ce10** (_C. elegans_)
+    - **dm6**, **dm3** (_D. melanogaster_)
+    - **ce11**, **ce10** (_C. elegans_)
     - **sacCer3** (_S. cerevisiae_)
 
 3. Resultant SAM-formatted files were then binarized into BAM format with [SAMtools][samtools] (ver 0.1.19; `samtools view`) and sorted (`samtools sort`) before removing PCR duplicates (`samtools rmdup`).
@@ -46,11 +46,11 @@ Raw sequence data from SRXs as shown above were aligned to reference genomes wit
 5. BedGraph files were binarized into BigWig format with [UCSC][UCSCtools]  `bedGraphToBigWig` tool (ver 4).
 BAM files made in (3) were used to peak-call with [MACS2][MACS2] (ver 2.1.0; `macs2 callpeak`) in BED4 format. Options for _Q_-value threshold were set (`-q 1e-05`, `1e-10`, or `1e-20`), with the options for genome sizes as follows:
 
-    - hg19: `-g hs`
-    - mm9: `-g mm`
+    - hg38, hg19: `-g hs`
+    - mm10, mm9: `-g mm`
     - rn6: `-g 2.15e9`
-    - dm3: `-g dm`
-    - ce10: `-g ce`
+    - dm6, dm3: `-g dm`
+    - ce11, ce10: `-g ce`
     - sacCer3: `-g 12100000`
 
     Each row in the BED4 files includes the genomic location in the 1st to 3rd columns and MACS2 score (-10\*Log<sub>10</sub>[MACS2 *Q*-value]) in the 4th column.
@@ -247,11 +247,11 @@ Comprehensive peak-call data as described above (**4. Peak browser**). The resul
 
   A header and column 4 or later can be included, but they are ignored for the analysis. BE CAREFUL that only BED files in the following genome assemblies are acceptable:
   
-  - hg19 (*H. sapiens*)
-  - mm9 (*M. musculus*)
+  - hg38, hg19 (*H. sapiens*)
+  - mm10, mm9 (*M. musculus*)
   - rn6 (*R. norvegicus*)
-  - dm3 (*D. melanogaster*)
-  - ce10 (*C. elegans*)
+  - dm6, dm3 (*D. melanogaster*)
+  - ce11, ce10 (*C. elegans*)
   - sacCer3 (*S. cerevisiae*)
   
   If the BED file is in other genome assembly, convert it to a suitable one with [UCSC liftOver tool][liftOver].
@@ -348,14 +348,18 @@ As the file size of the assembled peak-call data used in “Peak Browser” is v
 
 
 
-  | Genome     | _Q_ < 1E-05        | _Q_ < 1E-10        | _Q_ < 1E-20        | _Q_ < 1E-50  
-  |------------|--------------------|--------------------|--------------------|--------------
-  | hg19       | [<u>⬇︎</u>][hg05]  | [<u>⬇︎</u>][hg10]  | [<u>⬇︎</u>][hg20]  | [<u>⬇︎</u>][hg50]  
-  | mm9        | [<u>⬇︎</u>][mm05]  | [<u>⬇︎</u>][mm10]  | [<u>⬇︎</u>][mm20]  | [<u>⬇︎</u>][mm50]  
-  | rn6        | [<u>⬇︎</u>][rn05]  | [<u>⬇︎</u>][rn10]  | [<u>⬇︎</u>][rn20]  | [<u>⬇︎</u>][rn50]  
-  | dm3        | [<u>⬇︎</u>][dm05]  | [<u>⬇︎</u>][dm10]  | [<u>⬇︎</u>][dm20]  | [<u>⬇︎</u>][dm50]  
-  | ce10       | [<u>⬇︎</u>][ce05]  | [<u>⬇︎</u>][ce10]  | [<u>⬇︎</u>][ce20]  | [<u>⬇︎</u>][ce50]  
-  | sacCer3    | [<u>⬇︎</u>][sc05]  | [<u>⬇︎</u>][sc10]  | [<u>⬇︎</u>][sc20]  | [<u>⬇︎</u>][sc50]  
+  | Genome     | _Q_ < 1E-05        | _Q_ < 1E-10        | _Q_ < 1E-20        | _Q_ < 1E-50        | WGBS  
+  |------------|--------------------|--------------------|--------------------|--------------------|--------------
+  | hg38       | [<u>⬇︎</u>][hh05]  | [<u>⬇︎</u>][hh10]  | [<u>⬇︎</u>][hh20]  | [<u>⬇︎</u>][hh50]  | [<u>⬇︎</u>][hhbs]  
+  | hg19       | [<u>⬇︎</u>][hg05]  | [<u>⬇︎</u>][hg10]  | [<u>⬇︎</u>][hg20]  | [<u>⬇︎</u>][hg50]  | [<u>⬇︎</u>][hgbs]  
+  | mm10       | [<u>⬇︎</u>][mn05]  | [<u>⬇︎</u>][mn10]  | [<u>⬇︎</u>][mn20]  | [<u>⬇︎</u>][mn50]  | [<u>⬇︎</u>][mnbs]  
+  | mm9        | [<u>⬇︎</u>][mm05]  | [<u>⬇︎</u>][mm10]  | [<u>⬇︎</u>][mm20]  | [<u>⬇︎</u>][mm50]  | [<u>⬇︎</u>][mmbs]  
+  | rn6        | [<u>⬇︎</u>][rn05]  | [<u>⬇︎</u>][rn10]  | [<u>⬇︎</u>][rn20]  | [<u>⬇︎</u>][rn50]  | [<u>⬇︎</u>][rnbs]  
+  | dm6        | [<u>⬇︎</u>][dn05]  | [<u>⬇︎</u>][dn10]  | [<u>⬇︎</u>][dn20]  | [<u>⬇︎</u>][dn50]  | [<u>⬇︎</u>][dnbs]  
+  | dm3        | [<u>⬇︎</u>][dm05]  | [<u>⬇︎</u>][dm10]  | [<u>⬇︎</u>][dm20]  | [<u>⬇︎</u>][dm50]  | [<u>⬇︎</u>][dmbs]  
+  | ce11       | [<u>⬇︎</u>][cf05]  | [<u>⬇︎</u>][cf10]  | [<u>⬇︎</u>][cf20]  | [<u>⬇︎</u>][cf50]  | [<u>⬇︎</u>][cfbs]  
+  | ce10       | [<u>⬇︎</u>][ce05]  | [<u>⬇︎</u>][ce10]  | [<u>⬇︎</u>][ce20]  | [<u>⬇︎</u>][ce50]  | [<u>⬇︎</u>][cebs]  
+  | sacCer3    | [<u>⬇︎</u>][sc05]  | [<u>⬇︎</u>][sc10]  | [<u>⬇︎</u>][sc20]  | [<u>⬇︎</u>][sc50]  | [<u>⬇︎</u>][scbs]  
 
 
 
@@ -494,9 +498,9 @@ Currently track hub feature is only provided based on files for each individual 
 
 
 <!-- Links to files -->
-[dataNumber]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber_20200813.png "Data numbers"
-[antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20200813.png "Antigen classes"
-[cellTypeNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber_20200813.png "Cell type classes"
+[dataNumber]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber_20200430.png "Data numbers"
+[antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20200430.png "Antigen classes"
+[cellTypeNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber_20200430.png "Cell type classes"
 
 [flowchart]: http://devbio.med.kyushu-u.ac.jp/chipatlas/img/flowchart.png "Flow chart"
 [ag_attributes]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ag_attributes.txt
@@ -511,31 +515,61 @@ Currently track hub feature is only provided based on files for each individual 
 [hg10]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.10.bed.gz
 [hg20]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.20.bed.gz
 [hg50]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.50.bed.gz
+[hgbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.bs.bed.gz
+
+[hh05]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.05.bed.gz
+[hh10]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.10.bed.gz
+[hh20]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.20.bed.gz
+[hh50]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.50.bed.gz
+[hhbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.bs.bed.gz
 
 [mm05]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.05.bed.gz
 [mm10]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.10.bed.gz
 [mm20]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.20.bed.gz
 [mm50]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.50.bed.gz
+[mmbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.bs.bed.gz
+
+[mn05]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.05.bed.gz
+[mn10]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.10.bed.gz
+[mn20]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.20.bed.gz
+[mn50]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.50.bed.gz
+[mnbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.bs.bed.gz
 
 [rn05]: http://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.05.bed.gz
 [rn10]: http://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.10.bed.gz
 [rn20]: http://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.20.bed.gz
 [rn50]: http://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.50.bed.gz
+[rnbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.bs.bed.gz
 
 [dm05]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.05.bed.gz
 [dm10]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.10.bed.gz
 [dm20]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.20.bed.gz
 [dm50]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.50.bed.gz
+[dmbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.bs.bed.gz
+
+[dn05]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.05.bed.gz
+[dn10]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.10.bed.gz
+[dn20]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.20.bed.gz
+[dn50]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.50.bed.gz
+[dnbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.bs.bed.gz
 
 [ce05]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.05.bed.gz
 [ce10]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.10.bed.gz
 [ce20]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.20.bed.gz
 [ce50]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.50.bed.gz
+[cebs]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.bs.bed.gz
+
+[cf05]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.05.bed.gz
+[cf10]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.10.bed.gz
+[cf20]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.20.bed.gz
+[cf50]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.50.bed.gz
+[cfbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.bs.bed.gz
 
 [sc05]: http://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.05.bed.gz
 [sc10]: http://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.10.bed.gz
 [sc20]: http://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.20.bed.gz
 [sc50]: http://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.50.bed.gz
+[scbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.bs.bed.gz
 
 <!-- Links to external web sites -->
 [NCBI]: http://www.ncbi.nlm.nih.gov/
