@@ -297,6 +297,8 @@ If the gene lists are described using any other format (e.g., Gene IDs in Refseq
 3. *P*-values are calculated with two-tailed Fisher’s exact probability test (see [example][insilicoChIPsample]). The null hypothesis is that the intersection of reference peaks with submitted data in panel **4** occurs in the same proportion to those with data in pannel **5** of the [submission form][Enrichment_Analysis_submission]. *Q*-values are calculated with the Benjamini & Hochberg method.
 4. Fold enrichment is calculated by (column 6) / (column 7) of of the same row. If the ratio > 1, the rightmost column is ‘TRUE’, meaning that the proteins from column 3 binds to the data of panel **4** in a greater proportion than to those of panel **5** specified in the [submission form][Enrichment_Analysis_submission].
 
+### API of Enrichment Analysis
+An API is available to perform Enrichment Analysis programmatically. Please see [here][API_EA] for the details.
 
 <a name="downloads_doc"></a>
 ## 8. Downloads
@@ -606,3 +608,4 @@ Currently track hub feature is only provided based on files for each individual 
 [coloSample]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/colo/NANOG.Pluripotent_stem_cell.html
 [Enrichment_Analysis_submission]: http://chip-atlas.org/enrichment_analysis
 [insilicoChIPsample]: http://dbarchive.biosciencedbc.jp/kyushu-u/sample/insilicoChIP_result_example.html
+[API_EA]: https://github.com/inutano/chip-atlas/wiki/Perform-Enrichment-Analysis-programmatically
