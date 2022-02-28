@@ -501,77 +501,77 @@ Currently track hub feature is only provided based on files for each individual 
 
 <!-- Links to files -->
 [dataNumber]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber_20200430.png "Data numbers"
-[antigenNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20200430.png "Antigen classes"
-[cellTypeNumber]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber_20200430.png "Cell type classes"
+[antigenNumber]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20200430.png "Antigen classes"
+[cellTypeNumber]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber_20200430.png "Cell type classes"
 
 [flowchart]: http://devbio.med.kyushu-u.ac.jp/chipatlas/img/flowchart.png "Flow chart"
-[ag_attributes]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ag_attributes.txt
-[ct_attributes]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ct_attributes.txt
-[antigenList]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenList.tab
-[celltypeList]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/celltypeList.tab
-[experimentList]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/experimentList.tab
-[fileList]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/fileList.tab
-[analysisList]: http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/analysisList.tab
+[ag_attributes]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ag_attributes.txt
+[ct_attributes]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ct_attributes.txt
+[antigenList]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenList.tab
+[celltypeList]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/celltypeList.tab
+[experimentList]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/experimentList.tab
+[fileList]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/fileList.tab
+[analysisList]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/analysisList.tab
 
-[hg05]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.05.bed.gz
-[hg10]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.10.bed.gz
-[hg20]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.20.bed.gz
-[hg50]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.50.bed.gz
-[hgbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.bs.bed.gz
+[hg05]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.05.bed.gz
+[hg10]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.10.bed.gz
+[hg20]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.20.bed.gz
+[hg50]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.50.bed.gz
+[hgbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.bs.bed.gz
 
-[hh05]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.05.bed.gz
-[hh10]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.10.bed.gz
-[hh20]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.20.bed.gz
-[hh50]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.50.bed.gz
-[hhbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.bs.bed.gz
+[hh05]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.05.bed.gz
+[hh10]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.10.bed.gz
+[hh20]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.20.bed.gz
+[hh50]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.50.bed.gz
+[hhbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.bs.bed.gz
 
-[mm05]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.05.bed.gz
-[mm10]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.10.bed.gz
-[mm20]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.20.bed.gz
-[mm50]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.50.bed.gz
-[mmbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.bs.bed.gz
+[mm05]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.05.bed.gz
+[mm10]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.10.bed.gz
+[mm20]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.20.bed.gz
+[mm50]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.50.bed.gz
+[mmbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.bs.bed.gz
 
-[mn05]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.05.bed.gz
-[mn10]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.10.bed.gz
-[mn20]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.20.bed.gz
-[mn50]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.50.bed.gz
-[mnbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.bs.bed.gz
+[mn05]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.05.bed.gz
+[mn10]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.10.bed.gz
+[mn20]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.20.bed.gz
+[mn50]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.50.bed.gz
+[mnbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.bs.bed.gz
 
-[rn05]: http://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.05.bed.gz
-[rn10]: http://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.10.bed.gz
-[rn20]: http://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.20.bed.gz
-[rn50]: http://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.50.bed.gz
-[rnbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.bs.bed.gz
+[rn05]: https://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.05.bed.gz
+[rn10]: https://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.10.bed.gz
+[rn20]: https://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.20.bed.gz
+[rn50]: https://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.50.bed.gz
+[rnbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.bs.bed.gz
 
-[dm05]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.05.bed.gz
-[dm10]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.10.bed.gz
-[dm20]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.20.bed.gz
-[dm50]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.50.bed.gz
-[dmbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.bs.bed.gz
+[dm05]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.05.bed.gz
+[dm10]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.10.bed.gz
+[dm20]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.20.bed.gz
+[dm50]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.50.bed.gz
+[dmbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.bs.bed.gz
 
-[dn05]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.05.bed.gz
-[dn10]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.10.bed.gz
-[dn20]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.20.bed.gz
-[dn50]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.50.bed.gz
-[dnbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.bs.bed.gz
+[dn05]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.05.bed.gz
+[dn10]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.10.bed.gz
+[dn20]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.20.bed.gz
+[dn50]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.50.bed.gz
+[dnbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.bs.bed.gz
 
-[ce05]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.05.bed.gz
-[ce10]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.10.bed.gz
-[ce20]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.20.bed.gz
-[ce50]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.50.bed.gz
-[cebs]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.bs.bed.gz
+[ce05]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.05.bed.gz
+[ce10]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.10.bed.gz
+[ce20]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.20.bed.gz
+[ce50]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.50.bed.gz
+[cebs]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.bs.bed.gz
 
-[cf05]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.05.bed.gz
-[cf10]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.10.bed.gz
-[cf20]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.20.bed.gz
-[cf50]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.50.bed.gz
-[cfbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.bs.bed.gz
+[cf05]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.05.bed.gz
+[cf10]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.10.bed.gz
+[cf20]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.20.bed.gz
+[cf50]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.50.bed.gz
+[cfbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.bs.bed.gz
 
-[sc05]: http://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.05.bed.gz
-[sc10]: http://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.10.bed.gz
-[sc20]: http://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.20.bed.gz
-[sc50]: http://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.50.bed.gz
-[scbs]: http://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.bs.bed.gz
+[sc05]: https://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.05.bed.gz
+[sc10]: https://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.10.bed.gz
+[sc20]: https://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.20.bed.gz
+[sc50]: https://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.50.bed.gz
+[scbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.bs.bed.gz
 
 <!-- Links to external web sites -->
 [NCBI]: http://www.ncbi.nlm.nih.gov/
@@ -604,8 +604,8 @@ Currently track hub feature is only provided based on files for each individual 
 [liftOver]: https://genome.ucsc.edu/cgi-bin/hgLiftOver
 [IUPAC]: https://en.wikipedia.org/wiki/Nucleic_acid_notation
 [DAVID]: https://david.ncifcrf.gov
-[tgSample]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/target/POU5F1.5.html
-[coloSample]: http://dbarchive.biosciencedbc.jp/kyushu-u/hg19/colo/NANOG.Pluripotent_stem_cell.html
+[tgSample]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg19/target/POU5F1.5.html
+[coloSample]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg19/colo/NANOG.Pluripotent_stem_cell.html
 [Enrichment_Analysis_submission]: http://chip-atlas.org/enrichment_analysis
-[insilicoChIPsample]: http://dbarchive.biosciencedbc.jp/kyushu-u/sample/insilicoChIP_result_example.html
+[insilicoChIPsample]: https://dbarchive.biosciencedbc.jp/kyushu-u/sample/insilicoChIP_result_example.html
 [API_EA]: https://github.com/inutano/chip-atlas/wiki/Perform-Enrichment-Analysis-programmatically
