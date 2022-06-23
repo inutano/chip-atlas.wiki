@@ -7,21 +7,21 @@ List of POST parameters (all values must be a string):
 -   `result`
     -   fixed value: `'www'`
 -   `genome`
-    -   `hg19`
-    -   `mm9`
+    -   `hg38` `hg19`
+    -   `mm10` `mm9`
     -   `rn6`
-    -   `dm3`
-    -   `ce10`
+    -   `dm6` `dm3`
+    -   `ce11` `ce10`
     -   `sacCer3`
 -   `antigenClass`
     -   See the 2nd column of `antigenList.tab` for available antigens ([direct link to the file](http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenList.tab))
 -   `cellClass`
     -   See the 2nd column of `celltypeList.tab` for available cell types ([direct link to the file](http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/celltypeList.tab))
--   `threshold` (note that the web app shows 10x values)
-    -   `05`
-    -   `10`
-    -   `20`
+-   `threshold`
     -   `50`
+    -   `100`
+    -   `200`
+    -   `500`
 -   `typeA`
     -   `bed`
         -   user input bed file
@@ -78,7 +78,7 @@ $ curl -X POST \
   -d "genome=hg19" \
   -d "antigenClass=TFs and others" \
   -d "cellClass=Pluripotent stem cell" \
-  -d "threshold=05" \
+  -d "threshold=50" \
   -d "typeA=bed" \
   --data-urlencode "bedAFile@dataA.bed" \
   -d "typeB=rnd" \
