@@ -488,9 +488,7 @@ All cell types recorded in ChIP-Atlas.
 | 4   | Number of experiments                                   | 185      |
 | 5   | Experimental IDs included | SRX020917,SRX020918,SRX020919,SRX020920,SRX020921,...|
 
-![][cellTypeNumber_ChIP]
-![][cellTypeNumber_ATAC]
-![][cellTypeNumber_WGBS]
+![][cellTypeNumber]
 
 <a name="external_genome_browser"></a>
 ## 9. External Genome Browser
@@ -502,11 +500,10 @@ Currently track hub feature is only provided based on files for each individual 
 
 
 <!-- Links to files -->
-[dataNumber]: https://chip-atlas.dbcls.jp/data/metadata/organism_datatypes.png "Data numbers"
-[antigenNumber]: https://chip-atlas.dbcls.jp/data/metadata/antigen_class.png "Antigen classes"
-[cellTypeNumber_ChIP]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_ChIP-Seq.png "Cell type classes of ChIP-seq"
-[cellTypeNumber_ATAC]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_ATAC-Seq.png "Cell type classes of ATAC-seq"
-[cellTypeNumber_WGBS]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_Bisulfite-Seq.png "Cell type classes of Bisulfite-seq"
+[dataNumber]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber_20200430.png "Data numbers"
+[antigenNumber]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20200430.png "Antigen classes"
+[cellTypeNumber]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber_20200430.png "Cell type classes"
+
 [flowchart]: http://devbio.med.kyushu-u.ac.jp/chipatlas/img/flowchart.png "Flow chart"
 [ag_attributes]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ag_attributes.txt
 [ct_attributes]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ct_attributes.txt
