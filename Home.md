@@ -307,27 +307,27 @@ All ChIP-seq experiments recorded in ChIP-Atlas are described in **experimentLis
 
 - **BigWig**  
   _Download URL_:  
-  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/eachData/bw/**Experimental_ID**.bw  
+  https<a>:</a>//chip-atlas.dbcls.jp/data/**Genome**/eachData/bw/**Experimental_ID**.bw  
 
   _Example_:  
-  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/eachData/bw/**SRX097088**.bw
+  https<a>:</a>//chip-atlas.dbcls.jp/data/**hg19**/eachData/bw/**SRX097088**.bw
   
 - **Peak-call (BED)**  
   _Download URL_:  
-  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/eachData/bed**Threshold**/**Experimental_ID**.**Threshold**.bed  
+  https<a>:</a>//chip-atlas.dbcls.jp/data/**Genome**/eachData/bed**Threshold**/**Experimental_ID**.**Threshold**.bed  
   (**Threshold** = 05, 10, or 20)  
   
   _Example_:  
-  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/eachData/bed**05**/**SRX097088**.**05**.bed  
+  https<a>:</a>//chip-atlas.dbcls.jp/data/**hg19**/eachData/bed**05**/**SRX097088**.**05**.bed  
   (Peak-call data of SRX097088 with _Q_-value < 1E-05.)
   
 - **Peak-call (BigBed)**  
   _Download URL_:  
-  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/eachData/bb**Threshold**/**Experimental_ID**.**Threshold**.bb  
+  https<a>:</a>//chip-atlas.dbcls.jp/data/**Genome**/eachData/bb**Threshold**/**Experimental_ID**.**Threshold**.bb  
   (**Threshold** = 05, 10, or 20)  
   
   _Example_:  
-  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/eachData/bb**05**/**SRX097088**.**05**.bb  
+  https<a>:</a>//chip-atlas.dbcls.jp/data/**hg19**/eachData/bb**05**/**SRX097088**.**05**.bb  
   (Peak-call data of SRX097088 with _Q_-value < 1E-05.)
 
 <br />
@@ -336,11 +336,11 @@ All ChIP-seq experiments recorded in ChIP-Atlas are described in **experimentLis
 
 ### Assembled Peak-call data used in “Peak Browser”
 _Download URL_:  
-  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/assembled/**File_name**.bed  
+  https<a>:</a>//chip-atlas.dbcls.jp/data/**Genome**/assembled/**File_name**.bed  
   (**Genome** and **File_name** are listed in **fileList.tab** \[[Download][fileList], [Table schema](#fileList_schema)\])  
   
 _Example_:  
-  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/assembled/**Oth.ALL.05.GATA2.AllCell**.bed  
+  https<a>:</a>//chip-atlas.dbcls.jp/data/**hg19**/assembled/**Oth.ALL.05.GATA2.AllCell**.bed  
   (All peak-call data of GATA2 in all cell types with _Q_-value < 1E-05.)
   
 _Note_:  
@@ -383,12 +383,12 @@ As the file size of the assembled peak-call data used in “Peak Browser” is v
 
 ### Analyzed data used in “Target Genes”
 _Download URL_:  
-  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/target/**Protein**.**Distance**.tsv  
+  https<a>:</a>//chip-atlas.dbcls.jp/data/**Genome**/target/**Protein**.**Distance**.tsv  
   (**Protein**s are listed in **analysisList.tab** \[[Download][analysisList], [Table schema](#analysisList_schema)\])  
   (**Distance** = 1, 5, or 10, indicating the distance [kb] from TSS.)  
   
 _Example_:  
-  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/target/**POU5F1**.**5**.tsv  
+  https<a>:</a>//chip-atlas.dbcls.jp/data/**hg19**/target/**POU5F1**.**5**.tsv  
   (TSV file describing the genes bound by POU5F1 at TSS ± 5 kb.)
 
 <br />
@@ -396,11 +396,11 @@ _Example_:
 
 ### Analyzed data used in “Colocalization”
 _Download URL_:  
-  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**Genome**/colo/**Protein**.**Cell\_type\_class**.tsv  
+  https<a>:</a>//chip-atlas.dbcls.jp/data/**Genome**/colo/**Protein**.**Cell\_type\_class**.tsv  
   (**Protein** and **Cell\_type\_class** are listed in **analysisList.tab** \[[Download][analysisList], [Table schema](#analysisList_schema)\])  
   
 _Example_:  
-  http<a>:</a>//dbarchive.biosciencedbc.jp/kyushu-u/**hg19**/colo/**POU5F1**.**Pluripotent\_stem\_cell**.tsv  
+  https<a>:</a>//chip-atlas.dbcls.jp/data/**hg19**/colo/**POU5F1**.**Pluripotent\_stem\_cell**.tsv  
   (TSV file describing the proteins colocalizing with POU5F1 in Pluripotent` `stem` `cell.)  
   (Spaces ` ` in the name of cell type class must be replaced with underscores `_`.)
 
@@ -422,7 +422,8 @@ All ChIP-seq experiments recorded in ChIP-Atlas.
 | 5   | Cell type class  | Blood       |
 | 6   | Cell type                                       | K-562 |
 | 7   | Cell type description                      | Primary Tissue=Blood\|Tissue Diagnosis=Leukemia Chronic Myelogenous      |
-| 8   | Processing logs (# of reads, % mapped, % duplicates, # of peaks [_Q_ < 1E-05])                       | 30180878,82.3,42.1,6691      |
+| 8   | Processing logs of ChIP, ATAC, DNase-seq (# of reads, % mapped, % duplicates, # of peaks [_Q_ < 1E-05])                       | 30180878,82.3,42.1,6691      |
+| 8   | Processing logs of Bisulfite-seq (# of reads, % mapped, × coverage, # of hyper MR)                       | 132179672,88.1,3.4,311292      |
 | 9 | Title                              | GSM722415: GATA2 K562bmp r1 110325 3  |
 | 10- | Meta data submitted by authors                              | source_name=GATA2 ChIP-seq K562 BMP  |
 |  |                               | cell line=K562  |
@@ -488,7 +489,9 @@ All cell types recorded in ChIP-Atlas.
 | 4   | Number of experiments                                   | 185      |
 | 5   | Experimental IDs included | SRX020917,SRX020918,SRX020919,SRX020920,SRX020921,...|
 
-![][cellTypeNumber]
+![][cellTypeNumber_ChIP]
+![][cellTypeNumber_ATAC]
+![][cellTypeNumber_WGBS]
 
 <a name="external_genome_browser"></a>
 ## 9. External Genome Browser
@@ -500,78 +503,79 @@ Currently track hub feature is only provided based on files for each individual 
 
 
 <!-- Links to files -->
-[dataNumber]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/allDataNumber_20200430.png "Data numbers"
-[antigenNumber]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenNumber_20200430.png "Antigen classes"
-[cellTypeNumber]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/cellTypeNumber_20200430.png "Cell type classes"
-
+[dataNumber]: https://chip-atlas.dbcls.jp/data/metadata/organism_datatypes.png "Data numbers"
+[antigenNumber]: https://chip-atlas.dbcls.jp/data/metadata/antigen_class.png "Antigen classes"
+[cellTypeNumber_ChIP]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_ChIP-Seq.png "Cell type classes of ChIP-seq"
+[cellTypeNumber_ATAC]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_ATAC-Seq.png "Cell type classes of ATAC-seq"
+[cellTypeNumber_WGBS]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_Bisulfite-Seq.png "Cell type classes of Bisulfite-seq"
 [flowchart]: http://devbio.med.kyushu-u.ac.jp/chipatlas/img/flowchart.png "Flow chart"
-[ag_attributes]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ag_attributes.txt
-[ct_attributes]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/ct_attributes.txt
-[antigenList]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/antigenList.tab
-[celltypeList]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/celltypeList.tab
-[experimentList]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/experimentList.tab
-[fileList]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/fileList.tab
-[analysisList]: https://dbarchive.biosciencedbc.jp/kyushu-u/metadata/analysisList.tab
+[ag_attributes]: https://chip-atlas.dbcls.jp/data/metadata/ag_attributes.txt
+[ct_attributes]: https://chip-atlas.dbcls.jp/data/metadata/ct_attributes.txt
+[antigenList]: https://chip-atlas.dbcls.jp/data/metadata/antigenList.tab
+[celltypeList]: https://chip-atlas.dbcls.jp/data/metadata/celltypeList.tab
+[experimentList]: https://chip-atlas.dbcls.jp/data/metadata/experimentList.tab
+[fileList]: https://chip-atlas.dbcls.jp/data/metadata/fileList.tab
+[analysisList]: https://chip-atlas.dbcls.jp/data/metadata/analysisList.tab
 
-[hg05]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.05.bed.gz
-[hg10]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.10.bed.gz
-[hg20]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.20.bed.gz
-[hg50]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.50.bed.gz
-[hgbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg19/allPeaks_light/allPeaks_light.hg19.bs.bed.gz
+[hg05]: https://chip-atlas.dbcls.jp/data/hg19/allPeaks_light/allPeaks_light.hg19.05.bed.gz
+[hg10]: https://chip-atlas.dbcls.jp/data/hg19/allPeaks_light/allPeaks_light.hg19.10.bed.gz
+[hg20]: https://chip-atlas.dbcls.jp/data/hg19/allPeaks_light/allPeaks_light.hg19.20.bed.gz
+[hg50]: https://chip-atlas.dbcls.jp/data/hg19/allPeaks_light/allPeaks_light.hg19.50.bed.gz
+[hgbs]: https://chip-atlas.dbcls.jp/data/hg19/allPeaks_light/allPeaks_light.hg19.bs.bed.gz
 
-[hh05]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.05.bed.gz
-[hh10]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.10.bed.gz
-[hh20]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.20.bed.gz
-[hh50]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.50.bed.gz
-[hhbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg38/allPeaks_light/allPeaks_light.hg38.bs.bed.gz
+[hh05]: https://chip-atlas.dbcls.jp/data/hg38/allPeaks_light/allPeaks_light.hg38.05.bed.gz
+[hh10]: https://chip-atlas.dbcls.jp/data/hg38/allPeaks_light/allPeaks_light.hg38.10.bed.gz
+[hh20]: https://chip-atlas.dbcls.jp/data/hg38/allPeaks_light/allPeaks_light.hg38.20.bed.gz
+[hh50]: https://chip-atlas.dbcls.jp/data/hg38/allPeaks_light/allPeaks_light.hg38.50.bed.gz
+[hhbs]: https://chip-atlas.dbcls.jp/data/hg38/allPeaks_light/allPeaks_light.hg38.bs.bed.gz
 
-[mm05]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.05.bed.gz
-[mm10]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.10.bed.gz
-[mm20]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.20.bed.gz
-[mm50]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.50.bed.gz
-[mmbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm9/allPeaks_light/allPeaks_light.mm9.bs.bed.gz
+[mm05]: https://chip-atlas.dbcls.jp/data/mm9/allPeaks_light/allPeaks_light.mm9.05.bed.gz
+[mm10]: https://chip-atlas.dbcls.jp/data/mm9/allPeaks_light/allPeaks_light.mm9.10.bed.gz
+[mm20]: https://chip-atlas.dbcls.jp/data/mm9/allPeaks_light/allPeaks_light.mm9.20.bed.gz
+[mm50]: https://chip-atlas.dbcls.jp/data/mm9/allPeaks_light/allPeaks_light.mm9.50.bed.gz
+[mmbs]: https://chip-atlas.dbcls.jp/data/mm9/allPeaks_light/allPeaks_light.mm9.bs.bed.gz
 
-[mn05]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.05.bed.gz
-[mn10]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.10.bed.gz
-[mn20]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.20.bed.gz
-[mn50]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.50.bed.gz
-[mnbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/mm10/allPeaks_light/allPeaks_light.mm10.bs.bed.gz
+[mn05]: https://chip-atlas.dbcls.jp/data/mm10/allPeaks_light/allPeaks_light.mm10.05.bed.gz
+[mn10]: https://chip-atlas.dbcls.jp/data/mm10/allPeaks_light/allPeaks_light.mm10.10.bed.gz
+[mn20]: https://chip-atlas.dbcls.jp/data/mm10/allPeaks_light/allPeaks_light.mm10.20.bed.gz
+[mn50]: https://chip-atlas.dbcls.jp/data/mm10/allPeaks_light/allPeaks_light.mm10.50.bed.gz
+[mnbs]: https://chip-atlas.dbcls.jp/data/mm10/allPeaks_light/allPeaks_light.mm10.bs.bed.gz
 
-[rn05]: https://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.05.bed.gz
-[rn10]: https://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.10.bed.gz
-[rn20]: https://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.20.bed.gz
-[rn50]: https://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.50.bed.gz
-[rnbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/rn6/allPeaks_light/allPeaks_light.rn6.bs.bed.gz
+[rn05]: https://chip-atlas.dbcls.jp/data/rn6/allPeaks_light/allPeaks_light.rn6.05.bed.gz
+[rn10]: https://chip-atlas.dbcls.jp/data/rn6/allPeaks_light/allPeaks_light.rn6.10.bed.gz
+[rn20]: https://chip-atlas.dbcls.jp/data/rn6/allPeaks_light/allPeaks_light.rn6.20.bed.gz
+[rn50]: https://chip-atlas.dbcls.jp/data/rn6/allPeaks_light/allPeaks_light.rn6.50.bed.gz
+[rnbs]: https://chip-atlas.dbcls.jp/data/rn6/allPeaks_light/allPeaks_light.rn6.bs.bed.gz
 
-[dm05]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.05.bed.gz
-[dm10]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.10.bed.gz
-[dm20]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.20.bed.gz
-[dm50]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.50.bed.gz
-[dmbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm3/allPeaks_light/allPeaks_light.dm3.bs.bed.gz
+[dm05]: https://chip-atlas.dbcls.jp/data/dm3/allPeaks_light/allPeaks_light.dm3.05.bed.gz
+[dm10]: https://chip-atlas.dbcls.jp/data/dm3/allPeaks_light/allPeaks_light.dm3.10.bed.gz
+[dm20]: https://chip-atlas.dbcls.jp/data/dm3/allPeaks_light/allPeaks_light.dm3.20.bed.gz
+[dm50]: https://chip-atlas.dbcls.jp/data/dm3/allPeaks_light/allPeaks_light.dm3.50.bed.gz
+[dmbs]: https://chip-atlas.dbcls.jp/data/dm3/allPeaks_light/allPeaks_light.dm3.bs.bed.gz
 
-[dn05]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.05.bed.gz
-[dn10]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.10.bed.gz
-[dn20]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.20.bed.gz
-[dn50]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.50.bed.gz
-[dnbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/dm6/allPeaks_light/allPeaks_light.dm6.bs.bed.gz
+[dn05]: https://chip-atlas.dbcls.jp/data/dm6/allPeaks_light/allPeaks_light.dm6.05.bed.gz
+[dn10]: https://chip-atlas.dbcls.jp/data/dm6/allPeaks_light/allPeaks_light.dm6.10.bed.gz
+[dn20]: https://chip-atlas.dbcls.jp/data/dm6/allPeaks_light/allPeaks_light.dm6.20.bed.gz
+[dn50]: https://chip-atlas.dbcls.jp/data/dm6/allPeaks_light/allPeaks_light.dm6.50.bed.gz
+[dnbs]: https://chip-atlas.dbcls.jp/data/dm6/allPeaks_light/allPeaks_light.dm6.bs.bed.gz
 
-[ce05]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.05.bed.gz
-[ce10]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.10.bed.gz
-[ce20]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.20.bed.gz
-[ce50]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.50.bed.gz
-[cebs]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce10/allPeaks_light/allPeaks_light.ce10.bs.bed.gz
+[ce05]: https://chip-atlas.dbcls.jp/data/ce10/allPeaks_light/allPeaks_light.ce10.05.bed.gz
+[ce10]: https://chip-atlas.dbcls.jp/data/ce10/allPeaks_light/allPeaks_light.ce10.10.bed.gz
+[ce20]: https://chip-atlas.dbcls.jp/data/ce10/allPeaks_light/allPeaks_light.ce10.20.bed.gz
+[ce50]: https://chip-atlas.dbcls.jp/data/ce10/allPeaks_light/allPeaks_light.ce10.50.bed.gz
+[cebs]: https://chip-atlas.dbcls.jp/data/ce10/allPeaks_light/allPeaks_light.ce10.bs.bed.gz
 
-[cf05]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.05.bed.gz
-[cf10]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.10.bed.gz
-[cf20]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.20.bed.gz
-[cf50]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.50.bed.gz
-[cfbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/ce11/allPeaks_light/allPeaks_light.ce11.bs.bed.gz
+[cf05]: https://chip-atlas.dbcls.jp/data/ce11/allPeaks_light/allPeaks_light.ce11.05.bed.gz
+[cf10]: https://chip-atlas.dbcls.jp/data/ce11/allPeaks_light/allPeaks_light.ce11.10.bed.gz
+[cf20]: https://chip-atlas.dbcls.jp/data/ce11/allPeaks_light/allPeaks_light.ce11.20.bed.gz
+[cf50]: https://chip-atlas.dbcls.jp/data/ce11/allPeaks_light/allPeaks_light.ce11.50.bed.gz
+[cfbs]: https://chip-atlas.dbcls.jp/data/ce11/allPeaks_light/allPeaks_light.ce11.bs.bed.gz
 
-[sc05]: https://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.05.bed.gz
-[sc10]: https://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.10.bed.gz
-[sc20]: https://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.20.bed.gz
-[sc50]: https://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.50.bed.gz
-[scbs]: https://dbarchive.biosciencedbc.jp/kyushu-u/sacCer3/allPeaks_light/allPeaks_light.sacCer3.bs.bed.gz
+[sc05]: https://chip-atlas.dbcls.jp/data/sacCer3/allPeaks_light/allPeaks_light.sacCer3.05.bed.gz
+[sc10]: https://chip-atlas.dbcls.jp/data/sacCer3/allPeaks_light/allPeaks_light.sacCer3.10.bed.gz
+[sc20]: https://chip-atlas.dbcls.jp/data/sacCer3/allPeaks_light/allPeaks_light.sacCer3.20.bed.gz
+[sc50]: https://chip-atlas.dbcls.jp/data/sacCer3/allPeaks_light/allPeaks_light.sacCer3.50.bed.gz
+[scbs]: https://chip-atlas.dbcls.jp/data/sacCer3/allPeaks_light/allPeaks_light.sacCer3.bs.bed.gz
 
 <!-- Links to external web sites -->
 [NCBI]: http://www.ncbi.nlm.nih.gov/
@@ -604,8 +608,8 @@ Currently track hub feature is only provided based on files for each individual 
 [liftOver]: https://genome.ucsc.edu/cgi-bin/hgLiftOver
 [IUPAC]: https://en.wikipedia.org/wiki/Nucleic_acid_notation
 [DAVID]: https://david.ncifcrf.gov
-[tgSample]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg19/target/POU5F1.5.html
-[coloSample]: https://dbarchive.biosciencedbc.jp/kyushu-u/hg19/colo/NANOG.Pluripotent_stem_cell.html
+[tgSample]: https://chip-atlas.dbcls.jp/data/hg19/target/POU5F1.5.html
+[coloSample]: https://chip-atlas.dbcls.jp/data/hg19/colo/NANOG.Pluripotent_stem_cell.html
 [Enrichment_Analysis_submission]: http://chip-atlas.org/enrichment_analysis
-[insilicoChIPsample]: https://dbarchive.biosciencedbc.jp/kyushu-u/sample/insilicoChIP_result_example.html
+[insilicoChIPsample]: https://chip-atlas.dbcls.jp/data/sample/insilicoChIP_result_example.html
 [API_EA]: https://github.com/inutano/chip-atlas/wiki/Perform-Enrichment-Analysis-programmatically
