@@ -503,12 +503,12 @@ Currently track hub feature is only provided based on files for each individual 
 
 
 <!-- Links to files -->
-[dataNumber]: https://chip-atlas.dbcls.jp/data/metadata/organism_datatypes.png "Data numbers"
-[antigenNumber]: https://chip-atlas.dbcls.jp/data/metadata/antigen_class.png "Antigen classes"
-[cellTypeNumber_ChIP]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_ChIP-Seq.png "Cell type classes of ChIP-seq"
-[cellTypeNumber_ATAC]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_ATAC-Seq.png "Cell type classes of ATAC-seq"
-[cellTypeNumber_WGBS]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_Bisulfite-Seq.png "Cell type classes of Bisulfite-seq"
-[flowchart]: http://devbio.med.kyushu-u.ac.jp/chipatlas/img/flowchart.png "Flow chart"
+[dataNumber]: https://chip-atlas.dbcls.jp/data/metadata/organism_datatypes.png?raw=true "Data numbers"
+[antigenNumber]: https://chip-atlas.dbcls.jp/data/metadata/antigen_class.png?raw=true "Antigen classes"
+[cellTypeNumber_ChIP]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_ChIP-Seq.png?raw=true "Cell type classes of ChIP-seq"
+[cellTypeNumber_ATAC]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_ATAC-Seq.png?raw=true "Cell type classes of ATAC-seq"
+[cellTypeNumber_WGBS]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_Bisulfite-Seq.png?raw=true "Cell type classes of Bisulfite-seq"
+[flowchart]: http://devbio.med.kyushu-u.ac.jp/chipatlas/img/flowchart.png?raw=true "Flow chart"
 [ag_attributes]: https://chip-atlas.dbcls.jp/data/metadata/ag_attributes.txt
 [ct_attributes]: https://chip-atlas.dbcls.jp/data/metadata/ct_attributes.txt
 [antigenList]: https://chip-atlas.dbcls.jp/data/metadata/antigenList.tab
