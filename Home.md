@@ -503,7 +503,7 @@ Currently track hub feature is only provided based on files for each individual 
 
 
 <!-- Links to files -->
-[dataNumber]: https://chip-atlas.dbcls.jp/data/metadata/organism_datatypes.png "Data numbers"
+[dataNumber]: https://chip-atlas.dbcls.jp/data/metadata/organism_datatypes.png2 "Data numbers"
 [antigenNumber]: https://chip-atlas.dbcls.jp/data/metadata/antigen_class.png "Antigen classes"
 [cellTypeNumber_ChIP]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_ChIP-Seq.png "Cell type classes of ChIP-seq"
 [cellTypeNumber_ATAC]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_ATAC-Seq.png "Cell type classes of ATAC-seq"
