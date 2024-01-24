@@ -354,7 +354,7 @@ Experimental ID(s) (panels  (**2** and **3**) of the [submission form][Diff_Anal
 
 2. [BigWig][UCSC_bigWig] formats were converted to [bedGraph][UCSC_bedGraph] format for each query experiment while detecting DMRs from Bisulfite-seq datasets.
 
-3. A DMR detector named [metilene][metilene]; in particular, `metilene_input.pl`* provided by metilene is used to aggregate methylation rates per genomic base for each query experiment, using the [bedGraph][UCSC_bedGraph] of the query experiment generated in the prior step as input.
+3. A DMR detector named [metilene][metilene] [(PMID: 26631489)][PMID_26631489]; in particular, `metilene_input.pl`* provided by metilene is used to aggregate methylation rates per genomic base for each query experiment, using the [bedGraph][UCSC_bedGraph] of the query experiment generated in the prior step as input.
 
 4. The resulting TSV file is used as the input into the main `metilene`* program, which returns DMRs along with statistics such as mean methylation differences and *Q*-values in a [BED][UCSC_BED] format.
 
@@ -668,6 +668,7 @@ Currently track hub feature is only provided based on files for each individual 
 [edgeR]: https://bioconductor.org/packages/release/bioc/html/edgeR.html
 [DiffBind]: https://bioconductor.org/packages/release/bioc/html/DiffBind.html
 [metilene]: http://legacy.bioinf.uni-leipzig.de/Software/metilene/
+[PMID_26631489]: http://www.ncbi.nlm.nih.gov/pubmed/26631489
 [PMID_15702071]: http://www.ncbi.nlm.nih.gov/pubmed/15702071
 [HGNC]: http://www.genenames.org
 [MGI]: http://www.informatics.jax.org
