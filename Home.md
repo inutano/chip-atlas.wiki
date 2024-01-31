@@ -314,7 +314,7 @@ Experiment type (panel  (**1**) of the [submission form][Diff_Analysis_submissio
 - **ChIP/ATAC/DNase-seq**: to obtain DPRs from given two sets of ATAC-seq, ChIP-seq, or DNase-seq data.
 - **Bisulfite-Seq**: to obtain DMRs from given two sets of Bisulfite-seq data.
 
-Experimental ID(s) (panels  (**2** and **3**) of the [submission form][Diff_Analysis_submission]):
+Experiment ID(s) (panels  (**2** and **3**) of the [submission form][Diff_Analysis_submission]):
 - ID(s) of [NCBI][NCBI], [ENA][ENA], and [DDBJ][DDBJ] (e.g., SRX18419259, ERX1103210, DRX335588)
 - ID(s) of [NCBI GEO][GEO] (e.g., GSM6765200)
 - Publicly accessible URL(s) of data on custom web server
