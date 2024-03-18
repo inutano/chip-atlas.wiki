@@ -745,5 +745,5 @@ Currently track hub feature is only provided based on files for each individual 
 [RNA-seq_ref4]: https://doi.org/10.1101/gr.159384.113
 [Ensembl_ref]: https://doi.org/10.1093/nar/gkac958
 [GENECODE_ref]: https://doi.org/10.1093/nar/gkaa1087
-[Blacklist_ref]: https://doi.org/10.1093/nar/gkz1062
+[Blacklist_ref]: https://doi.org/10.1038/s41598-019-45839-z
 [CpG_ref]: https://genome-source.gi.ucsc.edu/gitlist/kent.git/tree/master/src/utils/cpgIslandExt/
