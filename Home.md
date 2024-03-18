@@ -147,8 +147,10 @@ histone modifications, along with ATAC-seq and Bisulfite-seq data on the genome 
 
 To find the URLs of the BED9 files, [see](#peak_browser_url) **Assembled Peak-call data used in “Peak Browser”** section of **8. Downloads** chapter.
 
-In addition to browsing of aforementioned experimental tracks, users can use the “Annotation tracks” in the Peak Browser tool to visualize functional annotations in the
-genomic regions of their interest. Available annotation tracks are as follows:
+
+### Annotation tracks
+
+In addition to browsing the above experimental tracks, users can use the “Annotation Tracks” in the Peak Browser tool to visualize functional annotations in the genomic regions of their interest. Available annotation tracks are as follows:
 
 
 | Genome            | hg38 | hg19 | mm10 | mm9 | rn6 | dm6 | dm3 | ce11 | ce10 | sacCer3 |
