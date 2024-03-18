@@ -16,9 +16,10 @@ Documents for computational processing in ChIP-Atlas.
 ## 1. Data source
 Currently, most academic journals require that authors of studies including high-throughput sequencing must submit their raw sequence data as SRAs (Sequence Read Archives) to public repositories ([NCBI][NCBI], [DDBJ][DDBJ] or [ENA][ENA]). Each experiment is assigned an ID, called an experimental accession, beginning with SRX, DRX, or ERX (hereafter ‘[SRXs][SRX]’). To refer to corresponding ‘experiment’ and ‘biosample’ metadata in the XML format (available from [NCBI FTP site][NCBImeta]), ChIP-Atlas uses SRXs with the following criteria:
 
-- LIBRARY STRATEGY == "ChIP-seq" or "DNase-Hypersensitivity"
-- LIBRARY_SOURCE == "GENOMIC"
-- INSTRUMENT_MODEL ~ "Illumina"
+- **LIBRARY STRATEGY** == `ChIP-Seq`, `ATAC-Seq`, `DNase-Hypersensitivity`, or `Bisulfite-Seq`
+- **LIBRARY_SOURCE** == `GENOMIC`
+- **taxonomy_name** == `Homo sapiens`, `Mus musculus`, `Rattus norvegicus`, `Caenorhabditis elegans`, `Drosophila melanogaster`, or `Saccharomyces cerevisiae`
+- **INSTRUMENT_MODEL** ~ `Illumina`, `NextSeq` or `HiSeq`
 
 ![][dataNumber]
 
@@ -69,7 +70,7 @@ Experimental materials used for each SRX were manually annotated to allow for ex
 
 1. Sample metadata for all SRXs (biosample_set.xml) were downloaded from the [NCBI FTP site][NCBImeta] to extract the attributes for antigens and antibodies (see [here][ag_attributes]) as well as cell types and tissues (see [here][ct_attributes]).
 2. According to the attribute values ascribed to each SRX, antigens and cell types used were manually annotated by curators who have been fully trained on molecular and developmental biology. Each annotation has a ‘Class’ and ‘Subclass’ as shown in **antigenList.tab** ([Download][antigenList], [Table schema](#antigenList_schema)) and **celltypeList.tab** ([Download][celltypeList], [Table schema](#celltypeList_schema)).
-3.	Guidelines for antigens annotation:
+3.| Guidelines for antigens annotation:
     - **Histones**
     Based on Brno nomenclature ([PMID: 15702071][PMID_15702071]).
     (e.g., H3K4me3, H3K27ac)
@@ -118,7 +119,9 @@ Experimental materials used for each SRX were manually annotated to allow for ex
 
 <a name="peak_browser_doc"></a>
 ## 4. Peak Browser
-ChIP-Atlas **Peak Browser** allows users to search for proteins bound to given genomic loci on the genome browser IGV. This is useful for predicting cis-regulatory elements, as well as to find regulatory proteins and the epigenetic status of given regions. BED4-formatted peak-call data from **2.5** were concatenated and converted to BED9 + GFF3 format to browse on genome browser IGV. The BED9 files can be downloaded from Peak Browser web site, and the table schema is as follows:
+
+ChIP-Atlas **Peak Browser** allows users to browse multiple ChIP-seq peak-calls, such as transcription factors and
+histone modifications, along with ATAC-seq and Bisulfite-seq data on the genome browser IGV. This is useful for predicting cis-regulatory elements, as well as to find regulatory proteins and the epigenetic status of given regions. BED4-formatted peak-call data from **2.5** were concatenated and converted to BED9 + GFF3 format to browse on genome browser IGV. The BED9 files can be downloaded from Peak Browser web site, and the table schema is as follows:
 
 | Column     | Description                             | Example   |
 |------------|-----------------------------------------|-----------|
@@ -143,6 +146,30 @@ ChIP-Atlas **Peak Browser** allows users to search for proteins bound to given g
   (If Column 5 is 0, 500, or 1000, then colors are blue, green, or red, respectively.)
 
 To find the URLs of the BED9 files, [see](#peak_browser_url) **Assembled Peak-call data used in “Peak Browser”** section of **8. Downloads** chapter.
+
+In addition to browsing of aforementioned experimental tracks, users can use the “Annotation tracks” in the Peak Browser tool to visualize functional annotations in the
+genomic regions of their interest. Available annotation tracks are as follows:
+
+
+| Genome            | hg38 | hg19 | mm10 | mm9 | rn6 | dm6 | dm3 | ce11 | ce10 | sacCer3 |
+|-------------------|------|------|------|-----|-----|-----|-----|------|------|---------|
+| [ENCODE Hi-C][Hi-C_ref]      | ○   | ○   | ○   | ○  |     |     |     |      |      |         |
+| [GTEx eQTL][eQTL_ref]         | ○   | ○   |      |     |     |     |     |      |      |         |
+| [ChromHMM][ChromHMM_ref]          | ○   | ○   | ○   | ○  |     |     |     |      |      |         |
+| [FANTOM5 enhancers][FANTOM5_enhancers_ref] | ○   | ○   |      |     |     |     |     |      |      |         |
+| [JASPAR TF motif][JASPAR_ref]   | ○   | ○   | ○   | ○  |     | ○  | ○  | ○   | ○   | ○      |
+| [GWAS Catalog][GWAS_ref]      | ○   | ○   |      |     |     |     |     |      |      |         |
+| [ClinVar][ClinVar_ref]           | ○   | ○   |      |     |     |     |     |      |      |         |
+| [Orphanet][Orphanet_ref]          | ○   | ○   |      |     |     |     |     |      |      |         |
+| [MGI Phenotype][MGI_ref]     |      |      | ○   | ○  |     |     |     |      |      |         |
+| [PhastCons][PhastCons_ref]         | ○   | ○   | ○   | ○  | ○  | ○  | ○  | ○   | ○   | ○      |
+| [RepeatMasker][RepeatMasker_ref]      | ○   | ○   | ○   | ○  | ○  | ○  | ○  | ○   | ○   |         |
+| RNA-seq<sup>[1][RNA-seq_ref1],[2][RNA-seq_ref2],[3][RNA-seq_ref3],[4][RNA-seq_ref4]<sup>           | ○   | ○   | ○   | ○  |     | ○  | ○  |      |      |         |
+| [Ensembl genes][Ensembl_ref]     | ○   | ○   | ○   | ○  | ○  | ○  | ○  | ○   | ○   | ○      |
+| [GENECODE genes][GENECODE_ref]    | ○   | ○   | ○   | ○  |     |     |     |      |      |         |
+| [ENCODE Blacklist][Blacklist_ref]  | ○   | ○   | ○   | ○  |     | ○  | ○  | ○   | ○   |         |
+| [CpG Islands][CpG_ref]       | ○   | ○   | ○   | ○  | ○  | ○  | ○  | ○   | ○   |         |
+
 
 <a name="target_genes_doc"></a>
 ## 5. Target Genes
@@ -367,7 +394,7 @@ Once the calculations are complete, the results (ZIP format) could be downloaded
 - `.igv.xml`: IGV session file to display DPRs or DMRs together with the original data to be compared.
 - `.log`: Analysis log to identify DPRs or DMRs.
 - `.bed`: DPRs or DMRs in BED9 format suitable for further analysis.
-- `.igv.bed`: DPRs or DMRs in BED9 format suitable for browsing on [IGV][IGV]
+- `.igv.bed`: DPRs or DMRs in BED9 + GFF3 format suitable for browsing on [IGV][IGV]
 
 ### API of Diff Analysis
 An API is available to perform [Diff Analysis][Diff_Analysis_submission] programmatically. Please see [here][API_DA] for the details.
@@ -697,3 +724,24 @@ Currently track hub feature is only provided based on files for each individual 
 [insilicoChIPsample]: https://chip-atlas.dbcls.jp/data/sample/insilicoChIP_result_example.html
 [API_EA]: https://github.com/inutano/chip-atlas/wiki/Perform-Enrichment-Analysis-programmatically
 [API_DA]: https://github.com/inutano/chip-atlas/wiki/Perform-Diff-Analysis-Programmatically
+
+<!-- Links to refs of annotation tracks -->
+[Hi-C_ref]: https://doi.org/10.1093/nar/gkz1062
+[eQTL_ref]: https://doi.org/10.1126/science.aaz1776
+[ChromHMM_ref]: https://doi.org/10.1038/nature09906
+[FANTOM5_enhancers_ref]: https://doi.org/10.1038/nature12787
+[JASPAR_ref]: https://doi.org/10.1093/nar/gkad1059
+[GWAS_ref]: https://doi.org/10.1093/nar/gkac1010
+[ClinVar_ref]: https://doi.org/10.1093/nar/gkz972
+[Orphanet_ref]: https://doi.org/10.1038/s41431-019-0508-0
+[MGI_ref]: https://doi.org/10.1093/nar/gkaa1083
+[PhastCons_ref]: https://doi.org/10.1101/gr.3715005
+[RepeatMasker_ref]: https://doi.org/10.1186/s13100-015-0041-9
+[RNA-seq_ref1]: https://doi.org/10.1093/nar/gkz1062
+[RNA-seq_ref2]: https://doi.org/10.1126/science.aaz1776
+[RNA-seq_ref3]: https://doi.org/10.1093/nar/gkab971
+[RNA-seq_ref4]: https://doi.org/10.1101/gr.159384.113
+[Ensembl_ref]: https://doi.org/10.1093/nar/gkac958
+[GENECODE_ref]: https://doi.org/10.1093/nar/gkaa1087
+[Blacklist_ref]: https://doi.org/10.1093/nar/gkz1062
+[CpG_ref]: https://genome-source.gi.ucsc.edu/gitlist/kent.git/tree/master/src/utils/cpgIslandExt/
