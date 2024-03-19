@@ -168,7 +168,7 @@ In addition to browsing the above experimental tracks, users can use the “Anno
 | [RepeatMasker][RepeatMasker_ref]      | ○   | ○   | ○   | ○  | ○  | ○  | ○  | ○   | ○   |         |
 | RNA-seq<sup>[1][RNA-seq_ref1],[2][RNA-seq_ref2],[3][RNA-seq_ref3],[4][RNA-seq_ref4]<sup>           | ○   | ○   | ○   | ○  |     | ○  | ○  |      |      |         |
 | [Ensembl genes][Ensembl_ref]     | ○   | ○   | ○   | ○  | ○  | ○  | ○  | ○   | ○   | ○      |
-| [GENECODE genes][GENECODE_ref]    | ○   | ○   | ○   | ○  |     |     |     |      |      |         |
+| [GENCODE genes][GENECODE_ref]    | ○   | ○   | ○   | ○  |     |     |     |      |      |         |
 | [ENCODE Blacklist][Blacklist_ref]  | ○   | ○   | ○   | ○  |     | ○  | ○  | ○   | ○   |         |
 | [CpG Islands][CpG_ref]       | ○   | ○   | ○   | ○  | ○  | ○  | ○  | ○   | ○   |         |
 
