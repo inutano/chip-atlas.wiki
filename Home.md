@@ -64,7 +64,7 @@ BAM files made in (3) were used to peak-call with [MACS2][MACS2] (ver 2.1.0; `ma
 <a name="data_annotation_doc"></a>
 ## 3. Data Annotation
 ### Introduction
-Experimental materials used for each SRX were manually annotated to allow for extracting data via keywords for antigens and cell types.
+Experimental materials used for each SRX were manually annotated to allow for extracting data via keywords for track types and cell types.
 
 ### Methods
 
@@ -121,7 +121,7 @@ Experimental materials used for each SRX were manually annotated to allow for ex
 ## 4. Peak Browser
 
 ChIP-Atlas **Peak Browser** allows users to browse multiple ChIP-seq peak-calls, such as transcription factors and
-histone modifications, along with ATAC-seq and Bisulfite-seq data on the genome browser IGV. This is useful for predicting cis-regulatory elements, as well as to find regulatory proteins and the epigenetic status of given regions. BED4-formatted peak-call data from **2.5** were concatenated and converted to BED9 + GFF3 format to browse on genome browser IGV. The BED9 files can be downloaded from Peak Browser web site, and the table schema is as follows:
+histone modifications, along with ATAC-seq, DNase-seq, and Bisulfite-seq data on the genome browser IGV. This is useful for predicting cis-regulatory elements, as well as to find regulatory proteins and the epigenetic status of given regions. BED4-formatted peak-call data from **2.5** were concatenated and converted to BED9 + GFF3 format to browse on genome browser IGV. The BED9 files can be downloaded from Peak Browser web site, and the table schema is as follows:
 
 | Column     | Description                             | Example   |
 |------------|-----------------------------------------|-----------|
@@ -335,28 +335,38 @@ An API is available to perform Enrichment Analysis programmatically. Please see 
 ## 8. Diff Analysis
 ### Introduction
 The [**Diff Analysis**][Diff_Analysis_submission] tool can be used to identify differential peak regions (DPRs) or differentially methylated regions (DMRs)
-from two given sets of ChIP/ATAC-seq or Bisulfite-seq data, respectively.
+from two given sets of ChIP/ATAC/Dnase-seq or Bisulfite-seq data, respectively.
 
 ### Requirements and acceptable data
 
 Experiment type (panel  (**1**) of the [submission form][Diff_Analysis_submission]):
-- **ChIP/ATAC/DNase-seq**: to obtain DPRs from given two sets of ATAC-seq, ChIP-seq, or DNase-seq data.
+- **ChIP/ATAC/DNase-seq**: to obtain DPRs from given two sets of ChIP-seq, ATAC-seq, or DNase-seq data.
 - **Bisulfite-Seq**: to obtain DMRs from given two sets of Bisulfite-seq data.
 
 Experiment ID(s) (panels  (**2** and **3**) of the [submission form][Diff_Analysis_submission]):
 - ID(s) of [NCBI][NCBI], [ENA][ENA], and [DDBJ][DDBJ] (e.g., SRX18419259, ERX1103210, DRX335588)
 - ID(s) of [NCBI GEO][GEO] (e.g., GSM6765200)
 - Publicly accessible URL(s) of data on custom web server
-  - ChIP/ATAC-seq: The URLs of raw read coverage ([UCSC bigWig][UCSC_bigWig]) and peak-call ([UCSC BED][UCSC_BED]) data, and total number of mapped reads
-    ```html
-    https://sample1.bw<tab>https://sample1.bed<tab>1436458
-    https://sample2.bw<tab>https://sample2.bed<tab>4635798
-    ```
-  - Bisulfite-seq: [BigWig][UCSC_bigWig] data of methylation rate (between 0 and 1)
-    ```html
-    https://sample3.bw
-    https://sample4.bw
-    ```
+  - ChIP/ATAC/DNase-seq: The URLs of raw read coverage ([UCSC bigWig][UCSC_bigWig]) in **integer** values and peak-call ([UCSC BED][UCSC_BED]) data, and total number of mapped reads. Try with the following example.
+    - Dataset A
+      ```html
+      https://chip-atlas.dbcls.jp/data/manual/examples/sample_A1.bw<tab>https://chip-atlas.dbcls.jp/data/manual/examples/sample_A1.bed<tab>205201674
+      https://chip-atlas.dbcls.jp/data/manual/examples/sample_A2.bw<tab>https://chip-atlas.dbcls.jp/data/manual/examples/sample_A2.bed<tab>208332830
+      ```
+    - Dataset B
+      ```html
+      https://chip-atlas.dbcls.jp/data/manual/examples/sample_B1.bw<tab>https://chip-atlas.dbcls.jp/data/manual/example/sample_B1.bed<tab>87753996
+      https://chip-atlas.dbcls.jp/data/manual/examples/sample_B2.bw<tab>https://chip-atlas.dbcls.jp/data/manual/example/sample_B2.bed<tab>90562744
+      ```
+  - Bisulfite-seq: [BigWig][UCSC_bigWig] data of methylation rate (between 0 and 1). Try with the following example.
+    - Dataset A
+      ```html
+      https://chip-atlas.dbcls.jp/data/manual/examples/sample_A3.bw
+      ```
+    - Dataset B
+      ```html
+      https://chip-atlas.dbcls.jp/data/manual/examples/sample_B3.bw
+      ```
   The [**Dataset Search**][Dataset_Search] tool is useful to find the IDs of your interest by keyword search. [**NCBI GEO**][GEO] is also useful for finding the IDs of interest within an identical series of experiments.
 
 ### Methods
@@ -513,14 +523,14 @@ _Example_:
 <a name="experimentList_schema"></a>
 
 - **experimentList.tab** ([Download][experimentList])
-All ChIP-seq experiments recorded in ChIP-Atlas.
+All ChIP-seq, ATAC-seq, DNase-seq, and Bisulfite-seq experiments recorded in ChIP-Atlas.
 
 | Column     | Description                             | Example   |
 |------------|-----------------------------------------|-----------|
 | 1   | Experimental ID (SRX, ERX, DRX)         | SRX097088     |
 | 2   | Genome assembly                                   | hg19      |
-| 3   | Antigen class                                     | TFs and others      |
-| 4   | Antigen                         | GATA2 |
+| 3   | Track type class                                     | TFs and others      |
+| 4   | Track type                         | GATA2 |
 | 5   | Cell type class  | Blood       |
 | 6   | Cell type                                       | K-562 |
 | 7   | Cell type description                      | Primary Tissue=Blood\|Tissue Diagnosis=Leukemia Chronic Myelogenous      |
@@ -541,8 +551,8 @@ All assembled peak-call data used in Peak Browser.
 |------------|-----------------------------------------|-----------|
 | 1   | File name         | Oth.ALL.05.GATA2.AllCell     |
 | 2   | Genome assembly                                   | hg19      |
-| 3   | Antigen class                                     | TFs and others      |
-| 4   | Antigen                         | GATA2 |
+| 3   | Track type class                                     | TFs and others      |
+| 4   | Track type                         | GATA2 |
 | 5   | Cell type class  | All cell types       |
 | 6   | Cell type                                       | - |
 | 7   | Threshold                      | 05 (indicating _Q_-value < 1E-05)     |
@@ -565,13 +575,13 @@ All proteins shown in “Target Genes” and “Colocalization”.
 <a name="antigenList_schema"></a>
 
 - **antigenList.tab** ([Download][antigenList])
-All antigens recorded in ChIP-Atlas.
+All track types recorded in ChIP-Atlas.
 
 | Column     | Description                             | Example   |
 |------------|-----------------------------------------|-----------|
 | 1   | Genome assembly         | hg19     |
-| 2   | Antigen class                                     | TFs and others      |
-| 3   | Antigen                         | POU5F1 |
+| 2   | Track type class                                     | TFs and others      |
+| 3   | Track type                         | POU5F1 |
 | 4   | Number of experiments                                   | 24      |
 | 5   | Experimental IDs included | SRX011571,SRX011572,SRX017276,SRX021069,SRX021070,...|
 
