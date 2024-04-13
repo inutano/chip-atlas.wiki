@@ -415,7 +415,7 @@ An API is available to perform [Diff Analysis][Diff_Analysis_submission] program
 
 ## 9. Downloads
 ### Data for each SRX
-All ChIP-seq experiments recorded in ChIP-Atlas are described in **experimentList.tab** ([Download][experimentList], [Table schema](#experimentList_schema))
+All ChIP-seq, ATAC-seq, DNase-seq, and Bisulfite-seq experiments recorded in ChIP-Atlas are described in **experimentList.tab** ([Download][experimentList], [Table schema](#experimentList_schema))
 
 - **BigWig**
   _Download URL_:
