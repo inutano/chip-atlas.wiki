@@ -335,7 +335,7 @@ An API is available to perform Enrichment Analysis programmatically. Please see 
 ## 8. Diff Analysis
 ### Introduction
 The [**Diff Analysis**][Diff_Analysis_submission] tool can be used to identify differential peak regions (DPRs) or differentially methylated regions (DMRs)
-from two given sets of ChIP/ATAC/Dnase-seq or Bisulfite-seq data, respectively.
+from two given sets of ChIP/ATAC/DNase-seq or Bisulfite-seq data, respectively.
 
 ### Requirements and acceptable data
 
