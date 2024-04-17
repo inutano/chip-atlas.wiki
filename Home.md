@@ -348,12 +348,12 @@ Experiment ID(s) (panels  (**2** and **3**) of the [submission form][Diff_Analys
 - ID(s) of [NCBI GEO][GEO] (e.g., GSM6765200)
 - Publicly accessible URL(s) of data on custom web server
   - ChIP/ATAC/DNase-seq: The URLs of raw read coverage ([UCSC bigWig][UCSC_bigWig]) in **integer** values and peak-call ([UCSC BED][UCSC_BED]) data, and total number of mapped reads. Try with the following example in ***hg38***.
-    - Dataset A
+    - Dataset A (tab-separated)
       ```html
       https://chip-atlas.dbcls.jp/data/manual/examples/sample_A1.bw	https://chip-atlas.dbcls.jp/data/manual/examples/sample_A1.bed	205201674
       https://chip-atlas.dbcls.jp/data/manual/examples/sample_A2.bw	https://chip-atlas.dbcls.jp/data/manual/examples/sample_A2.bed	208332830
       ```
-    - Dataset B
+    - Dataset B (tab-separated)
       ```html
       https://chip-atlas.dbcls.jp/data/manual/examples/sample_B1.bw	https://chip-atlas.dbcls.jp/data/manual/example/sample_B1.bed	87753996
       https://chip-atlas.dbcls.jp/data/manual/examples/sample_B2.bw	https://chip-atlas.dbcls.jp/data/manual/example/sample_B2.bed	90562744
