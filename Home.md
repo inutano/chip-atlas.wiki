@@ -289,18 +289,20 @@ Comprehensive peak-call data as described above (**4. Peak browser**). The resul
 - Motif (lower panels  (**4** and **5**) of the [submission form][Enrichment_Analysis_submission]):
 A sequence motif described in [IUPAC nucleic acid notation][IUPAC]. In addition to normal codes (ATGC), ambiguity codes are also acceptable (WSMKRYBDHVN).
 - Gene list (lower panels  (**4** and **5**) of the [submission form][Enrichment_Analysis_submission]):
-Gene symbols must be entered according to following nomenclatures:
 
-    * [HGNC][HGNC] (*H. sapiens*)
-    * [MGI][MGI] (*M. musculus*)
-    * [RGD][RGD] (*R. norvegicus*)
-    * [FlyBase][FlyBase] (*D. melanogaster*)
-    * [WormBase][WormBase] (*C. elegans*)
-    * [SGD][SGD] (*S. cerevisiae*)
+  - Gene symbols must be entered according to following nomenclatures (e.g., OCT3/4 → POU5F1; p53 → TP53):
 
-  (e.g., OCT3/4 → POU5F1; p53 → TP53)
-  <br>
-If the gene lists are described using any other format (e.g., Gene IDs in Refseq or Emsemble format), use a batch conversion tool such as [DAVID][DAVID] (Convert into OFFICIAL\_GENE\_SYMBOL with Gene ID Conversion Tool).
+      * [HGNC][HGNC] (*H. sapiens*)
+      * [MGI][MGI] (*M. musculus*)
+      * [RGD][RGD] (*R. norvegicus*)
+      * [FlyBase][FlyBase] (*D. melanogaster*)
+      * [WormBase][WormBase] (*C. elegans*)
+      * [SGD][SGD] (*S. cerevisiae*)
+
+
+  - In addition to official gene symbols (e.g. POU5F1), Ensembl IDs (ENSG00000204531), Uniprot IDs (Q01860), and RefSeq IDs (NM_002701) are also acceptable.
+
+  - If the gene lists are described using any other format, use a batch conversion tool such as [DAVID][DAVID] (Convert into OFFICIAL\_GENE\_SYMBOL or IDs mentioned above with Gene ID Conversion Tool).
 
 ### Methods
 
