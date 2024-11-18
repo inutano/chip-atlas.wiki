@@ -419,30 +419,50 @@ An API is available to perform [Diff Analysis][Diff_Analysis_submission] program
 ### Data for each SRX
 All ChIP-seq, ATAC-seq, DNase-seq, and Bisulfite-seq experiments recorded in ChIP-Atlas are described in **experimentList.tab** ([Download][experimentList], [Table schema](#experimentList_schema))
 
-- **BigWig**
-  _Download URL_:
-  https<a>:</a>//chip-atlas.dbcls.jp/data/**Genome**/eachData/bw/**Experimental_ID**.bw
+- **BigWig** _Download URL_:
+  -  ChIP-seq, ATAC-seq, and DNase-seq:
+    ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bw/[Experimental_ID].bw```
+  -  Bisulfite-seq
+      - Methylation rate:
+        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/methyl/[Experimental_ID].methyl.bw```
+      - Coverage:
+        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/cover/[Experimental_ID].cover.bw```
 
-  _Example_:
-  https<a>:</a>//chip-atlas.dbcls.jp/data/**hg19**/eachData/bw/**SRX097088**.bw
+  - _Example_:
+      - ChIP-seq: ```https://chip-atlas.dbcls.jp/data/hg19/eachData/bw/SRX097088.bw```
+      - Bisulfite-seq (Methylation rate): ```https://chip-atlas.dbcls.jp/data/hg38/eachData/bs/methyl/SRX1651655.methyl.bw```
 
-- **Peak-call (BED)**
-  _Download URL_:
-  https<a>:</a>//chip-atlas.dbcls.jp/data/**Genome**/eachData/bed**Threshold**/**Experimental_ID**.**Threshold**.bed
+- **Peak-call (BED)** _Download URL_:
+  - ChIP-seq, ATAC-seq, and DNase-seq:
+  ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bed[Threshold]/[Experimental_ID].[Threshold].bed```
   (**Threshold** = 05, 10, or 20)
+  -  Bisulfite-seq
+      - Hypo MR:
+        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/hmr/Bed/[Experimental_ID].hmr.bed```
+      - Partial MR:
+        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/pmd/Bed/[Experimental_ID].pmd.bed```
+      - Hyper MR:
+        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/hypermr/Bed/[Experimental_ID].hypermr.bed```
 
-  _Example_:
-  https<a>:</a>//chip-atlas.dbcls.jp/data/**hg19**/eachData/bed**05**/**SRX097088**.**05**.bed
-  (Peak-call data of SRX097088 with _Q_-value < 1E-05.)
+  - _Example_:
+      - ChIP-seq: ```https://chip-atlas.dbcls.jp/data/hg19/eachData/bed05/SRX097088.05.bed``` (Peak-call data of SRX097088 with _Q_-value < 1E-05.)
+      - Bisulfite-seq (Hypo MR): ```https://chip-atlas.dbcls.jp/data/hg19/eachData/bs/hmr/Bed/SRX1651655.hmr.bed```
 
-- **Peak-call (BigBed)**
-  _Download URL_:
-  https<a>:</a>//chip-atlas.dbcls.jp/data/**Genome**/eachData/bb**Threshold**/**Experimental_ID**.**Threshold**.bb
+- **Peak-call (BigBed)** _Download URL_:
+  - ChIP-seq, ATAC-seq, and DNase-seq:
+  ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bb[Threshold]/[Experimental_ID].[Threshold].bb```
   (**Threshold** = 05, 10, or 20)
+  -  Bisulfite-seq
+      - Hypo MR:
+        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/hmr/BigBed/[Experimental_ID].hmr.bb```
+      - Partial MR:
+        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/pmd/BigBed/[Experimental_ID].pmd.bb```
+      - Hyper MR:
+        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/hypermr/BigBed/[Experimental_ID].hypermr.bb```
 
-  _Example_:
-  https<a>:</a>//chip-atlas.dbcls.jp/data/**hg19**/eachData/bb**05**/**SRX097088**.**05**.bb
-  (Peak-call data of SRX097088 with _Q_-value < 1E-05.)
+  - _Example_:
+      - ChIP-seq: ```https://chip-atlas.dbcls.jp/data/hg19/eachData/bb05/SRX097088.05.bb``` (Peak-call data of SRX097088 with _Q_-value < 1E-05.)
+      - Bisulfite-seq (Hypo MR): ```https://chip-atlas.dbcls.jp/data/hg19/eachData/bs/hmr/BigBed/SRX1651655.hmr.bb```
 
 <br />
 <a name="peak_browser_url"></a>
