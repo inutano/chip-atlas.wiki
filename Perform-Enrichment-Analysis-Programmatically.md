@@ -101,6 +101,6 @@ start-time:
 current-state:
 ```
 
-The job status can be retrieved from `http://dtn1.ddbj.nig.ac.jp/wabi/chipatlas/<requestId>` (it takes < a minute when the job scheduler is busy).
+The job status can be retrieved from `https://dtn1.ddbj.nig.ac.jp/wabi/chipatlas/<requestId>` (it takes < a minute when the job scheduler is busy).
 
 Once the submitted job finished, the output will be accessible from `https://dtn1.ddbj.nig.ac.jp/wabi/chipatlas/<requestId>?info=result&format=html` in HTML or `https://dtn1.ddbj.nig.ac.jp/wabi/chipatlas/<requestId>?info=result&format=tsv` in TSV.
