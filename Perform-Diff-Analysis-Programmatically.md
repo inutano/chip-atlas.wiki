@@ -64,7 +64,7 @@ $ curl -X POST \
   -d "title=DMR_A_vs_B" \
   -d "descriptionA=dataA" \
   -d "descriptionB=dataB" \
-  https://ddbj.nig.ac.jp/wabi/chipatlas/
+  https://dtn1.ddbj.nig.ac.jp/wabi/chipatlas/
 ```
 
 Then you will get a response including `requestId` to access the result looks like:
@@ -77,4 +77,4 @@ start-time:
 current-state:
 ```
 
-The job status can be retrieved from `https://chip-atlas.dbcls.jp/data/query/<requestId>.zip` (it takes < a minute when the job scheduler is busy). Once the submitted job finished, the link will become accessible.
+The job status can be retrieved from `https://dtn1.ddbj.nig.ac.jp/wabi/chipatlas/<requestId>?info=result&format=zip` (it takes < a minute when the job scheduler is busy). Once the submitted job finished, the link will become accessible.
