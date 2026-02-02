@@ -330,7 +330,6 @@ chr1<tab>1435385<tab>1436458
 chrX<tab>4634643<tab>4635798
 ```
 
-
 Only BED files using the following genome assemblies are supported. BED files in any other genome assemblies **MUST** be converted using the
 [UCSC liftOver tool][liftOver] prior to submission.
 
@@ -340,10 +339,6 @@ Only BED files using the following genome assemblies are supported. BED files in
   - `dm6`, `dm3` (*D. melanogaster*)
   - `ce11`, `ce10` (*C. elegans*)
   - `sacCer3` (*S. cerevisiae*)
-
->
-
----
 
 #### Gene list (panels **4–5**)
 Gene lists may be provided using official gene symbols or supported identifiers.
@@ -516,8 +511,6 @@ https://chip-atlas.dbcls.jp/data/manual/examples/sample_A3.bw
 
 The **Dataset Search** tool is useful for finding experiment IDs of interest.
 
----
-
 ### Methods
 
 #### Detection of differential peak regions (DPRs)
@@ -532,7 +525,6 @@ The **Dataset Search** tool is useful for finding experiment IDs of interest.
 
 This approach is conceptually related to **DiffBind** but does not require BAM files.
 
----
 
 #### Detection of differentially methylated regions (DMRs)
 
@@ -542,7 +534,6 @@ This approach is conceptually related to **DiffBind** but does not require BAM f
 3. DMRs are detected using the `metilene` command with default parameters.
 4. Results are reported in BED format with statistical annotations.
 
----
 
 #### Output files
 Results are returned as a ZIP archive containing:
@@ -552,13 +543,12 @@ Results are returned as a ZIP archive containing:
 - `.bed`: DPRs or DMRs in BED9 format
 - `.igv.bed`: BED9 + GFF3 format for IGV visualization
 
----
 
 ### API of Diff Analysis
 An API is available for programmatic execution.
 See [here][API_DA] for details.
 
----
+<a name="experiment_comparative_profile_doc"></a>
 
 ## 9. Experiment Comparative Profile
 
@@ -701,7 +691,6 @@ are described in **experimentList.tab**
 <br />
 <a name="peak_browser_url"></a>
 
----
 
 ### Assembled Peak-call data used in “Peak Browser”
 
@@ -722,7 +711,6 @@ https://chip-atlas.dbcls.jp/data/hg19/assembled/Oth.ALL.05.GATA2.AllCell.bed
 >**Note**
 >As the assembled peak-call data used in “Peak >Browser” are extremely large, we recommend downloading the lighter versions of all peak-call data (see below) and joining SRXs with sample metadata described in **experimentList.tab** on a command-line interface.
 
----
 
 ### Lighter version of all peak-call data
 (*Q*: MACS2 *Q*-value thresholds)
@@ -740,7 +728,6 @@ https://chip-atlas.dbcls.jp/data/hg19/assembled/Oth.ALL.05.GATA2.AllCell.bed
 | ce10 | [<u>⬇︎</u>][ce05] | [<u>⬇︎</u>][ce10] | [<u>⬇︎</u>][ce20] | [<u>⬇︎</u>][ce50] | [<u>⬇︎</u>][cebs] |
 | sacCer3 | [<u>⬇︎</u>][sc05] | [<u>⬇︎</u>][sc10] | [<u>⬇︎</u>][sc20] | [<u>⬇︎</u>][sc50] | [<u>⬇︎</u>][scbs] |
 
----
 
 ### Table schema of the lighter version of all peak-call data
 
@@ -752,7 +739,6 @@ https://chip-atlas.dbcls.jp/data/hg19/assembled/Oth.ALL.05.GATA2.AllCell.bed
 | Column 4 | SRX | SRX344646 |
 | Column 5 | -10 × log<sub>10</sub>(MACS2 *Q*-value) | 345 |
 
----
 
 ### Analyzed data used in “Target Genes”
 
@@ -770,7 +756,6 @@ https://chip-atlas.dbcls.jp/data/[Genome]/target/[Protein].[Distance].tsv
 https://chip-atlas.dbcls.jp/data/hg19/target/POU5F1.5.tsv
 ```
 
----
 
 ### Analyzed data used in “Colocalization”
 
@@ -789,7 +774,6 @@ https://chip-atlas.dbcls.jp/data/hg19/colo/POU5F1.Pluripotent_stem_cell.tsv
 
 (Spaces in cell type class names must be replaced with underscores.)
 
----
 
 ### Tables summarizing metadata and files
 <a name="experimentList_schema"></a>
@@ -811,7 +795,6 @@ All experiments recorded in ChIP-Atlas.
 | 9 | Title | GSM722415: GATA2 K562 |
 | 10- | Metadata | source_name=GATA2 ChIP-seq K562 |
 
----
 
 <a name="fileList_schema"></a>
 #### fileList.tab
@@ -828,7 +811,6 @@ All assembled peak-call data used in Peak Browser.
 | 7 | Threshold | 05 |
 | 8 | Experimental IDs included | SRX070877,SRX150427,... |
 
----
 
 <a name="analysisList_schema"></a>
 #### analysisList.tab
