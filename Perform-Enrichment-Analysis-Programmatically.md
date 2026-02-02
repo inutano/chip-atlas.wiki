@@ -22,7 +22,7 @@ List of POST parameters (all values must be a string):
     -   `DNase-seq`
     -   `Bisulfite-Seq`
 -   `cellClass`
-    -   See the 2nd column of `celltypeList.tab` for available cell types ([direct link to the file](http://dbarchive.biosciencedbc.jp/kyushu-u/metadata/celltypeList.tab))
+    -   See the 2nd column of `celltypeList.tab` for available cell types ([direct link to the file](https://chip-atlas.dbcls.jp/data/metadata/celltypeList.tab))
 -   `threshold`
     -   `50`
     -   `100`
@@ -33,8 +33,10 @@ List of POST parameters (all values must be a string):
         -   user input bed file
     -   `gene`
         -   user input gene list
+    -   `count`
+        -   user input gene count table
 -   `bedAFile`
-    -   content of user data, bed file or gene list
+    -   content of user data, bed file, gene list or gene count table
     -   all whitespaces must be converted to `_`
 -   `typeB`
     -   `rnd`
@@ -45,12 +47,13 @@ List of POST parameters (all values must be a string):
         -   Refseq coding genes excluding user data
     -   `userlist`
         -   user input gene list
+    -   put `"empty"` if `typeA` is `count`
 -   `bedBFile`
     -   content of compared data, bed file or gene list
-    -   put `"empty"` if the type B is `rnd`
+    -   put `"empty"` if the type B is `rnd` or `typeA` is `count`
     -   all whitespaces must be converted to `_`
 -   `permTime`
-    -   random permutation time, speciify `1` if the type B is `bed` or `gene`
+    -   random permutation time, speciify `1` if `typeA` is `count` or `typeB` is `bed` or `gene`
     -   options
         -   `1`
         -   `10`
@@ -59,8 +62,10 @@ List of POST parameters (all values must be a string):
     -   title of the analysis
 -   `descriptionA`
     -   description for the user data
+    -   put `"empty"` if `typeA` is `count`
 -   `descriptionB`
     -   description for the compared data
+    -   put `"empty"` if `typeA` is `count`
 -   `distanceUp`
     -   upstream distance (bp) from the TSS, default: 5000
 -   `distanceDown`
