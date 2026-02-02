@@ -1,5 +1,6 @@
 # ChIP-Atlas / Documents
 Documents for computational processing in ChIP-Atlas.
+
 ## Table of Contents
 1. [Data source](#data_source_doc)
 2. [Primary processing](#primary_processing_doc)
@@ -7,12 +8,14 @@ Documents for computational processing in ChIP-Atlas.
 4. [Peak Browser](#peak_browser_doc)
 5. [Target Genes](#target_genes_doc)
 6. [Colocalization](#colocalization_doc)
-7. [Enrichment Analysis](#Enrichment_Analysis_doc)
-8. [Diff Analysis](#Diff_Analysis_doc)
-9. [Downloads](#downloads_doc)
-10. [External Genome Browser](#external_genome_browser)
+7. [Enrichment Analysis](#enrichment_analysis_doc)
+8. [Diff Analysis](#diff_analysis_doc)
+9. [Experiment Comparative Profile](#experiment_comparative_profile_doc)
+10. [Downloads](#downloads_doc)
+11. [External Genome Browser](#external_genome_browser)
 
 <a name="data_source_doc"></a>
+
 ## 1. Data source
 Currently, most academic journals require that authors of studies including high-throughput sequencing must submit their raw sequence data as SRAs (Sequence Read Archives) to public repositories ([NCBI][NCBI], [DDBJ][DDBJ] or [ENA][ENA]). Each experiment is assigned an ID, called an experimental accession, beginning with SRX, DRX, or ERX (hereafter ‘[SRXs][SRX]’). To refer to corresponding ‘experiment’ and ‘biosample’ metadata in the XML format (available from [NCBI FTP site][NCBImeta]), ChIP-Atlas uses SRXs with the following criteria:
 
@@ -23,30 +26,28 @@ Currently, most academic journals require that authors of studies including high
 
 ![][dataNumber]
 
-
-
 <a name="primary_processing_doc"></a>
+
 ## 2. Primary processing
 ### Introduction
-Raw sequence data from SRXs as shown above were aligned to reference genomes with Bowtie2 before being analyzed for coverage in BigWig format and peak-calls in BED format.
-![][flowchart]
+Raw sequence data from SRXs as shown above were aligned to reference genomes with [Bowtie2][Bowtie2] before being analyzed for coverage in BigWig format and peak-calls in BED format.
 
 ### Methods
 
-1. Binarized sequence raw data (.sra) for each SRX were downloaded and decoded into Fastq format with the `fastq-dump` command of [SRA Toolkit][SraToolKit] (ver 2.3.2-4) with a default mode, except paired-end reads, which were decoded with the `--split-files` option. In an SRX including multiple runs, decoded Fastq files were concatenated into a single one.
-2. Fastq files were then aligned with [Bowtie 2][bowtie2] (ver 2.2.2) with a default mode, except paired-end reads, for which two Fastq files were specified with `-1` and `-2` options. The following genome assemblies were used for the alignment and subsequent processing:
+1. Binarized sequence raw data (`.sra`) for each SRX were downloaded and decoded into Fastq format with the `fastq-dump` command of [SRA Toolkit][SraToolKit] (ver 2.3.2-4) with default parameters, except for paired-end reads, which were decoded with the `--split-files` option. In an SRX including multiple runs, decoded Fastq files were concatenated into a single file.
+2. Fastq files were then aligned with [Bowtie 2][bowtie2] (ver 2.2.2) using default parameters, except for paired-end reads, for which two Fastq files were specified with `-1` and `-2` options. The following genome assemblies were used for alignment and subsequent processing:
 
-    - **hg38**, **hg19** (_H. sapiens_)
-    - **mm10**, **mm9** (_M. musculus_)
-    - **rn6** (_R. norvegicus_)
-    - **dm6**, **dm3** (_D. melanogaster_)
-    - **ce11**, **ce10** (_C. elegans_)
-    - **sacCer3** (_S. cerevisiae_)
+    - **hg38**, **hg19** (*H. sapiens*)
+    - **mm10**, **mm9** (*M. musculus*)
+    - **rn6** (*R. norvegicus*)
+    - **dm6**, **dm3** (*D. melanogaster*)
+    - **ce11**, **ce10** (*C. elegans*)
+    - **sacCer3** (*S. cerevisiae*)
 
-3. Resultant SAM-formatted files were then binarized into BAM format with [SAMtools][samtools] (ver 0.1.19; `samtools view`) and sorted (`samtools sort`) before removing PCR duplicates (`samtools rmdup`).
-4. BedGraph-formatted coverage scores were calculated with [bedtools][bedtools] (ver 2.17.0; `genomeCoverageBed`) in RPM (Reads Per Million mapped reads) units with `-scale 1000000/N` option, where N is mapped read counts after removing PCR duplicates as shown in section 3.
-5. BedGraph files were binarized into BigWig format with [UCSC][UCSCtools]  `bedGraphToBigWig` tool (ver 4).
-BAM files made in (3) were used to peak-call with [MACS2][MACS2] (ver 2.1.0; `macs2 callpeak`) in BED4 format. Options for _Q_-value threshold were set (`-q 1e-05`, `1e-10`, or `1e-20`), with the options for genome sizes as follows:
+3. Resultant SAM-formatted files were converted into BAM format with [SAMtools][samtools] (ver 0.1.19; `samtools view`) and sorted (`samtools sort`) before removing PCR duplicates (`samtools rmdup`).
+4. BedGraph-formatted coverage scores were calculated with [bedtools][bedtools] (ver 2.17.0; `genomeCoverageBed`) in RPM (Reads Per Million mapped reads) units with the `-scale 1000000/N` option, where *N* is the number of mapped reads after removing PCR duplicates.
+5. BedGraph files were converted into BigWig format with the [UCSC][UCSCtools] `bedGraphToBigWig` tool (ver 4).
+6. BAM files generated in step (3) were used for peak calling with [MACS2][MACS2] (ver 2.1.0; `macs2 callpeak`) in BED4 format. *Q*-value thresholds were set to `1e-05`, `1e-10`, or `1e-20`, with genome size parameters specified as follows:
 
     - hg38, hg19: `-g hs`
     - mm10, mm9: `-g mm`
@@ -55,73 +56,74 @@ BAM files made in (3) were used to peak-call with [MACS2][MACS2] (ver 2.1.0; `ma
     - ce11, ce10: `-g ce`
     - sacCer3: `-g 12100000`
 
-    Each row in the BED4 files includes the genomic location in the 1st to 3rd columns and MACS2 score (-10\*Log<sub>10</sub>[MACS2 *Q*-value]) in the 4th column.
-6. BED4 files were binarized into BigBed format with [UCSC][UCSCtools] `bedToBigBed` tool (ver 2.5).
-
-
-
+    Each row in the BED4 files includes genomic coordinates in columns 1–3 and the MACS2 score (−10 × log<sub>10</sub>[MACS2 *Q*-value]) in column 4.
+7. BED4 files were converted into BigBed format with the [UCSC][UCSCtools] `bedToBigBed` tool (ver 2.5).
 
 <a name="data_annotation_doc"></a>
 ## 3. Data Annotation
 ### Introduction
-Experimental materials used for each SRX were manually annotated to allow for extracting data via keywords for track types and cell types.
+Experimental materials used for each SRX were manually annotated to allow extraction of data using keywords for track types and cell types.
 
 ### Methods
 
-1. Sample metadata for all SRXs (biosample_set.xml) were downloaded from the [NCBI FTP site][NCBImeta] to extract the attributes for antigens and antibodies (see [here][ag_attributes]) as well as cell types and tissues (see [here][ct_attributes]).
-2. According to the attribute values ascribed to each SRX, antigens and cell types used were manually annotated by curators who have been fully trained on molecular and developmental biology. Each annotation has a ‘Class’ and ‘Subclass’ as shown in **antigenList.tab** ([Download][antigenList], [Table schema](#antigenList_schema)) and **celltypeList.tab** ([Download][celltypeList], [Table schema](#celltypeList_schema)).
-3.| Guidelines for antigens annotation:
+1. Sample metadata for all SRXs (`biosample_set.xml`) were downloaded from the [NCBI FTP site][NCBImeta] to extract attributes for antigens and antibodies (see [here][ag_attributes]) as well as cell types and tissues (see [here][ct_attributes]).
+2. According to the attribute values assigned to each SRX, antigens and cell types were manually annotated by curators trained in molecular and developmental biology. Each annotation is assigned a ‘Class’ and ‘Subclass’ as described in **antigenList.tab** ([Download][antigenList], [Table schema](#antigenList_schema)) and **celltypeList.tab** ([Download][celltypeList], [Table schema](#celltypeList_schema)).
+3. Guidelines for antigen annotation:
     - **Histones**
-    Based on Brno nomenclature ([PMID: 15702071][PMID_15702071]).
-    (e.g., H3K4me3, H3K27ac)
+      Based on Brno nomenclature ([PMID: 15702071][PMID_15702071]).
+      (e.g., H3K4me3, H3K27ac)
     - **Gene-encoded proteins**
-        + Gene symbols were recorded according to the following gene nomenclature databases:
-
+        - Gene symbols were recorded according to the following gene nomenclature databases (e.g., OCT3/4 → POU5F1; p53 → TP53):
             * [HGNC][HGNC] (*H. sapiens*)
             * [MGI][MGI] (*M. musculus*)
-            * [RGD][MGI] (*R. norvegicus*)
+            * [RGD][RGD] (*R. norvegicus*)
             * [FlyBase][FlyBase] (*D. melanogaster*)
             * [WormBase][WormBase] (*C. elegans*)
             * [SGD][SGD] (*S. cerevisiae*)
-            (e.g., OCT3/4 → POU5F1; p53 → TP53)
-        + Modifications such as phosphorylation were ignored.
-        (e.g., phospho-SMAD3 → SMAD3)
-        + If an antibody recognizes multiple molecules in a family, the first in an ascending order was chosen.
-        (e.g., Anti-SMAD2/3 antibody → SMAD2)
-4. Criteria for cell types annotation:
-    - **_H. sapiens_, _M. musculus_ and _R. norvegicus_**
-      Cell types were mainly classified by the tissues derived from. ES and iPS cells were exceptionally classified in ‘Pluripotent stem cell’ class.
+        - Modifications such as phosphorylation were ignored.
+          (e.g., phospho-SMAD3 → SMAD3)
+        - If an antibody recognizes multiple molecules within a family, the first in ascending order was chosen.
+          (e.g., Anti-SMAD2/3 antibody → SMAD2)
+4. Criteria for cell type annotation:
+    - ***H. sapiens***, ***M. musculus***, and ***R. norvegicus***:
+      Cell types were mainly classified by tissue of origin. ES and iPS cells were exceptionally classified under the ‘Pluripotent stem cell’ class.
 
+      | Cell-type class       | Cell type                        |
+      |-----------------------|----------------------------------|
+      | Blood                 | K-562; CD4-Positive T-Lymphocytes|
+      | Breast                | MCF-7; T-47D                     |
+      | Pluripotent stem cell | hESC H1; iPS cells               |
 
-    | Cell-type class       | Cell type                        |
-    |-----------------------|----------------------------------|
-    | Blood                 | K-562; CD4-Positive T-Lymphocytes|
-    | Breast                | MCF-7; T-47D                     |
-    | Pluripotent stem cell | hESC H1; iPS cells               |
-
-
-    - **_D. melanogaster_**
+    - ***D. melanogaster***:
       Cell types were mainly classified by cell lines and developmental stages.
-    - **_C. elegans_**
+    - ***C. elegans***:
       Mainly classified by developmental stages.
-    - **_S. cerevisiae_**
+    - ***S. cerevisiae***:
       Classified by yeast strains.
-    - **Standardized Nomenclatures**
-      Nomenclatures of cell lines and tissue names were standardized according to the following frameworks and resources:
-        - Supplementary Table S2 in Yu et. al 2015 ([PMID: 25877200][PMID_25877200]), proposing unified cell-line names
-        - [ATCC], a nonprofit repository of cell lines
-        - [MeSH] \(Medical Subject Headings\) for tissue names
-        - [FlyBase] for cell lines of *D. melanogaster*
-        (e.g., MDA-231, MDA231, MDAMB231 → MDA-MB-231)
-5. Antigens or cell types were classified in ‘Uncategorized’ class if the curators could not understand attribute values.
-6. Antigens or cell types were classified in ‘No description’ class if there was no attribute value.
+    - ***Standardized nomenclatures***
 
+      Nomenclatures of cell lines and tissue names were standardized according to the following resources:
+        - **Supplementary Table S2 in Yu et al. 2015** ([PMID: 25877200][PMID_25877200])
+          → Proposed unified cell-line names
+        - **[ATCC]**
+          → A nonprofit repository providing standardized cell line information
+        - **[MeSH]** (Medical Subject Headings)
+          → Controlled vocabulary for tissue and anatomical terms
+        - **[FlyBase]**
+          → Authoritative resource for *D. melanogaster* cell lines
+      (e.g., MDA-231, MDA231, MDAMB231 → MDA-MB-231)
+5. Antigens or cell types were classified into the ‘Uncategorized’ class if curators could not interpret attribute values.
+6. Antigens or cell types were classified into the ‘No description’ class if no attribute values were provided.
 
 <a name="peak_browser_doc"></a>
+
 ## 4. Peak Browser
 
-ChIP-Atlas **Peak Browser** allows users to browse multiple ChIP-seq peak-calls, such as transcription factors and
-histone modifications, along with ATAC-seq, DNase-seq, and Bisulfite-seq data on the genome browser IGV. This is useful for predicting cis-regulatory elements, as well as to find regulatory proteins and the epigenetic status of given regions. BED4-formatted peak-call data from **2.5** were concatenated and converted to BED9 + GFF3 format to browse on genome browser IGV. The BED9 files can be downloaded from Peak Browser web site, and the table schema is as follows:
+ChIP-Atlas **[Peak Browser][pb]** allows users to browse multiple ChIP-seq peak-call datasets, including transcription factors (TFs) and histone modifications, as well as ATAC-seq, DNase-seq, and Bisulfite-seq data on the genome browser [IGV][IGV]. This functionality facilitates the identification of cis-regulatory elements, regulatory proteins, and epigenetic states of genomic regions of interest.
+
+BED4-formatted peak-call data generated in [Section 2](#colocalization_doc) were concatenated and converted into **BED9 + GFF3-compatible format** for visualization on IGV. The resulting BED9 files are available for download from the Peak Browser web page.
+
+### BED9 file schema
 
 | Column     | Description                             | Example   |
 |------------|-----------------------------------------|-----------|
@@ -130,511 +132,747 @@ histone modifications, along with ATAC-seq, DNase-seq, and Bisulfite-seq data on
 | Column 2   | Begin                                   | 1234      |
 | Column 3   | End                                     | 5678      |
 | Column 4*  | Sample metadata                         | (Strings) |
-| Column 5   | -10Log<sub>10</sub>(MACS2 *Q*-value)    | 345       |
+| Column 5   | –10 × log<sub>10</sub>(MACS2 *Q*-value)| 345       |
 | Column 6   | .                                       | .         |
 | Column 7   | Begin (= Column 2)                      | 1234      |
 | Column 8   | End (= Column 3)                        | 5678      |
 | Column 9** | Color code                              | 255,61,0  |
 
+- \* **Column 4**
 
+  Sample metadata are described in **GFF3 attribute format**, enabling IGV to display annotated antigens and cell types.
+  When hovering over a peak, IGV shows the accession number, experiment title, and all attribute values provided in the Biosample metadata for the corresponding SRX.
 
+- \*\* **Column 9**
 
-- *Column 4
-  Sample metadata described in GFF3 format to show annotated antigens and cell types on IGV. Furthermore, mousing over a peak displays accession number, title, and all attribute values described in Biosample metadata for the SRX.
-- **Column 9
-  Heatmap color codes for Column 5.
-  (If Column 5 is 0, 500, or 1000, then colors are blue, green, or red, respectively.)
+  Heatmap color codes represent the MACS2 score in Column 5.
+  If the MACS2 score is 0, 500, or 1000, the corresponding colors are blue, green, or red, respectively.
 
-To find the URLs of the BED9 files, [see](#peak_browser_url) **Assembled Peak-call data used in “Peak Browser”** section of **8. Downloads** chapter.
-
+To find the URLs of the BED9 files, see **Assembled Peak-call data used in “Peak Browser”** ([here](#peak_browser_url)) in **Section 10**.
 
 ### Annotation tracks
 
-In addition to browsing the above experimental tracks, users can use the “Annotation Tracks” in the Peak Browser tool to visualize functional annotations in the genomic regions of their interest. Available annotation tracks are as follows:
+In addition to experimental peak-call tracks, users can overlay **Annotation Tracks** in the Peak Browser to visualize functional genomic annotations within regions of interest.
 
+Available annotation tracks are summarized below:
 
 | Genome            | hg38 | hg19 | mm10 | mm9 | rn6 | dm6 | dm3 | ce11 | ce10 | sacCer3 |
 |-------------------|------|------|------|-----|-----|-----|-----|------|------|---------|
-| [ENCODE Hi-C][Hi-C_ref]      | ○   | ○   | ○   | ○  |     |     |     |      |      |         |
-| [GTEx eQTL][eQTL_ref]         | ○   | ○   |      |     |     |     |     |      |      |         |
-| [ChromHMM][ChromHMM_ref]          | ○   | ○   | ○   | ○  |     |     |     |      |      |         |
-| [FANTOM5 enhancers][FANTOM5_enhancers_ref] | ○   | ○   |      |     |     |     |     |      |      |         |
-| [JASPAR TF motif][JASPAR_ref]   | ○   | ○   | ○   | ○  |     | ○  | ○  | ○   | ○   | ○      |
-| [GWAS Catalog][GWAS_ref]      | ○   | ○   |      |     |     |     |     |      |      |         |
-| [ClinVar][ClinVar_ref]           | ○   | ○   |      |     |     |     |     |      |      |         |
-| [Orphanet][Orphanet_ref]          | ○   | ○   |      |     |     |     |     |      |      |         |
-| [MGI Phenotype][MGI_ref]     |      |      | ○   | ○  |     |     |     |      |      |         |
-| [PhastCons][PhastCons_ref]         | ○   | ○   | ○   | ○  | ○  | ○  | ○  | ○   | ○   | ○      |
-| [RepeatMasker][RepeatMasker_ref]      | ○   | ○   | ○   | ○  | ○  | ○  | ○  | ○   | ○   |         |
-| RNA-seq<sup>[1][RNA-seq_ref1],[2][RNA-seq_ref2],[3][RNA-seq_ref3],[4][RNA-seq_ref4]<sup>           | ○   | ○   | ○   | ○  |     | ○  | ○  |      |      |         |
-| [Ensembl genes][Ensembl_ref]     | ○   | ○   | ○   | ○  | ○  | ○  | ○  | ○   | ○   | ○      |
-| [GENCODE genes][GENECODE_ref]    | ○   | ○   | ○   | ○  |     |     |     |      |      |         |
-| [ENCODE Blacklist][Blacklist_ref]  | ○   | ○   | ○   | ○  |     | ○  | ○  | ○   | ○   |         |
-| [CpG Islands][CpG_ref]       | ○   | ○   | ○   | ○  | ○  | ○  | ○  | ○   | ○   |         |
-
+| [ENCODE Hi-C][Hi-C_ref]               | ○ | ○ | ○ | ○ |     |     |     |      |      |         |
+| [GTEx eQTL][eQTL_ref]                 | ○ | ○ |      |     |     |     |     |      |      |         |
+| [ChromHMM][ChromHMM_ref]              | ○ | ○ | ○ | ○ |     |     |     |      |      |         |
+| [CAGE][fantabio_ref]|○ | ○ | ○ | ○ | | | | | | |
+| [FANTOM5 enhancers][FANTOM5_enhancers_ref] | ○ | ○ |      |     |     |     |     |      |      |         |
+| [JASPAR TF motifs][JASPAR_ref]        | ○ | ○ | ○ | ○ |     | ○ | ○ | ○ | ○ | ○ |
+| [GWAS Catalog][GWAS_ref]              | ○ | ○ |      |     |     |     |     |      |      |         |
+| [ClinVar][ClinVar_ref]                | ○ | ○ |      |     |     |     |     |      |      |         |
+| [Orphanet][Orphanet_ref]              | ○ | ○ |      |     |     |     |     |      |      |         |
+| [MGI Phenotype][MGI_ref]              |      |      | ○ | ○ |     |     |     |      |      |         |
+| [PhastCons][PhastCons_ref]            | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| [RepeatMasker][RepeatMasker_ref]      | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |         |
+| RNA-seq<sup>[1][RNA-seq_ref1],[2][RNA-seq_ref2],[3][RNA-seq_ref3],[4][RNA-seq_ref4]</sup> | ○ | ○ | ○ | ○ |     | ○ | ○ |      |      |         |
+| [Ensembl genes][Ensembl_ref]          | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| [GENCODE genes][GENECODE_ref]         | ○ | ○ | ○ | ○ |     |     |     |      |      |         |
+| [ENCODE Blacklist][Blacklist_ref]     | ○ | ○ | ○ | ○ |     | ○ | ○ | ○ | ○ |         |
+| [CpG Islands][CpG_ref]                | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |         |
 
 <a name="target_genes_doc"></a>
+
 ## 5. Target Genes
 ### Introduction
-The ChIP-Atlas **Target Genes** feature predicts genes directly regulated by given proteins, based on binding profiles of all public ChIP-seq data for particular gene loci. Target genes were accepted if the peak-call intervals of a given protein overlapped with a transcription start site (TSS) ± N kb (N = 1, 5, or 10).
+The ChIP-Atlas **[Target Genes][tg]** feature predicts genes directly regulated by a given protein, based on binding profiles of all public ChIP-seq data around gene loci.
+Target genes are defined as those whose transcription start sites (TSSs) overlap with peak-call intervals of the queried protein within a window of ± *N* kb (*N* = 1, 5, or 10).
+
 
 ### Methods
 
-1. Peak-call data:
-  BED4-formatted peak-call data of each SRX made in section **2.5** were used (MACS2 *Q*-value < 1E-05; antigen class = ‘TFs and others’).
-2. Preparation of TSS library:
-  Location of TSSs and gene symbols were according to refFlat files (at [UCSC FTP site][UCSC_FTP]); only protein-coding genes were used for this analysis.
-3. Preparation of STRING library:
-  [STRING][STRING] is a comprehensive database recording protein-protein and protein-gene interactions based on experimental evidence. A file describing all interactions was downloaded from [protein.actions.v10.txt.gz][STRING_DL], and the protein IDs were converted to gene symbols with  [protein.aliases.v10.txt.gz][STRING_DL].
-4. Processing:
-  `bedtools window` command ([bedtools][bedtools] ver 2.17.0) was used to search target genes from peak-call data (**5.1**) from the TSS library (**5.2**) with a window size option (`-w 1000`, `5000`, or `10000`). Peak-call data of the same antigens were collected, and MACS2 scores (-10\*Log<sub>10</sub>[MACS2 *Q*-value]) were indicated as heatmap colors on the web browser (MACS2 score = 0, 500, 1000 → color = blue, green, red) (see [example][tgSample]). If a gene intersected with multiple peaks of a single SRX, the highest MACS2 score was chosen for the color indication. The ‘Average’ column at the far left of the table shows the means of the MACS2 scores in the same row. The ‘STRING’ column on the far right indicates the STRING scores for the protein-gene interaction according to STRING library (**5.3**). For more details, protein-gene pairs in [protein.actions.v10.txt.gz][STRING_DL] file were extracted when meeting the following conditions:
-    - 1st column (item\_id\_a) == Query antigen
-    - 2nd column (item\_id\_b) == Target gene
-    - 3rd column (mode) == "expression"
-    - 5th column (a\_is\_acting) == "1"
+1. **Peak-call data**
+
+   BED4-formatted peak-call data for each SRX generated in [Section 2](#colocalization_doc) were used
+   (MACS2 *Q*-value < 1e-05; antigen class = ‘TFs and others’).
+
+2. **Preparation of TSS library**
+
+   Locations of TSSs and corresponding gene symbols were obtained from **refFlat** files
+   distributed via the [UCSC FTP site][UCSC_FTP].
+   Only protein-coding genes were used for this analysis.
+
+3. **Preparation of STRING library**
+
+   Protein–gene interaction data (`protein.actions.v10.txt.gz`) were downloaded from the [STRING][STRING] database.
+   Protein identifiers were converted to gene symbols using `protein.aliases.v10.txt.gz` from the same source.
+
+4. **Processing**
+
+  - The `bedtools window` command ([bedtools][bedtools], ver 2.17.0) was used to identify genes whose TSSs overlapped with peak-call intervals within windows of ± 1 kb, ± 5 kb, or ± 10 kb, using the `-w` option
+  (`-w 1000`, `-w 5000`, or `-w 10000`, respectively).
+  - Peak-call data derived from the same antigen were aggregated.
+  - MACS2 scores (−10 × log<sub>10</sub>[MACS2 *Q*-value]) were visualized as heatmap colors
+    (MACS2 score = 0, 500, 1000 → blue, green, red).
+  - If multiple peaks from a single SRX overlapped the same gene, the highest MACS2 score was selected.
+  - The **Average** column at the far left of the result table represents the mean MACS2 score for each gene.
+  - The **STRING** column at the far right represents STRING interaction scores between the protein and the target gene.
+  - Protein–gene interactions were extracted from `protein.actions.v10.txt.gz` when all of the following conditions were satisfied:
+
+      - Column 1 (`item_id_a`) == query antigen
+      - Column 2 (`item_id_b`) == target gene
+      - Column 3 (`mode`) == `"expression"`
+      - Column 5 (`a_is_acting`) == `"1"`
+
 
 <a name="colocalization_doc"></a>
+
 ## 6. Colocalization
 ### Introduction
-Many transcription factors (TFs) form complexes to promote or enhance transcriptional activity (e.g., Pou5f1, Nanog, and Sox2 in mouse ES cells). ChIP-seq profiles of such TFs are often similar, showing colocalization on multiple genomic regions. The ChIP-Atlas **Colocalization** predicts colocalization partners of given TFs, evaluated through comprehensive and combinatorial similarity analyses of all public ChIP-seq data.
+Many TFs form complexes that cooperatively regulate gene expression (e.g., Pou5f1, Nanog, and Sox2 in mouse ES cells). Such TFs often exhibit highly similar ChIP-seq binding profiles across the genome.
+
+The ChIP-Atlas **[Colocalization][colo]** feature predicts potential co-association partners of a given TF by evaluating similarities among all public ChIP-seq datasets using a dedicated algorithm termed **CoLo**.
+
 
 ### Algorithms
-BED4-formatted peak-call data made in section **2.5** were analyzed to evaluate the similarities to other peak-call data in identical cell-type classes. Their similarities were analyzed with CoLo, a tool to evaluate the colocalization of transcription factors (TFs) with multiple ChIP-seq peak-call data. Advantages of CoLo are:
+BED4-formatted peak-call data generated in [Section 2](#colocalization_doc) were analyzed to assess pairwise similarities among experiments within the same cell-type class.
 
-(**a**) it compensates for biases derived from different experimental conditions.
-(**b**) it adjusts the difference of the peak numbers and distributions coming from innate characteristics of the TFs.
+**CoLo** has two main advantages:
 
-The function (**a**) is programed so that MACS2 scores in each BED4 file were fitted to a Gaussian distribution, dividing the BED4 files into three groups:
+- (**a**) Compensation for biases arising from differences in experimental conditions
+- (**b**) Adjustment for differences in peak numbers and genomic distributions intrinsic to individual TFs
 
-  - **H** (High binding; Z-score > 0.5)
-  - **M** (Middle binding; -0.5 ≤ Z-score ≤ 0.5)
-  - **L** (Low binding; Z-score < -0.5)
+To achieve (**a**), MACS2 scores within each BED4 file were fitted to a Gaussian distribution and classified into three binding-level groups:
 
-These three groups are used as independent data to evaluate similarity through the function (**b**). Thus, CoLo evaluates the similarity of two SRXs (e.g., SRX\_1 and SRX\_2) with nine combinations:
+- **H** (High binding): Z-score > 0.5
+- **M** (Middle binding): −0.5 ≤ Z-score ≤ 0.5
+- **L** (Low binding): Z-score < −0.5
+
+These groups are treated as independent strata when evaluating similarity (**b**).
+
+For two SRXs (SRX<sub>*1*</sub> and SRX<sub>*2*</sub>), CoLo evaluates similarity across all nine combinations:
+```text
+[H / M / L of SRX_1] × [H / M / L of SRX_2]
 ```
-[H/M/L of SRX_1] x [H/M/L of SRX_2]
-```
-Eventually, a set of nine Boolean results (similar or not) is returned to indicate the similarity of SRX\_1 and SRX\_2.
+Each combination yields a Boolean result (similar or not), resulting in a total of nine Boolean similarity indicators.
+
+---
 
 ### Methods
 
-1. Peak-call data: Same as (**5.1**).
-2. STRING library: Same as (**5.2**).
-3. Processing:
-  Peak-call data in identical cell-type classes were processed through CoLo. The scores between the two BED files were calculated by multiplication of the combination of the H (= 3), M (= 2), or L (= 1) as follows:
+1. **Peak-call data**: Same as **Section 5.1**.
+
+2. **STRING library**: Same as **Section 5.3**.
+
+3. **Similarity scoring**:
+   Similarity scores were calculated by multiplying the binding-level weights assigned to each combination:
+
+   | SRX_1 | SRX_2 | Score |
+   |:-----:|:-----:|:-----:|
+   | H | H | 9 |
+   | H | M | 6 |
+   | H | L | 3 |
+   | M | H | 6 |
+   | M | M | 4 |
+   | M | L | 2 |
+   | L | H | 3 |
+   | L | M | 2 |
+   | L | L | 1 |
+
+   If multiple H/M/L combinations were observed between SRX<sub>*1*</sub> and SRX<sub>*2*</sub>, the highest score was adopted.
+
+   - Scores from 1 to 9 are visualized using a color gradient from blue to green to red.
+   - If all nine combinations were false, the result is shown in gray.
+   - The **Average** column at the far left represents the mean CoLo score for each protein.
+   - The **STRING** column at the far right represents STRING protein–protein interaction scores.
+
+    - Protein–protein interactions were extracted from `protein.actions.v10.txt.gz` when all of the following conditions were satisfied:
+
+      - Column 1 (`item_id_a`) == query antigen
+      - Column 2 (`item_id_b`) == co-association partner
+      - Column 3 (`mode`) == `"binding"`
 
 
-  |SRX_1|SRX_2|Scores|
-  |:---:|:---:|:----:|
-  |H    |H    |9     |
-  |H    |M    |6     |
-  |H    |L    |3     |
-  |M    |H    |6     |
-  |M    |M    |4     |
-  |M    |L    |2     |
-  |L    |H    |3     |
-  |L    |M    |2     |
-  |L    |L    |1     |
+<a name="enrichment_analysis_doc"></a>
 
-  If multiple H/M/L combinations were returned from SRX_1 and SRX_2, the highest score was adopted. The scores (1 to 9) were colored in blue, green to red, and gray if all nine H/M/L combinations were false  (see [example][coloSample]). The ‘Average’ column on the far left of the table shows the means of the CoLo scores in the same row. The ‘STRING’ column on the far right indicates the STRING scores for the protein-protein interaction (**6.2**). For more detail, protein-protein pairs in [protein.actions.v10.txt.gz][STRING_DL] file were extracted if meeting all the following conditions:
-
-  - 1st column (item\_id\_a) == query antigen
-  - 2nd column (item\_id\_b) == co-association partner
-  - 3rd column (mode) == "binding"
-
-
-<a name="Enrichment_Analysis_doc"></a>
 ## 7. Enrichment Analysis
+
 ### Introduction
-ChIP-Atlas **Enrichment Analysis** accepts users’ data in the following three formats:
+ChIP-Atlas **[Enrichment Analysis][ea]** accepts users’ data in the following formats:
 
-- Genomic regions in BED format (to search proteins bound to the regions)
-- Sequence motif (to search proteins bound to the motif)
-- Gene list (to search proteins bound to the genes)
+- **Genomic regions (BED)** to search features enriched to the regions
+- **Gene list (gene symbols or IDs)** to search features enriched to the genes
+- **Gene count table (CSV or TSV)** to search features showing concordant differences between two biological states
 
-In addition, the following analyses are possible by specifying the data for comparison on the [submission form][Enrichment_Analysis_submission] of **Enrichment Analysis**:
+In addition, the following analyses are possible by specifying the data for comparison on the
+[submission form][ea] of **Enrichment Analysis**:
 
-|Data in panel 4.|Data in panel 5.       |Aims and analyses                                                   |
-|-------|-------------------|--------------------------------------------------------------------|
-|BED    |Random permutation |Proteins bound to BED intervals more often than by chance.          |
-|BED    |BED                |Proteins differentially bound between the two sets of BED intervals.|
-|Motif  |Random permutation |Proteins bound to a sequence motif more often than by chance.                |
-|Motif  |Motif              |Proteins differentially bound between the two motifs.               |
-|Genes  |RefSeq coding genes|Proteins bound to genes more often than other RefSeq genes.         |
-|Genes  |Genes              |Proteins differentially bound between the two sets of gene lists.    |
+| Data in panel 4 | Data in panel 5 | Aims and analyses |
+|-----------------|-----------------|------------------|
+| BED | Random permutation | Features overlapping with BED intervals more often than by chance |
+| BED | BED | Features differentially overlapping between the two sets of BED intervals |
+| Gene list | RefSeq coding genes | Features overlapping with genes more often than other RefSeq genes |
+| Gene list | Gene list | Features differentially overlapping between the two sets of gene lists |
+| Gene count table | Not required | Features showing concordant differences between two biological states |
+
 
 ### Requirements and acceptable data
 
-- Reference peak-call data (upper panels (**1** to **3**) of the [submission form][Enrichment_Analysis_submission]):
-Comprehensive peak-call data as described above (**4. Peak browser**). The result will be returned more quickly if the classes of antigens and cell-types are specified.
-- BED (lower panels  (**4** and **5**) of the [submission form][Enrichment_Analysis_submission]):
-[UCSC BED format][UCSC_BED], minimally requiring three tab-delimited columns describing chromosome, and starting and ending positions.
+#### Reference peak-call data (panels **1–3**)
+Reference peak-call data specified in the upper panels (**1** to **3**) of the
+[submission form][Enrichment_Analysis_submission] consist of comprehensive peak-call data
+described in **Section 4**.
 
-  ```html
-  chr1<tab>1435385<tab>1436458
-  chrX<tab>4634643<tab>4635798
-  ```
+The result will be returned more quickly if antigen classes and cell-type classes are specified.
 
-  A header and column 4 or later can be included, but they are ignored for the analysis. BE CAREFUL that only BED files in the following genome assemblies are acceptable:
+#### Genomic regions (BED; panels **4–5**)
+Submitted BED files must follow the [UCSC BED format][UCSC_BED] and minimally contain three
+tab-delimited columns describing chromosome, start, and end positions:
+> Header lines and columns beyond column 3 may be included but are ignored.
 
-  - hg38, hg19 (*H. sapiens*)
-  - mm10, mm9 (*M. musculus*)
-  - rn6 (*R. norvegicus*)
-  - dm6, dm3 (*D. melanogaster*)
-  - ce11, ce10 (*C. elegans*)
-  - sacCer3 (*S. cerevisiae*)
-
-  If the BED file is in other genome assembly, convert it to a suitable one with [UCSC liftOver tool][liftOver].
-
-- Motif (lower panels  (**4** and **5**) of the [submission form][Enrichment_Analysis_submission]):
-A sequence motif described in [IUPAC nucleic acid notation][IUPAC]. In addition to normal codes (ATGC), ambiguity codes are also acceptable (WSMKRYBDHVN).
-- Gene list (lower panels  (**4** and **5**) of the [submission form][Enrichment_Analysis_submission]):
-
-  - Gene symbols must be entered according to following nomenclatures (e.g., OCT3/4 → POU5F1; p53 → TP53):
-
-      * [HGNC][HGNC] (*H. sapiens*)
-      * [MGI][MGI] (*M. musculus*)
-      * [RGD][RGD] (*R. norvegicus*)
-      * [FlyBase][FlyBase] (*D. melanogaster*)
-      * [WormBase][WormBase] (*C. elegans*)
-      * [SGD][SGD] (*S. cerevisiae*)
+```html
+chr1<tab>1435385<tab>1436458
+chrX<tab>4634643<tab>4635798
+```
 
 
-  - In addition to official gene symbols (e.g. POU5F1), Ensembl IDs (ENSG00000204531), Uniprot IDs (Q01860), and RefSeq IDs (NM_002701) are also acceptable.
+Only BED files using the following genome assemblies are supported. BED files in any other genome assemblies **MUST** be converted using the
+[UCSC liftOver tool][liftOver] prior to submission.
 
-  - If the gene lists are described using any other format, use a batch conversion tool such as [DAVID][DAVID] (Convert into OFFICIAL\_GENE\_SYMBOL or IDs mentioned above with Gene ID Conversion Tool).
+  - `hg38`, `hg19` (*H. sapiens*)
+  - `mm10`, `mm9` (*M. musculus*)
+  - `rn6` (*R. norvegicus*)
+  - `dm6`, `dm3` (*D. melanogaster*)
+  - `ce11`, `ce10` (*C. elegans*)
+  - `sacCer3` (*S. cerevisiae*)
+
+>
+
+---
+
+#### Gene list (panels **4–5**)
+Gene lists may be provided using official gene symbols or supported identifiers.
+
+If gene lists are described using other formats, batch conversion tools such as
+[DAVID][DAVID] should be used to convert them into official gene symbols or supported IDs.
+
+- Official gene symbols must follow standardized nomenclatures:
+
+  - [HGNC][HGNC] (*H. sapiens*)
+  - [MGI][MGI] (*M. musculus*)
+  - [RGD][RGD] (*R. norvegicus*)
+  - [FlyBase][FlyBase] (*D. melanogaster*)
+  - [WormBase][WormBase] (*C. elegans*)
+  - [SGD][SGD] (*S. cerevisiae*)
+
+  Examples: `OCT3/4 → POU5F1`, `p53 → TP53`
+
+- In addition to official gene symbols, the following identifiers are also acceptable:
+  - Ensembl IDs (e.g., ENSG00000204531)
+  - UniProt IDs (e.g., Q01860)
+  - RefSeq IDs (e.g., NM_002701)
+
+#### Gene count table (panel **4**)
+An **integer-valued** gene count table obtained from RNA-seq experiments (CSV or TSV) with a header is required.
+
+- The first column of the table contains gene identifiers.
+- Remaining columns represent samples; sample names must include replicate numbers
+  appended with an underscore (e.g., `wt_1`, `wt_2`).
+
+  Example (CSV):
+    ```text
+    Gene ID,treated_1,treated_2,treated_3,untreated_1,untreated_2,untreated_3
+    DDX11L1,8,7,5,12,8,13
+    WASH7P,1512,985,1236,2342,1600,2075
+    FAM138A,0,0,0,0,0,3
+    OR4F5,0,0,0,0,0,0
+    LOC100996442,279,208,234,402,285,370
+    :
+    ```
 
 ### Methods
 
-1. Submitted data are converted to BED files depending on the data types.
+#### A. Genomic regions and gene lists
 
-  - **BED**
-    Submitted BED files are used only for further processing. If ‘Random permutation’ is set for the comparison, the submitted BED intervals are permuted on a random chromosome at a random position for specified times with `bedtools shuffle` command ([bedtools][bedtools]; ver 2.17.0).
-  - **Motif**
-    Genomic locations perfectly matching to submitted sequence are searched by [Bowtie][bowtie1] (ver 0.12.8) and converted to BED format. If ‘Random permutation’ is set for the comparison, the BED is used for random permutation as described above.
-  - **Gene list**
-    Unique TSSs of submitted genes are defined with xxxCanonical.txt.gz* library distributed from [UCSC FTP site][UCSC_FTP].
-    \* xxx is a placeholder for:
+1. **Conversion to BED format**
 
-     - “known” (*H. sapiens* and *M. musculus*)
-     - “flyBase” (*D. melanogaster*)
-     - “sanger” (*C. elegans*)
-     - “sgd” (*S. cerevisiae*)
+   Submitted data are converted to BED format depending on the data type:
 
-      Unique TSSs of *R. norvegicus* genes are defined with a [gene list][RGD_geneList] distributed from [RGD][RGD].
+   - **BED**
 
-      The locations of TSSs are converted to BED format with the addition of widths specified in ‘Distance range from TSS’ on the [submission form][Enrichment_Analysis_submission]. If ‘RefSeq coding gene’ is set for the comparison, RefSeq coding genes excluding those in submitted list are processed to BED format as mentioned above.
+     Submitted BED files are used directly for downstream processing.
+     If *Random permutation* is selected, BED intervals are randomly permuted across
+     chromosomes using `bedtools shuffle`
+     ([bedtools][bedtools]; ver 2.17.0).
 
-2. The overlaps between the BED (originated from panels **4** and **5** of the [submission form][Enrichment_Analysis_submission]) and reference peak-call data (specified on upper panels **1** to **3** of the [submission form][Enrichment_Analysis_submission]) are counted with `bedtools intersect` command ([BedTools2][bedtools]; ver 2.23.0).
-3. *P*-values are calculated with two-tailed Fisher’s exact probability test (see [example][insilicoChIPsample]). The null hypothesis is that the intersection of reference peaks with submitted data in panel **4** occurs in the same proportion to those with data in pannel **5** of the [submission form][Enrichment_Analysis_submission]. *Q*-values are calculated with the Benjamini & Hochberg method.
-4. Fold enrichment is calculated by (column 6) / (column 7) of of the same row. If the ratio > 1, the rightmost column is ‘TRUE’, meaning that the proteins from column 3 binds to the data of panel **4** in a greater proportion than to those of panel **5** specified in the [submission form][Enrichment_Analysis_submission].
+   - **Gene list**
+
+     Unique TSSs of submitted genes are defined using
+     `xxxCanonical.txt.gz` libraries distributed from the
+     [UCSC FTP site][UCSC_FTP], where `xxx` denotes:
+
+     - `known` (*H. sapiens* and *M. musculus*)
+     - `flyBase` (*D. melanogaster*)
+     - `sanger` (*C. elegans*)
+     - `sgd` (*S. cerevisiae*)
+
+     Unique TSSs of *Rattus norvegicus* genes are defined using gene lists distributed
+     by [RGD][RGD_geneList].
+
+     TSS coordinates are converted to BED format with widths specified by the
+     *Distance range from TSS* parameter on the submission form.
+     When *RefSeq coding genes* are selected as background, RefSeq coding genes
+     excluding submitted genes are processed in the same manner.
+
+2. **Overlap counting**
+
+   Overlaps between BED intervals derived from panels **4–5** and reference peak-call data
+   specified in panels **1–3** are counted using `bedtools intersect`
+   ([bedtools][bedtools]; ver 2.23.0).
+
+3. **Statistical testing**
+
+   Two-tailed Fisher’s exact probability tests are performed
+   (see [example][insilicoChIPsample]).
+
+   The null hypothesis assumes that the proportion of reference peaks overlapping
+   submitted data in panel **4** is equal to that overlapping data in panel **5**.
+
+   *Q*-values are calculated using the Benjamini–Hochberg procedure.
+
+4. **Fold enrichment**
+
+   Fold enrichment is calculated as:
+
+   ```text
+   Fold enrichment = Column 6 / Column 7
+   ```
+
+   If the ratio exceeds 1, the feature is considered preferentially associated
+   with the data in panel **4**.
+
+
+#### B. Gene count table
+
+1. Upon receiving a two-group integer-valued gene count table, log<sub>2</sub> fold changes (log<sub>2</sub>FC) for all genes between the two experimental groups are estimated using the **DESeq2** package in R.
+2. Gene identifiers provided in column 1 as Ensembl, UniProt, or RefSeq IDs are mapped to official gene symbols, and duplicate symbols are merged by summing their counts.
+3. For each ChIP-seq, ATAC-seq, DNase-seq, or Bisulfite-seq experiment, overlaps between peak regions and gene loci within the user-defined TSS window are assessed, thereby constructing experiment-specific **target gene sets**.
+4. In accordance with the original [PAGE framework][PAGE_ref], *Z*-scores are calculated as:
+
+   ```text
+   Z = (S_m − μ) × √m / δ
+   ```
+
+   where *μ* and *δ* represent the mean and standard deviation of genome-wide log<sub>2</sub>FC
+   values, respectively, and S<sub>*m*</sub> denotes the mean log<sub>2</sub>FC of a target
+   gene set of size *m*.
+
+   Two-tailed *P*-values are derived from the *Z*-scores, followed by multiple-testing
+   correction using the Benjamini–Hochberg procedure to obtain *Q*-values.
+
 
 ### API of Enrichment Analysis
-An API is available to perform Enrichment Analysis programmatically. Please see [here][API_EA] for the details.
+An API is available to perform Enrichment Analysis programmatically.
+Please see [here][API_EA] for details.
 
-<a name="Diff_Analysis_doc"></a>
+---
+
+<a name="diff_analysis_doc"></a>
 
 ## 8. Diff Analysis
+
 ### Introduction
-The [**Diff Analysis**][Diff_Analysis_submission] tool can be used to identify differential peak regions (DPRs) or differentially methylated regions (DMRs)
-from two given sets of ChIP/ATAC/DNase-seq or Bisulfite-seq data, respectively.
+ChIP-Atlas **[Diff Analysis][da]** is a feature identifies differential peak regions (DPRs) or differentially methylated regions (DMRs) from two sets of queried ChIP/ATAC/DNase-seq or Bisulfite-seq data, respectively.
 
 ### Requirements and acceptable data
 
-Experiment type (panel  (**1**) of the [submission form][Diff_Analysis_submission]):
-- **ChIP/ATAC/DNase-seq**: to obtain DPRs from given two sets of ChIP-seq, ATAC-seq, or DNase-seq data.
-- **Bisulfite-Seq**: to obtain DMRs from given two sets of Bisulfite-seq data.
+#### Experiment type (panel **1**)
+- **ChIP/ATAC/DNase-seq**: Detection of DPRs
+- **Bisulfite-seq**: Detection of DMRs
 
-Experiment ID(s) (panels  (**2** and **3**) of the [submission form][Diff_Analysis_submission]):
-- ID(s) of [NCBI][NCBI], [ENA][ENA], and [DDBJ][DDBJ] (e.g., SRX18419259, ERX1103210, DRX335588)
-- ID(s) of [NCBI GEO][GEO] (e.g., GSM6765200)
-- Publicly accessible URL(s) of data on custom web server
-  - ChIP/ATAC/DNase-seq: The URLs of raw read coverage ([UCSC bigWig][UCSC_bigWig]) in **integer** values and peak-call ([UCSC BED][UCSC_BED]) data, and total number of mapped reads. Try with the following example in ***hg38***.
-    - Dataset A (tab-separated)
-      ```html
-      https://chip-atlas.dbcls.jp/data/manual/examples/sample_A1.bw	https://chip-atlas.dbcls.jp/data/manual/examples/sample_A1.bed	205201674
-      https://chip-atlas.dbcls.jp/data/manual/examples/sample_A2.bw	https://chip-atlas.dbcls.jp/data/manual/examples/sample_A2.bed	208332830
-      ```
-    - Dataset B (tab-separated)
-      ```html
-      https://chip-atlas.dbcls.jp/data/manual/examples/sample_B1.bw	https://chip-atlas.dbcls.jp/data/manual/example/sample_B1.bed	87753996
-      https://chip-atlas.dbcls.jp/data/manual/examples/sample_B2.bw	https://chip-atlas.dbcls.jp/data/manual/example/sample_B2.bed	90562744
-      ```
-  - Bisulfite-seq: [BigWig][UCSC_bigWig] data of methylation rate (between 0 and 1). Try with the following example in ***rn6***.
-    - Dataset A
-      ```html
-      https://chip-atlas.dbcls.jp/data/manual/examples/sample_A3.bw
-      ```
-    - Dataset B
-      ```html
-      https://chip-atlas.dbcls.jp/data/manual/examples/sample_B3.bw
-      ```
-  The [**Dataset Search**][Dataset_Search] tool is useful to find the IDs of your interest by keyword search. [**NCBI GEO**][GEO] is also useful for finding the IDs of interest within an identical series of experiments.
+#### Experiment IDs (panels **2–3**)
+Accepted identifiers include:
+
+- Experiment IDs from [NCBI][NCBI], [ENA][ENA], or [DDBJ][DDBJ]
+  (e.g., `SRX18419259`, `ERX1103210`, `DRX335588`)
+- GEO accessions from [NCBI GEO][GEO]
+  (e.g., `GSM6765200`)
+- Publicly accessible URLs are pointing to user-hosted datasets
+
+##### URL format for ChIP/ATAC/DNase-seq
+Each line must include:
+- BigWig file (integer-valued read coverage)
+- BED file (peak-call data)
+- Total number of mapped reads
+
+Example (hg38):
+
+```text
+https://chip-atlas.dbcls.jp/data/manual/examples/sample_A1.bw	https://chip-atlas.dbcls.jp/data/manual/examples/sample_A1.bed	205201674
+https://chip-atlas.dbcls.jp/data/manual/examples/sample_A2.bw	https://chip-atlas.dbcls.jp/data/manual/examples/sample_A2.bed	208332830
+```
+
+##### URL format for Bisulfite-seq
+BigWig files describing methylation rates (0–1):
+
+```text
+https://chip-atlas.dbcls.jp/data/manual/examples/sample_A3.bw
+```
+
+The **Dataset Search** tool is useful for finding experiment IDs of interest.
+
+---
 
 ### Methods
 
-#### DPR detection
+#### Detection of differential peak regions (DPRs)
 
-1. Alignment data ([BigWig][UCSC_bigWig]) and peak calling data ([BED][UCSC_BED]) for ChIP-seq, ATAC-seq, and DNase-seq recorded in **ChIP-Atlas** are identified based on submitted IDs and used for comparative analysis.
+1. BigWig and BED files recorded in ChIP-Atlas are identified based on submitted IDs.
+2. BigWig files are converted to bedGraph format.
+3. Raw read coverage is reconstructed using total mapped read counts.
+4. The genome is segmented based on peak regions from the query datasets.
+5. Read counts are aggregated into an *m × n* matrix (*m*: regions, *n*: experiments).
+6. Differential analysis is performed using the **edgeR** package in R.
+7. Results are summarized in BED format containing genomic coordinates and statistics.
 
-2. [BigWig][UCSC_bigWig] formats were converted to [bedGraph][UCSC_bedGraph] format for each query experiment while detecting DPRs from ChIP-seq, ATAC-seq, or DNase-seq datasets.
+This approach is conceptually related to **DiffBind** but does not require BAM files.
 
-3. The raw sequence read coverage is reconstructed with reference to the total mapped sequencing read count of the experiment.
+---
 
-4. The entire genome is fragmented based on the peak calling data from the query experiments.
+#### Detection of differentially methylated regions (DMRs)
 
-5. The number of sequence reads aligning with each genome fragment is aggregated and the result is organized into an *m* × *n* matrix, with *m* representing the number of genome fragments and *n* representing the number of query experiments.
+1. BigWig methylation data are converted to bedGraph format.
+2. Methylation levels are aggregated using `metilene_input.pl`
+   from the **metilene** package ([PMID: 26631489][PMID_26631489]).
+3. DMRs are detected using the `metilene` command with default parameters.
+4. Results are reported in BED format with statistical annotations.
 
-6. The matrix is entered into the R package [edgeR][edgeR], and the difference in read counts between the two sets of query experiments is assessed for each genome fragment using the standard algorithm used for detecting differentially expressed genes in comparative transcriptome analysis.
+---
 
-7. The outcomes are further summarized and documented in [BED][UCSC_BED] format, which includes coordinates of the genome fragment in columns **1**–**3** and corresponding intergroup statistical values in columns **4** and beyond. Our approach refers to the R package [DiffBind][DiffBind] but differs in that we do not utilize the BAM files required for directly applying [DiffBind][DiffBind].
+#### Output files
+Results are returned as a ZIP archive containing:
 
-#### DMR detection
+- `.igv.xml`: IGV session file
+- `.log`: Analysis log
+- `.bed`: DPRs or DMRs in BED9 format
+- `.igv.bed`: BED9 + GFF3 format for IGV visualization
 
-1. Methylation level data ([BigWig][UCSC_bigWig]) for Bisulfite-seq recorded in **ChIP-Atlas** are identified based on submitted IDs and used for comparative analysis.
-
-2. [BigWig][UCSC_bigWig] formats were converted to [bedGraph][UCSC_bedGraph] format for each query experiment while detecting DMRs from Bisulfite-seq datasets.
-
-3. A DMR detector named [metilene][metilene] [(PMID: 26631489)][PMID_26631489]; in particular, `metilene_input.pl`* provided by metilene is used to aggregate methylation rates per genomic base for each query experiment, using the [bedGraph][UCSC_bedGraph] of the query experiment generated in the prior step as input.
-
-4. The resulting TSV file is used as the input into the main `metilene`* program, which returns DMRs along with statistics such as mean methylation differences and *Q*-values in a [BED][UCSC_BED] format.
-
-  * \* Default parameters are applied when executing both the `metilene_input.pl` script and the `metilene` command.
-
-#### Download and view the results
-Once the calculations are complete, the results (ZIP format) could be downloaded from the results page.
-
-`.zip`: Compressed file consisting of the following files.
-- `.igv.xml`: IGV session file to display DPRs or DMRs together with the original data to be compared.
-- `.log`: Analysis log to identify DPRs or DMRs.
-- `.bed`: DPRs or DMRs in BED9 format suitable for further analysis.
-- `.igv.bed`: DPRs or DMRs in BED9 + GFF3 format suitable for browsing on [IGV][IGV]
+---
 
 ### API of Diff Analysis
-An API is available to perform [Diff Analysis][Diff_Analysis_submission] programmatically. Please see [here][API_DA] for the details.
+An API is available for programmatic execution.
+See [here][API_DA] for details.
+
+---
+
+## 9. Experiment Comparative Profile
+
+Experiment Comparative Profile is an experiment-level quality-control panel located at the bottom of each detailed experiment page (e.g., https://chip-atlas.org/view?id=SRX018625). This panel provides quantitative quality metrics for individual experiments by contextualizing each dataset relative to all other experiments of the same assay type. The panel consists of two components: **Read and Peak Distribution** and **Correlation-Based Clustering**.
+
+### Read and Peak Distribution
+For each experiment type, sequencing read counts and the number of detected peaks were summarized across all experiments.
+For ChIP-seq experiments, datasets were further subcategorized by antigen class, including histone marks, TFs and others, RNA polymerase, and input controls.
+
+For ChIP-seq, ATAC-seq, and DNase-seq experiments, peak counts were calculated using peaks with MACS2 scores < 50.
+For Bisulfite-seq experiments, “peaks” corresponded to hypermethylated regions identified using **[MethPipe][methpipe]**.
+
+These distributions were visualized as violin plots overlaid with box plots. The position of each individual experiment within its corresponding distribution is indicated by an orange horizontal line, allowing users to assess sequencing depth and signal yield in a cohort-level context.
+
+### Correlation-Based Clustering
+For experiments sharing the same biological context—defined by the same genome assembly and cell type, as well as the same antigen in the case of ChIP-seq—pairwise Pearson correlations of BigWig signal profiles were computed and visualized using **[deepTools][deeptools]**.
+
+Briefly, BigWig files were segmented into 10-kb genomic windows, and signal intensities were summarized across bins using the `multiBigwigSummary` subcommand, for example:
+
+```bash
+multiBigwigSummary bins -b srx1.bw srx2.bw srx3.bw -o results.npz
+```
+
+The resulting matrix was subsequently used as input for `plotCorrelation` to calculate correlation coefficients, generate heatmaps, and perform hierarchical clustering, for example:
+
+```bash
+plotCorrelation -in results.npz -c pearson -p heatmap -o plot.png --outFileCorMatrix
+```
+
+Within the heatmap, arrowheads indicate the selected experiment, and their colors represent the median correlation coefficient with other experiments belonging to the same cluster.
+
 
 <a name="downloads_doc"></a>
 
-## 9. Downloads
+## 10. Downloads
 ### Data for each SRX
-All ChIP-seq, ATAC-seq, DNase-seq, and Bisulfite-seq experiments recorded in ChIP-Atlas are described in **experimentList.tab** ([Download][experimentList], [Table schema](#experimentList_schema))
+All ChIP-seq, ATAC-seq, DNase-seq, and Bisulfite-seq experiments recorded in ChIP-Atlas
+are described in **experimentList.tab**
+([Download][experimentList], [Table schema](#experimentList_schema)).
 
-- **BigWig** _Download URL_:
-  -  ChIP-seq, ATAC-seq, and DNase-seq:
-    ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bw/[Experimental_ID].bw```
-  -  Bisulfite-seq
-      - Methylation rate:
-        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/methyl/[Experimental_ID].methyl.bw```
-      - Coverage:
-        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/cover/[Experimental_ID].cover.bw```
+---
 
-  - _Example_:
-      - ChIP-seq: ```https://chip-atlas.dbcls.jp/data/hg19/eachData/bw/SRX097088.bw```
-      - Bisulfite-seq (Methylation rate): ```https://chip-atlas.dbcls.jp/data/hg38/eachData/bs/methyl/SRX1651655.methyl.bw```
+#### BigWig (Download URL)
 
-- **Peak-call (BED)** _Download URL_:
-  - ChIP-seq, ATAC-seq, and DNase-seq:
-  ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bed[Threshold]/[Experimental_ID].[Threshold].bed```
-  (**Threshold** = 05, 10, or 20)
-  -  Bisulfite-seq
-      - Hypo MR:
-        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/hmr/Bed/[Experimental_ID].hmr.bed```
-      - Partial MR:
-        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/pmd/Bed/[Experimental_ID].pmd.bed```
-      - Hyper MR:
-        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/hypermr/Bed/[Experimental_ID].hypermr.bed```
+- **ChIP-seq, ATAC-seq, and DNase-seq**
+    ```
+    https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bw/[Experimental_ID].bw
+    ```
 
-  - _Example_:
-      - ChIP-seq: ```https://chip-atlas.dbcls.jp/data/hg19/eachData/bed05/SRX097088.05.bed``` (Peak-call data of SRX097088 with _Q_-value < 1E-05.)
-      - Bisulfite-seq (Hypo MR): ```https://chip-atlas.dbcls.jp/data/hg19/eachData/bs/hmr/Bed/SRX1651655.hmr.bed```
+- **Bisulfite-seq**
+  - Methylation rate:
+    ```
+    https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/methyl/[Experimental_ID].methyl.bw
+    ```
+  - Coverage:
+    ```
+    https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/cover/[Experimental_ID].cover.bw
+    ```
 
-- **Peak-call (BigBed)** _Download URL_:
-  - ChIP-seq, ATAC-seq, and DNase-seq:
-  ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bb[Threshold]/[Experimental_ID].[Threshold].bb```
-  (**Threshold** = 05, 10, or 20)
-  -  Bisulfite-seq
-      - Hypo MR:
-        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/hmr/BigBed/[Experimental_ID].hmr.bb```
-      - Partial MR:
-        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/pmd/BigBed/[Experimental_ID].pmd.bb```
-      - Hyper MR:
-        ```https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/hypermr/BigBed/[Experimental_ID].hypermr.bb```
+- **Example**
+  - ChIP-seq:
+    ```
+    https://chip-atlas.dbcls.jp/data/hg19/eachData/bw/SRX097088.bw
+    ```
+  - Bisulfite-seq (Methylation rate):
+    ```
+    https://chip-atlas.dbcls.jp/data/hg38/eachData/bs/methyl/SRX1651655.methyl.bw
+    ```
 
-  - _Example_:
-      - ChIP-seq: ```https://chip-atlas.dbcls.jp/data/hg19/eachData/bb05/SRX097088.05.bb``` (Peak-call data of SRX097088 with _Q_-value < 1E-05.)
-      - Bisulfite-seq (Hypo MR): ```https://chip-atlas.dbcls.jp/data/hg19/eachData/bs/hmr/BigBed/SRX1651655.hmr.bb```
+---
+
+#### Peak-call (BED) (Download URL)
+
+- **ChIP-seq, ATAC-seq, and DNase-seq**
+    ```
+    https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bed[Threshold]/[Experimental_ID].[Threshold].bed
+    ```
+    (**Threshold** = 05, 10, or 20)
+
+- **Bisulfite-seq**
+  - Hypo MR:
+    ```
+    https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/hmr/Bed/[Experimental_ID].hmr.bed
+    ```
+  - Partial MR:
+    ```
+    https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/pmd/Bed/[Experimental_ID].pmd.bed
+    ```
+  - Hyper MR:
+    ```
+    https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/hypermr/Bed/[Experimental_ID].hypermr.bed
+    ```
+
+- **Example**
+  - ChIP-seq:
+    ```
+    https://chip-atlas.dbcls.jp/data/hg19/eachData/bed05/SRX097088.05.bed
+    ```
+    (Peak-call data of SRX097088 with MACS2 *Q*-value < 1E-05.)
+  - Bisulfite-seq (Hypo MR):
+    ```
+    https://chip-atlas.dbcls.jp/data/hg19/eachData/bs/hmr/Bed/SRX1651655.hmr.bed
+    ```
+
+---
+
+#### Peak-call (BigBed) (Download URL)
+
+- **ChIP-seq, ATAC-seq, and DNase-seq**
+    ```
+    https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bb[Threshold]/[Experimental_ID].[Threshold].bb
+    ```
+    (**Threshold** = 05, 10, or 20)
+
+- **Bisulfite-seq**
+  - Hypo MR:
+    ```
+    https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/hmr/BigBed/[Experimental_ID].hmr.bb
+    ```
+  - Partial MR:
+    ```
+    https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/pmd/BigBed/[Experimental_ID].pmd.bb
+    ```
+  - Hyper MR:
+    ```
+    https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bs/hypermr/BigBed/[Experimental_ID].hypermr.bb
+    ```
+
+- **Example**
+  - ChIP-seq:
+    ```
+    https://chip-atlas.dbcls.jp/data/hg19/eachData/bb05/SRX097088.05.bb
+    ```
+    (Peak-call data of SRX097088 with MACS2 *Q*-value < 1E-05.)
+  - Bisulfite-seq (Hypo MR):
+    ```
+    https://chip-atlas.dbcls.jp/data/hg19/eachData/bs/hmr/BigBed/SRX1651655.hmr.bb
+    ```
 
 <br />
 <a name="peak_browser_url"></a>
 
+---
 
 ### Assembled Peak-call data used in “Peak Browser”
-_Download URL_:
-  https<a>:</a>//chip-atlas.dbcls.jp/data/**Genome**/assembled/**File_name**.bed
-  (**Genome** and **File_name** are listed in **fileList.tab** \[[Download][fileList], [Table schema](#fileList_schema)\])
 
-_Example_:
-  https<a>:</a>//chip-atlas.dbcls.jp/data/**hg19**/assembled/**Oth.ALL.05.GATA2.AllCell**.bed
-  (All peak-call data of GATA2 in all cell types with _Q_-value < 1E-05.)
+**Download URL**
+```
+https://chip-atlas.dbcls.jp/data/[Genome]/assembled/[File_name].bed
+```
 
-_Note_:
-As the file size of the assembled peak-call data used in “Peak Browser” is very huge, we recommend you to download the lighter version of all peak-call data (see below URLs and table schema), and to join the SRXs with the sample metadata described in **experimentList.tab** ([Download][experimentList], [Table schema](#experimentList_schema)) on a command-line interface.
+(Available **Genome** and **File_name** are listed in **fileList.tab**
+[Download][fileList], [Table schema](#fileList_schema))
 
-- Download the lighter version of all peak-call data (_Q_: MACS2 _Q_-value thresholds).
+**Example**
+```
+https://chip-atlas.dbcls.jp/data/hg19/assembled/Oth.ALL.05.GATA2.AllCell.bed
+```
+(All peak-call data of GATA2 in all cell types with *Q*-value < 1E-05.)
 
+>**Note**
+>As the assembled peak-call data used in “Peak >Browser” are extremely large, we recommend downloading the lighter versions of all peak-call data (see below) and joining SRXs with sample metadata described in **experimentList.tab** on a command-line interface.
 
+---
 
-  | Genome     | _Q_ < 1E-05        | _Q_ < 1E-10        | _Q_ < 1E-20        | _Q_ < 1E-50        | WGBS
-  |------------|--------------------|--------------------|--------------------|--------------------|--------------
-  | hg38       | [<u>⬇︎</u>][hh05]  | [<u>⬇︎</u>][hh10]  | [<u>⬇︎</u>][hh20]  | [<u>⬇︎</u>][hh50]  | [<u>⬇︎</u>][hhbs]
-  | hg19       | [<u>⬇︎</u>][hg05]  | [<u>⬇︎</u>][hg10]  | [<u>⬇︎</u>][hg20]  | [<u>⬇︎</u>][hg50]  | [<u>⬇︎</u>][hgbs]
-  | mm10       | [<u>⬇︎</u>][mn05]  | [<u>⬇︎</u>][mn10]  | [<u>⬇︎</u>][mn20]  | [<u>⬇︎</u>][mn50]  | [<u>⬇︎</u>][mnbs]
-  | mm9        | [<u>⬇︎</u>][mm05]  | [<u>⬇︎</u>][mm10]  | [<u>⬇︎</u>][mm20]  | [<u>⬇︎</u>][mm50]  | [<u>⬇︎</u>][mmbs]
-  | rn6        | [<u>⬇︎</u>][rn05]  | [<u>⬇︎</u>][rn10]  | [<u>⬇︎</u>][rn20]  | [<u>⬇︎</u>][rn50]  | [<u>⬇︎</u>][rnbs]
-  | dm6        | [<u>⬇︎</u>][dn05]  | [<u>⬇︎</u>][dn10]  | [<u>⬇︎</u>][dn20]  | [<u>⬇︎</u>][dn50]  | [<u>⬇︎</u>][dnbs]
-  | dm3        | [<u>⬇︎</u>][dm05]  | [<u>⬇︎</u>][dm10]  | [<u>⬇︎</u>][dm20]  | [<u>⬇︎</u>][dm50]  | [<u>⬇︎</u>][dmbs]
-  | ce11       | [<u>⬇︎</u>][cf05]  | [<u>⬇︎</u>][cf10]  | [<u>⬇︎</u>][cf20]  | [<u>⬇︎</u>][cf50]  | [<u>⬇︎</u>][cfbs]
-  | ce10       | [<u>⬇︎</u>][ce05]  | [<u>⬇︎</u>][ce10]  | [<u>⬇︎</u>][ce20]  | [<u>⬇︎</u>][ce50]  | [<u>⬇︎</u>][cebs]
-  | sacCer3    | [<u>⬇︎</u>][sc05]  | [<u>⬇︎</u>][sc10]  | [<u>⬇︎</u>][sc20]  | [<u>⬇︎</u>][sc50]  | [<u>⬇︎</u>][scbs]
+### Lighter version of all peak-call data
+(*Q*: MACS2 *Q*-value thresholds)
 
+| Genome | Q < 1E-05 | Q < 1E-10 | Q < 1E-20 | Q < 1E-50 | WGBS |
+|------|-----------|-----------|-----------|-----------|------|
+| hg38 | [<u>⬇︎</u>][hh05] | [<u>⬇︎</u>][hh10] | [<u>⬇︎</u>][hh20] | [<u>⬇︎</u>][hh50] | [<u>⬇︎</u>][hhbs] |
+| hg19 | [<u>⬇︎</u>][hg05] | [<u>⬇︎</u>][hg10] | [<u>⬇︎</u>][hg20] | [<u>⬇︎</u>][hg50] | [<u>⬇︎</u>][hgbs] |
+| mm10 | [<u>⬇︎</u>][mn05] | [<u>⬇︎</u>][mn10] | [<u>⬇︎</u>][mn20] | [<u>⬇︎</u>][mn50] | [<u>⬇︎</u>][mnbs] |
+| mm9  | [<u>⬇︎</u>][mm05] | [<u>⬇︎</u>][mm10] | [<u>⬇︎</u>][mm20] | [<u>⬇︎</u>][mm50] | [<u>⬇︎</u>][mmbs] |
+| rn6  | [<u>⬇︎</u>][rn05] | [<u>⬇︎</u>][rn10] | [<u>⬇︎</u>][rn20] | [<u>⬇︎</u>][rn50] | [<u>⬇︎</u>][rnbs] |
+| dm6  | [<u>⬇︎</u>][dn05] | [<u>⬇︎</u>][dn10] | [<u>⬇︎</u>][dn20] | [<u>⬇︎</u>][dn50] | [<u>⬇︎</u>][dnbs] |
+| dm3  | [<u>⬇︎</u>][dm05] | [<u>⬇︎</u>][dm10] | [<u>⬇︎</u>][dm20] | [<u>⬇︎</u>][dm50] | [<u>⬇︎</u>][dmbs] |
+| ce11 | [<u>⬇︎</u>][cf05] | [<u>⬇︎</u>][cf10] | [<u>⬇︎</u>][cf20] | [<u>⬇︎</u>][cf50] | [<u>⬇︎</u>][cfbs] |
+| ce10 | [<u>⬇︎</u>][ce05] | [<u>⬇︎</u>][ce10] | [<u>⬇︎</u>][ce20] | [<u>⬇︎</u>][ce50] | [<u>⬇︎</u>][cebs] |
+| sacCer3 | [<u>⬇︎</u>][sc05] | [<u>⬇︎</u>][sc10] | [<u>⬇︎</u>][sc20] | [<u>⬇︎</u>][sc50] | [<u>⬇︎</u>][scbs] |
 
+---
 
-<br />
+### Table schema of the lighter version of all peak-call data
 
-- Table schema of the lighter version of all peak-call data:
+| Column | Description | Example |
+|--------|-------------|---------|
+| Column 1 | Chromosome | chr12 |
+| Column 2 | Begin | 1234 |
+| Column 3 | End | 5678 |
+| Column 4 | SRX | SRX344646 |
+| Column 5 | -10 × log<sub>10</sub>(MACS2 *Q*-value) | 345 |
 
-  | Column     | Description                             | Example   |
-  |------------|-----------------------------------------|-----------|
-  | Column 1   | Chromosome                              | chr12     |
-  | Column 2   | Begin                                   | 1234      |
-  | Column 3   | End                                     | 5678      |
-  | Column 4   | SRX                                     | SRX344646 |
-  | Column 5   | -10Log<sub>10</sub>(MACS2 *Q*-value)    | 345       |
-
-
-<br />
-
+---
 
 ### Analyzed data used in “Target Genes”
-_Download URL_:
-  https<a>:</a>//chip-atlas.dbcls.jp/data/**Genome**/target/**Protein**.**Distance**.tsv
-  (**Protein**s are listed in **analysisList.tab** \[[Download][analysisList], [Table schema](#analysisList_schema)\])
-  (**Distance** = 1, 5, or 10, indicating the distance [kb] from TSS.)
 
-_Example_:
-  https<a>:</a>//chip-atlas.dbcls.jp/data/**hg19**/target/**POU5F1**.**5**.tsv
-  (TSV file describing the genes bound by POU5F1 at TSS ± 5 kb.)
+**Download URL**
+```
+https://chip-atlas.dbcls.jp/data/[Genome]/target/[Protein].[Distance].tsv
+```
 
-<br />
+(**Protein** is listed in **analysisList.tab**
+[Download][analysisList], [Table schema](#analysisList_schema))
+(**Distance** = 1, 5, or 10 [kb from TSS])
 
+**Example**
+```
+https://chip-atlas.dbcls.jp/data/hg19/target/POU5F1.5.tsv
+```
+
+---
 
 ### Analyzed data used in “Colocalization”
-_Download URL_:
-  https<a>:</a>//chip-atlas.dbcls.jp/data/**Genome**/colo/**Protein**.**Cell\_type\_class**.tsv
-  (**Protein** and **Cell\_type\_class** are listed in **analysisList.tab** \[[Download][analysisList], [Table schema](#analysisList_schema)\])
 
-_Example_:
-  https<a>:</a>//chip-atlas.dbcls.jp/data/**hg19**/colo/**POU5F1**.**Pluripotent\_stem\_cell**.tsv
-  (TSV file describing the proteins colocalizing with POU5F1 in Pluripotent` `stem` `cell.)
-  (Spaces ` ` in the name of cell type class must be replaced with underscores `_`.)
+**Download URL**
+```
+https://chip-atlas.dbcls.jp/data/[Genome]/colo/[Protein].[Cell_type_class].tsv
+```
 
-<br />
+(**Protein** and **Cell_type_class** are listed in **analysisList.tab**
+[Download][analysisList], [Table schema](#analysisList_schema))
 
+**Example**
+```
+https://chip-atlas.dbcls.jp/data/hg19/colo/POU5F1.Pluripotent_stem_cell.tsv
+```
+
+(Spaces in cell type class names must be replaced with underscores.)
+
+---
 
 ### Tables summarizing metadata and files
 <a name="experimentList_schema"></a>
 
-- **experimentList.tab** ([Download][experimentList])
-All ChIP-seq, ATAC-seq, DNase-seq, and Bisulfite-seq experiments recorded in ChIP-Atlas.
+#### experimentList.tab
+All experiments recorded in ChIP-Atlas.
 
-| Column     | Description                             | Example   |
-|------------|-----------------------------------------|-----------|
-| 1   | Experimental ID (SRX, ERX, DRX)         | SRX097088     |
-| 2   | Genome assembly                                   | hg19      |
-| 3   | Track type class                                     | TFs and others      |
-| 4   | Track type                         | GATA2 |
-| 5   | Cell type class  | Blood       |
-| 6   | Cell type                                       | K-562 |
-| 7   | Cell type description                      | Primary Tissue=Blood\|Tissue Diagnosis=Leukemia Chronic Myelogenous      |
-| 8   | Processing logs of ChIP, ATAC, DNase-seq (# of reads, % mapped, % duplicates, # of peaks [_Q_ < 1E-05])                       | 30180878,82.3,42.1,6691      |
-| 8   | Processing logs of Bisulfite-seq (# of reads, % mapped, × coverage, # of hyper MR)                       | 132179672,88.1,3.4,311292      |
-| 9 | Title                              | GSM722415: GATA2 K562bmp r1 110325 3  |
-| 10- | Meta data submitted by authors                              | source_name=GATA2 ChIP-seq K562 BMP  |
-|  |                               | cell line=K562  |
-|  |                               | chip antibody=GATA2  |
-|  |                               | antibody catalog number=Santa Cruz SC-9008  |
-<br />
+| Column | Description | Example |
+|-------|-------------|---------|
+| 1 | Experimental ID | SRX097088 |
+| 2 | Genome assembly | hg19 |
+| 3 | Track type class | TFs and others |
+| 4 | Track type | GATA2 |
+| 5 | Cell type class | Blood |
+| 6 | Cell type | K-562 |
+| 7 | Cell type description | Primary Tissue=Blood\|Tissue Diagnosis=Leukemia |
+| 8 | Processing logs (ChIP/ATAC/DNase-seq) | 30180878,82.3,42.1,6691 |
+| 8 | Processing logs (Bisulfite-seq) | 132179672,88.1,3.4,311292 |
+| 9 | Title | GSM722415: GATA2 K562 |
+| 10- | Metadata | source_name=GATA2 ChIP-seq K562 |
+
+---
+
 <a name="fileList_schema"></a>
-
-- **fileList.tab** ([Download][fileList])
+#### fileList.tab
 All assembled peak-call data used in Peak Browser.
 
-| Column     | Description                             | Example   |
-|------------|-----------------------------------------|-----------|
-| 1   | File name         | Oth.ALL.05.GATA2.AllCell     |
-| 2   | Genome assembly                                   | hg19      |
-| 3   | Track type class                                     | TFs and others      |
-| 4   | Track type                         | GATA2 |
-| 5   | Cell type class  | All cell types       |
-| 6   | Cell type                                       | - |
-| 7   | Threshold                      | 05 (indicating _Q_-value < 1E-05)     |
-| 8   | Experimental IDs included | SRX070877,SRX150427,SRX092303,SRX070876,SRX150668,...|
+| Column | Description | Example |
+|-------|-------------|---------|
+| 1 | File name | Oth.ALL.05.GATA2.AllCell |
+| 2 | Genome assembly | hg19 |
+| 3 | Track type class | TFs and others |
+| 4 | Track type | GATA2 |
+| 5 | Cell type class | All cell types |
+| 6 | Cell type | - |
+| 7 | Threshold | 05 |
+| 8 | Experimental IDs included | SRX070877,SRX150427,... |
 
-<br />
+---
+
 <a name="analysisList_schema"></a>
+#### analysisList.tab
 
-- **analysisList.tab** ([Download][analysisList])
-All proteins shown in “Target Genes” and “Colocalization”.
+| Column | Description | Example |
+|-------|-------------|---------|
+| 1 | Antigen | POU5F1 |
+| 2 | Cell type class in Colocalization | Epidermis, Pluripotent stem cell |
+| 3 | Recorded in Target Genes | + |
+| 4 | Genome assembly | hg19 |
 
-| Column     | Description                             | Example   |
-|------------|-----------------------------------------|-----------|
-| 1   | Antigen         | POU5F1     |
-| 2   | Cell type class in Colocalization | Epidermis,Pluripotent stem cell      |
-| 3   | Recorded (+) or not (-) in Target Genes                                     | +      |
-| 4   | Genome assembly                                   | hg19      |
+---
 
-<br />
 <a name="antigenList_schema"></a>
+#### antigenList.tab
 
-- **antigenList.tab** ([Download][antigenList])
-All track types recorded in ChIP-Atlas.
-
-| Column     | Description                             | Example   |
-|------------|-----------------------------------------|-----------|
-| 1   | Genome assembly         | hg19     |
-| 2   | Track type class                                     | TFs and others      |
-| 3   | Track type                         | POU5F1 |
-| 4   | Number of experiments                                   | 24      |
-| 5   | Experimental IDs included | SRX011571,SRX011572,SRX017276,SRX021069,SRX021070,...|
+| Column | Description | Example |
+|-------|-------------|---------|
+| 1 | Genome assembly | hg19 |
+| 2 | Track type class | TFs and others |
+| 3 | Track type | POU5F1 |
+| 4 | Number of experiments | 24 |
+| 5 | Experimental IDs included | SRX011571,... |
 
 ![][antigenNumber]
 
-<br />
+---
+
 <a name="celltypeList_schema"></a>
+#### celltypeList.tab
 
-- **celltypeList.tab** ([Download][celltypeList])
-All cell types recorded in ChIP-Atlas.
-
-| Column     | Description                             | Example   |
-|------------|-----------------------------------------|-----------|
-| 1   | Genome assembly         | hg19     |
-| 2   | Cell type class  | Prostate       |
-| 3   | Cell type                                       | VCaP |
-| 4   | Number of experiments                                   | 185      |
-| 5   | Experimental IDs included | SRX020917,SRX020918,SRX020919,SRX020920,SRX020921,...|
+| Column | Description | Example |
+|-------|-------------|---------|
+| 1 | Genome assembly | hg19 |
+| 2 | Cell type class | Prostate |
+| 3 | Cell type | VCaP |
+| 4 | Number of experiments | 185 |
+| 5 | Experimental IDs included | SRX020917,... |
 
 ![][cellTypeNumber_ChIP]
 ![][cellTypeNumber_ATAC]
 ![][cellTypeNumber_WGBS]
 
-<a name="external_genome_browser"></a>
-## 10. External Genome Browser
-BigBed and BigWig format files in ChIP-Atlas database are now able to be browsed on UCSC Genome Browser. Use links below to jump to UCSC Genome Browser.
-- [genome.ucsc.edu](http://genome.ucsc.edu/cgi-bin/hgHubConnect?hubUrl=http://data.dbcls.jp/~inutano/trackhub/chip-atlas/hub.txt)
-- [genome-asia.ucsc.edu (asian mirror)](http://genome-asia.ucsc.edu/cgi-bin/hgHubConnect?hubUrl=http://data.dbcls.jp/~inutano/trackhub/chip-atlas/hub.txt)
-Currently track hub feature is only provided based on files for each individual experiment, but we are working on to browse files assembled by antigen and cell types. See [Using UCSC Genome Browser Track Hubs](https://genome.ucsc.edu/goldenpath/help/hgTrackHubHelp.html) for more details.
-
-
+---
 
 <!-- Links to files -->
 [dataNumber]: https://chip-atlas.dbcls.jp/data/metadata/organism_datatypes.png?raw=true "Data numbers"
@@ -642,7 +880,6 @@ Currently track hub feature is only provided based on files for each individual 
 [cellTypeNumber_ChIP]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_ChIP-Seq.png?raw=true "Cell type classes of ChIP-seq"
 [cellTypeNumber_ATAC]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_ATAC-Seq.png?raw=true "Cell type classes of ATAC-seq"
 [cellTypeNumber_WGBS]: https://chip-atlas.dbcls.jp/data/metadata/cell_class_Bisulfite-Seq.png?raw=true "Cell type classes of Bisulfite-seq"
-[flowchart]: http://devbio.med.kyushu-u.ac.jp/chipatlas/img/flowchart.png?raw=true "Flow chart"
 [ag_attributes]: https://chip-atlas.dbcls.jp/data/metadata/ag_attributes.txt
 [ct_attributes]: https://chip-atlas.dbcls.jp/data/metadata/ct_attributes.txt
 [antigenList]: https://chip-atlas.dbcls.jp/data/metadata/antigenList.tab
@@ -711,6 +948,15 @@ Currently track hub feature is only provided based on files for each individual 
 [sc50]: https://chip-atlas.dbcls.jp/data/sacCer3/allPeaks_light/allPeaks_light.sacCer3.50.bed.gz
 [scbs]: https://chip-atlas.dbcls.jp/data/sacCer3/allPeaks_light/allPeaks_light.sacCer3.bs.bed.gz
 
+
+<!-- Links to ChIP-atlas pages -->
+[pb]: https://chip-atlas.org/peak_browser
+[tg]: https://chip-atlas.org/target_genes
+[colo]: https://chip-atlas.org/colo
+[ea]: https://chip-atlas.org/enrichment_analysis
+[da]: https://chip-atlas.org/diff_analysis
+
+
 <!-- Links to external web sites -->
 [NCBI]: http://www.ncbi.nlm.nih.gov/
 [DDBJ]: http://www.ddbj.nig.ac.jp/index-e.html
@@ -729,8 +975,8 @@ Currently track hub feature is only provided based on files for each individual 
 [edgeR]: https://bioconductor.org/packages/release/bioc/html/edgeR.html
 [DiffBind]: https://bioconductor.org/packages/release/bioc/html/DiffBind.html
 [metilene]: http://legacy.bioinf.uni-leipzig.de/Software/metilene/
-[PMID_26631489]: http://www.ncbi.nlm.nih.gov/pubmed/26631489
-[PMID_15702071]: http://www.ncbi.nlm.nih.gov/pubmed/15702071
+[PMID_26631489]: https://pubmed.ncbi.nlm.nih.gov/26631489/
+[PMID_15702071]: https://pubmed.ncbi.nlm.nih.gov/15702071/
 [HGNC]: http://www.genenames.org
 [MGI]: http://www.informatics.jax.org
 [RGD]: http://rgd.mcw.edu
@@ -738,7 +984,7 @@ Currently track hub feature is only provided based on files for each individual 
 [FlyBase]: http://flybase.org
 [WormBase]: https://www.wormbase.org
 [SGD]: http://www.yeastgenome.org
-[PMID_25877200]: http://www.ncbi.nlm.nih.gov/pubmed/25877200
+[PMID_25877200]: https://pubmed.ncbi.nlm.nih.gov/25877200/
 [ATCC]: http://www.atcc.org
 [MeSH]: http://www.ncbi.nlm.nih.gov/mesh
 [UCSC_FTP]: http://hgdownload.cse.ucsc.edu/goldenPath
@@ -748,22 +994,21 @@ Currently track hub feature is only provided based on files for each individual 
 [UCSC_bigWig]: https://genome.ucsc.edu/goldenPath/help/bigWig.html
 [UCSC_bedGraph]: https://genome.ucsc.edu/goldenPath/help/bedgraph.html
 [liftOver]: https://genome.ucsc.edu/cgi-bin/hgLiftOver
-[IUPAC]: https://en.wikipedia.org/wiki/Nucleic_acid_notation
 [DAVID]: https://david.ncifcrf.gov
-[tgSample]: https://chip-atlas.dbcls.jp/data/hg19/target/POU5F1.5.html
-[coloSample]: https://chip-atlas.dbcls.jp/data/hg19/colo/NANOG.Pluripotent_stem_cell.html
-[Enrichment_Analysis_submission]: http://chip-atlas.org/enrichment_analysis
-[Diff_Analysis_submission]: https://chip-atlas.org/diff_analysis
-[Dataset_Search]: https://chip-atlas.org/search
-[insilicoChIPsample]: https://chip-atlas.dbcls.jp/data/sample/insilicoChIP_result_example.html
+[PAGE_ref]: https://doi.org/10.1186/1471-2105-6-144
+[deeptools]: https://deeptools.readthedocs.io/en/latest/
+[methpipe]: https://smithlabresearch.org/software/methpipe/
+
+<!-- API links -->
 [API_EA]: https://github.com/inutano/chip-atlas/wiki/Perform-Enrichment-Analysis-programmatically
 [API_DA]: https://github.com/inutano/chip-atlas/wiki/Perform-Diff-Analysis-Programmatically
 
-<!-- Links to refs of annotation tracks -->
+<!-- Annotation track references -->
 [Hi-C_ref]: https://doi.org/10.1093/nar/gkz1062
 [eQTL_ref]: https://doi.org/10.1126/science.aaz1776
 [ChromHMM_ref]: https://doi.org/10.1038/nature09906
 [FANTOM5_enhancers_ref]: https://doi.org/10.1038/nature12787
+[fantabio_ref]: https://doi.org/10.1093/nar/gkae1047
 [JASPAR_ref]: https://doi.org/10.1093/nar/gkad1059
 [GWAS_ref]: https://doi.org/10.1093/nar/gkac1010
 [ClinVar_ref]: https://doi.org/10.1093/nar/gkz972
@@ -779,3 +1024,5 @@ Currently track hub feature is only provided based on files for each individual 
 [GENECODE_ref]: https://doi.org/10.1093/nar/gkaa1087
 [Blacklist_ref]: https://doi.org/10.1038/s41598-019-45839-z
 [CpG_ref]: https://genome-source.gi.ucsc.edu/gitlist/kent.git/tree/master/src/utils/cpgIslandExt/
+
+
