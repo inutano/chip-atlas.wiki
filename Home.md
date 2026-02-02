@@ -589,7 +589,6 @@ All ChIP-seq, ATAC-seq, DNase-seq, and Bisulfite-seq experiments recorded in ChI
 are described in **experimentList.tab**
 ([Download][experimentList], [Table schema](#experimentList_schema)).
 
----
 
 #### BigWig (Download URL)
 
@@ -618,7 +617,6 @@ are described in **experimentList.tab**
     https://chip-atlas.dbcls.jp/data/hg38/eachData/bs/methyl/SRX1651655.methyl.bw
     ```
 
----
 
 #### Peak-call (BED) (Download URL)
 
@@ -626,7 +624,7 @@ are described in **experimentList.tab**
     ```
     https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bed[Threshold]/[Experimental_ID].[Threshold].bed
     ```
-    (**Threshold** = 05, 10, or 20)
+    >**Threshold** = 05, 10, or 20
 
 - **Bisulfite-seq**
   - Hypo MR:
@@ -644,16 +642,16 @@ are described in **experimentList.tab**
 
 - **Example**
   - ChIP-seq:
+    > Peak-call data of SRX097088 with MACS2 *Q*-value < 1E-05.
     ```
     https://chip-atlas.dbcls.jp/data/hg19/eachData/bed05/SRX097088.05.bed
     ```
-    (Peak-call data of SRX097088 with MACS2 *Q*-value < 1E-05.)
   - Bisulfite-seq (Hypo MR):
+    > Hypo-methylated region data of SRX1651655.
     ```
     https://chip-atlas.dbcls.jp/data/hg19/eachData/bs/hmr/Bed/SRX1651655.hmr.bed
     ```
 
----
 
 #### Peak-call (BigBed) (Download URL)
 
@@ -661,7 +659,7 @@ are described in **experimentList.tab**
     ```
     https://chip-atlas.dbcls.jp/data/[Genome]/eachData/bb[Threshold]/[Experimental_ID].[Threshold].bb
     ```
-    (**Threshold** = 05, 10, or 20)
+    >**Threshold** = 05, 10, or 20
 
 - **Bisulfite-seq**
   - Hypo MR:
@@ -679,11 +677,12 @@ are described in **experimentList.tab**
 
 - **Example**
   - ChIP-seq:
+    > Peak-call data of SRX097088 with MACS2 *Q*-value < 1E-05.
     ```
     https://chip-atlas.dbcls.jp/data/hg19/eachData/bb05/SRX097088.05.bb
     ```
-    (Peak-call data of SRX097088 with MACS2 *Q*-value < 1E-05.)
   - Bisulfite-seq (Hypo MR):
+    > Hypo-methylated region data of SRX1651655.
     ```
     https://chip-atlas.dbcls.jp/data/hg19/eachData/bs/hmr/BigBed/SRX1651655.hmr.bb
     ```
@@ -698,22 +697,22 @@ are described in **experimentList.tab**
 ```
 https://chip-atlas.dbcls.jp/data/[Genome]/assembled/[File_name].bed
 ```
-
-(Available **Genome** and **File_name** are listed in **fileList.tab**
-[Download][fileList], [Table schema](#fileList_schema))
+>Available **Genome** and **File_name** are listed in **fileList.tab**
+([Download][fileList], [Table schema](#fileList_schema))
 
 **Example**
+>All peak-call data of GATA2 in all cell types with *Q*-value < 1E-05.
 ```
 https://chip-atlas.dbcls.jp/data/hg19/assembled/Oth.ALL.05.GATA2.AllCell.bed
 ```
-(All peak-call data of GATA2 in all cell types with *Q*-value < 1E-05.)
+
 
 >**Note**
->As the assembled peak-call data used in “Peak >Browser” are extremely large, we recommend downloading the lighter versions of all peak-call data (see below) and joining SRXs with sample metadata described in **experimentList.tab** on a command-line interface.
+>
+>As the assembled peak-call data used in “Peak Browser” are extremely large, we recommend downloading the lighter versions of all peak-call data (see below) and joining SRXs with sample metadata described in **experimentList.tab** on a command-line interface.
 
 
 ### Lighter version of all peak-call data
-(*Q*: MACS2 *Q*-value thresholds)
 
 | Genome | Q < 1E-05 | Q < 1E-10 | Q < 1E-20 | Q < 1E-50 | WGBS |
 |------|-----------|-----------|-----------|-----------|------|
@@ -728,6 +727,7 @@ https://chip-atlas.dbcls.jp/data/hg19/assembled/Oth.ALL.05.GATA2.AllCell.bed
 | ce10 | [<u>⬇︎</u>][ce05] | [<u>⬇︎</u>][ce10] | [<u>⬇︎</u>][ce20] | [<u>⬇︎</u>][ce50] | [<u>⬇︎</u>][cebs] |
 | sacCer3 | [<u>⬇︎</u>][sc05] | [<u>⬇︎</u>][sc10] | [<u>⬇︎</u>][sc20] | [<u>⬇︎</u>][sc50] | [<u>⬇︎</u>][scbs] |
 
+>*Q*: MACS2 *Q*-value thresholds
 
 ### Table schema of the lighter version of all peak-call data
 
@@ -747,9 +747,10 @@ https://chip-atlas.dbcls.jp/data/hg19/assembled/Oth.ALL.05.GATA2.AllCell.bed
 https://chip-atlas.dbcls.jp/data/[Genome]/target/[Protein].[Distance].tsv
 ```
 
-(**Protein** is listed in **analysisList.tab**
-[Download][analysisList], [Table schema](#analysisList_schema))
-(**Distance** = 1, 5, or 10 [kb from TSS])
+>**Protein** is listed in **analysisList.tab**
+([Download][analysisList], [Table schema](#analysisList_schema))
+
+>**Distance** = 1, 5, or 10 [kb from TSS])
 
 **Example**
 ```
@@ -764,15 +765,14 @@ https://chip-atlas.dbcls.jp/data/hg19/target/POU5F1.5.tsv
 https://chip-atlas.dbcls.jp/data/[Genome]/colo/[Protein].[Cell_type_class].tsv
 ```
 
-(**Protein** and **Cell_type_class** are listed in **analysisList.tab**
+>**Protein** and **Cell_type_class** are listed in **analysisList.tab** (
 [Download][analysisList], [Table schema](#analysisList_schema))
 
 **Example**
 ```
 https://chip-atlas.dbcls.jp/data/hg19/colo/POU5F1.Pluripotent_stem_cell.tsv
 ```
-
-(Spaces in cell type class names must be replaced with underscores.)
+>Spaces in cell type class names must be replaced with underscores.
 
 
 ### Tables summarizing metadata and files
@@ -822,7 +822,6 @@ All assembled peak-call data used in Peak Browser.
 | 3 | Recorded in Target Genes | + |
 | 4 | Genome assembly | hg19 |
 
----
 
 <a name="antigenList_schema"></a>
 #### antigenList.tab
@@ -836,8 +835,6 @@ All assembled peak-call data used in Peak Browser.
 | 5 | Experimental IDs included | SRX011571,... |
 
 ![][antigenNumber]
-
----
 
 <a name="celltypeList_schema"></a>
 #### celltypeList.tab
@@ -854,7 +851,17 @@ All assembled peak-call data used in Peak Browser.
 ![][cellTypeNumber_ATAC]
 ![][cellTypeNumber_WGBS]
 
----
+
+<a name="external_genome_browser"></a>
+
+## 11. External Genome Browser
+BigBed and BigWig format files in ChIP-Atlas database are now able to be browsed on UCSC Genome Browser. Use links below to jump to UCSC Genome Browser.
+
+- [genome.ucsc.edu](http://genome.ucsc.edu/cgi-bin/hgHubConnect?hubUrl=http://data.dbcls.jp/~inutano/trackhub/chip-atlas/hub.txt)
+- [genome-asia.ucsc.edu (asian mirror)](http://genome-asia.ucsc.edu/cgi-bin/hgHubConnect?hubUrl=http://data.dbcls.jp/~inutano/trackhub/chip-atlas/hub.txt)
+
+Currently track hub feature is only provided based on files for each individual experiment, but we are working on to browse files assembled by antigen and cell types. See [Using UCSC Genome Browser Track Hubs](https://genome.ucsc.edu/goldenpath/help/hgTrackHubHelp.html) for more details.
+
 
 <!-- Links to files -->
 [dataNumber]: https://chip-atlas.dbcls.jp/data/metadata/organism_datatypes.png?raw=true "Data numbers"
