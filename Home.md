@@ -24,7 +24,7 @@ Currently, most academic journals require that authors of studies including high
 - **taxonomy_name** == `Homo sapiens`, `Mus musculus`, `Rattus norvegicus`, `Caenorhabditis elegans`, `Drosophila melanogaster`, or `Saccharomyces cerevisiae`
 - **INSTRUMENT_MODEL** ~ `Illumina`, `NextSeq` or `HiSeq`
 
-![][dataNumber]
+<!-- ![][dataNumber] -->
 
 <a name="primary_processing_doc"></a>
 
@@ -834,7 +834,7 @@ All assembled peak-call data used in Peak Browser.
 | 4 | Number of experiments | 24 |
 | 5 | Experimental IDs included | SRX011571,... |
 
-![][antigenNumber]
+<!-- ![][antigenNumber] -->
 
 <a name="celltypeList_schema"></a>
 #### celltypeList.tab
@@ -847,10 +847,11 @@ All assembled peak-call data used in Peak Browser.
 | 4 | Number of experiments | 185 |
 | 5 | Experimental IDs included | SRX020917,... |
 
+<!--
 ![][cellTypeNumber_ChIP]
 ![][cellTypeNumber_ATAC]
 ![][cellTypeNumber_WGBS]
-
+-->
 
 <a name="external_genome_browser"></a>
 
