@@ -1,6 +1,6 @@
 # ChIP-Atlas / Documents
 
-This wiki is organized as a hub page plus focused documents for each feature.
+Documentation for computational processing in ChIP-Atlas.
 
 ## Overview
 
@@ -42,5 +42,4 @@ This wiki is organized as a hub page plus focused documents for each feature.
 
 ## Notes
 
-- This page used to contain the full documentation in a single long file. The detailed sections were split into dedicated pages to make navigation and maintenance easier.
 - If you are looking for downloadable file patterns, table schemas, or assembled peak files, start from [Downloads](Downloads).
