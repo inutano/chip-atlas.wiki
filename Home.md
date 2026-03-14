@@ -2,43 +2,38 @@
 
 Documentation for computational processing in ChIP-Atlas.
 
-## Overview
+ChIP-Atlas provides processed public epigenomic data, analysis tools, and downloadable resources.
+Use the links below to explore the data, understand how it was generated, or access analysis workflows.
 
-- [Data Processing and Annotation](Data-Processing-and-Annotation)
-  Source data selection, primary processing, and manual annotation rules.
-- [Peak Browser](Peak-Browser)
-  Peak Browser data structure, BED9 schema, and annotation tracks.
-- [Target Genes](Target-Genes)
-  Target gene definition, required libraries, and processing steps.
-- [Colocalization](Colocalization)
-  CoLo algorithm and similarity scoring.
-- [Enrichment Analysis](Enrichment-Analysis)
-  Accepted inputs, statistical framework, and API link.
-- [Diff Analysis](Diff-Analysis)
-  DPR/DMR workflow, accepted identifiers, and API link.
-- [Experiment Comparative Profile](Experiment-Comparative-Profile)
-  QC metrics, read and peak distributions, and clustering.
-- [Downloads](Downloads)
-  Download URL patterns and metadata table schemas.
-- [External Genome Browser](External-Genome-Browser)
-  UCSC Genome Browser track hub access.
+## Find What You Need
 
-## Recommended Reading Paths
-
-### For users of the web interface
+### Get started
 
 1. [Peak Browser](Peak-Browser)
+   Visualize public ChIP-seq, ATAC-seq, DNase-seq, and Bisulfite-seq peaks together with annotation tracks in genomic regions of interest.
 2. [Target Genes](Target-Genes)
+   Predict genes whose transcription start sites (TSSs) overlap binding peaks of a queried protein within a defined distance from the TSS.
 3. [Colocalization](Colocalization)
+   Predict potential co-association partners of a TF by comparing genome-wide binding-profile similarity across public ChIP-seq data.
 4. [Enrichment Analysis](Enrichment-Analysis)
+   Test whether genomic regions, gene lists, or gene count changes are associated with enriched epigenomic features in ChIP-Atlas.
 5. [Diff Analysis](Diff-Analysis)
+   Identify differential peak regions from ChIP/ATAC/DNase-seq data or differentially methylated regions from Bisulfite-seq data.
 
-### For users processing data programmatically
+### Understand the data
 
 1. [Data Processing and Annotation](Data-Processing-and-Annotation)
-2. [Downloads](Downloads)
-3. [Perform Enrichment Analysis programmatically](Perform-Enrichment-Analysis-Programmatically)
-4. [Perform Diff Analysis programmatically](Perform-Diff-Analysis-Programmatically)
+2. [Experiment Comparative Profile](Experiment-Comparative-Profile)
+
+### Download and reuse data
+
+1. [Downloads](Downloads)
+2. [External Genome Browser](External-Genome-Browser)
+
+### Use from scripts
+
+1. [Perform Enrichment Analysis programmatically](Perform-Enrichment-Analysis-Programmatically)
+2. [Perform Diff Analysis programmatically](Perform-Diff-Analysis-Programmatically)
 
 ## Notes
 
