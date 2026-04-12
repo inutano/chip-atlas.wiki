@@ -93,6 +93,7 @@ $ curl -X POST \
   -d "descriptionB=random permutation 10 times" \
   -d "distanceUp=0" \
   -d "distanceDown=0" \
+  -d "sbatchOptions=-p epyc -t 180" \
   https://dtn1.ddbj.nig.ac.jp/wabi/chipatlas/
 ```
 
