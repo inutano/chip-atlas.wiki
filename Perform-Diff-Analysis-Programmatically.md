@@ -64,6 +64,7 @@ $ curl -X POST \
   -d "title=DMR_A_vs_B" \
   -d "descriptionA=dataA" \
   -d "descriptionB=dataB" \
+  -d "sbatchOptions=-p epyc -t 180" \
   https://dtn1.ddbj.nig.ac.jp/wabi/chipatlas/
 ```
 
